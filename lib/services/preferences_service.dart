@@ -31,6 +31,7 @@ class PreferencesService extends ChangeNotifier {
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
+  static const _uncertaintyBandKey = 'uncertainty_band_enabled';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -41,6 +42,7 @@ class PreferencesService extends ChangeNotifier {
   static const bool defaultCalibrationEnabled = true;
   static const int defaultLogicalDayStartMinutes = 240;
   static const bool defaultSlimeModeEnabled = false;
+  static const bool defaultUncertaintyBand = true;
   static const List<Placement> defaultPlacementsList = [
     PresetPlacement(PlacementPreset.left),
     PresetPlacement(PlacementPreset.right),
@@ -248,6 +250,14 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setCalibrationEnabled(bool isEnabled) async {
     await _prefs.setBool(_calibrationEnabledKey, isEnabled);
+    notifyListeners();
+  }
+
+  bool get uncertaintyBandEnabled =>
+      _prefs.getBool(_uncertaintyBandKey) ?? defaultUncertaintyBand;
+
+  Future<void> setUncertaintyBandEnabled(bool isEnabled) async {
+    await _prefs.setBool(_uncertaintyBandKey, isEnabled);
     notifyListeners();
   }
 

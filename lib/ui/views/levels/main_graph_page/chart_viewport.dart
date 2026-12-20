@@ -69,8 +69,7 @@ class ChartViewport {
   ChartViewport zoomX(double scale, {required double anchorX}) {
     if (!scale.isFinite || scale <= 0) return this;
 
-    final newSpan =
-        (spanX / scale).clamp(minSpanDays, maxSpanDays).toDouble();
+    final newSpan = math.min(math.max(spanX / scale, minSpanDays), maxSpanDays);
     if (newSpan == spanX) return this;
 
     final newMinX = anchorX - (anchorX - minX) * (newSpan / spanX);
@@ -98,9 +97,9 @@ class ChartViewport {
     final fitSpan = fit.max - fit.min;
     if (shownSpan <= 0 || fitSpan <= 0) return this;
 
-    final newSpan = (shownSpan / scale)
-        .clamp(fitSpan / maxYZoomIn, fitSpan * maxYZoomOut)
-        .toDouble();
+    final smallest = fitSpan / maxYZoomIn;
+    final largest = fitSpan * maxYZoomOut;
+    final newSpan = math.min(math.max(shownSpan / scale, smallest), largest);
     if (newSpan == shownSpan) return this;
 
     final newMin = anchorY - (anchorY - shown.min) * (newSpan / shownSpan);
@@ -119,7 +118,7 @@ class ChartViewport {
   // Levels are never negative, and the data should stay reachable.
   ChartViewport _withYRange(double min, double span, YRange fit) {
     final highestMin = math.max(0.0, fit.max * maxYZoomOut - span);
-    final clampedMin = min.clamp(0.0, highestMin).toDouble();
+    final clampedMin = math.min(math.max(min, 0.0), highestMin);
     return ChartViewport(
       targetX: targetX,
       daysBefore: daysBefore,
@@ -161,9 +160,10 @@ const double minPinchSpan = 48;
 
 /// How much one axis is scaled when the distance between two fingers along it
 /// goes from [previousSpan] to [currentSpan].
-double axisPinchScale(double previousSpan, double currentSpan) =>
-    math.max(currentSpan, minPinchSpan / 4) /
-    math.max(previousSpan, minPinchSpan / 4);
+double axisPinchScale(double previousSpan, double currentSpan) {
+  const floor = minPinchSpan / 4;
+  return math.max(currentSpan, floor) / math.max(previousSpan, floor);
+}
 
 /// The series of the chart, in the order they are given to fl_chart.
 enum ChartSeries { levels, bloodTests, intakes }
@@ -188,17 +188,27 @@ ChartSelection? selectionAt(
   required ChartSelection? current,
 }) {
   ChartSelection? marker(ChartSeries series, List<FlSpot> spots) {
-    final spot = _nearest(spots, (s) => (projection.toPixel(s) - tap).distance,
-        within: tapRadius);
+    double distance(FlSpot spot) => (projection.toPixel(spot) - tap).distance;
+    final spot = _nearest(spots, distance, within: tapRadius);
     return spot == null ? null : (series: series, x: spot.x);
   }
 
-  final picked = marker(ChartSeries.intakes, intakes) ??
-      marker(ChartSeries.bloodTests, bloodTests);
+  final intake = marker(ChartSeries.intakes, intakes);
+  final picked = intake ?? marker(ChartSeries.bloodTests, bloodTests);
   if (picked != null) return picked == current ? null : picked;
   if (current != null || !projection.plot.contains(tap)) return null;
 
-  final x = projection.xAt(tap.dx);
+  return levelSelectionAt(tap, projection, levels);
+}
+
+/// The level at the time under a finger at [position], wherever the finger is
+/// vertically.
+ChartSelection? levelSelectionAt(
+  Offset position,
+  ChartProjection projection,
+  List<FlSpot> levels,
+) {
+  final x = projection.xAt(position.dx);
   final level = _nearest(levels, (s) => (s.x - x).abs());
   return level == null ? null : (series: ChartSeries.levels, x: level.x);
 }

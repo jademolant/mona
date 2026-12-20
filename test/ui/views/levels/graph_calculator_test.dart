@@ -160,8 +160,12 @@ void main() {
     test('returns an empty band for no intakes', () {
       // Act
       final band = calculator.generateBandSpots(
-          [], unit, LevelUncertainty([], posteriorSamples),
-          tMin: simulationDay(0.0), tMax: simulationDay(10.0));
+        [],
+        unit,
+        LevelUncertainty([], posteriorSamples),
+        tMin: simulationDay(0.0),
+        tMax: simulationDay(10.0),
+      );
 
       // Assert
       expect(band.low, isEmpty);
@@ -170,8 +174,14 @@ void main() {
 
     test('samples both bounds from tMin to tMax', () {
       // Act
-      final band = calculator.generateBandSpots(intakes, unit, uncertainty,
-          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+      final band = calculator.generateBandSpots(
+        intakes,
+        unit,
+        uncertainty,
+        tMin: simulationDay(1.0),
+        tMax: simulationDay(10.0),
+        numPoints: 9,
+      );
 
       // Assert
       expect(band.low.length, 10);
@@ -185,10 +195,21 @@ void main() {
 
     test('surrounds the level curve', () {
       // Act
-      final band = calculator.generateBandSpots(intakes, unit, uncertainty,
-          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
-      final levels = calculator.generateLevelsSpots(intakes, unit,
-          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+      final band = calculator.generateBandSpots(
+        intakes,
+        unit,
+        uncertainty,
+        tMin: simulationDay(1.0),
+        tMax: simulationDay(10.0),
+        numPoints: 9,
+      );
+      final levels = calculator.generateLevelsSpots(
+        intakes,
+        unit,
+        tMin: simulationDay(1.0),
+        tMax: simulationDay(10.0),
+        numPoints: 9,
+      );
 
       // Assert
       for (var i = 0; i < levels.length; i++) {
@@ -199,14 +220,23 @@ void main() {
 
     test('scales with the calibration factor', () {
       // Act
-      final band = calculator.generateBandSpots(intakes, unit, uncertainty,
-          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+      final band = calculator.generateBandSpots(
+        intakes,
+        unit,
+        uncertainty,
+        tMin: simulationDay(1.0),
+        tMax: simulationDay(10.0),
+        numPoints: 9,
+      );
       final calibrated = calculator.generateBandSpots(
-          intakes, unit, uncertainty,
-          factor: 2.0,
-          tMin: simulationDay(1.0),
-          tMax: simulationDay(10.0),
-          numPoints: 9);
+        intakes,
+        unit,
+        uncertainty,
+        factor: 2.0,
+        tMin: simulationDay(1.0),
+        tMax: simulationDay(10.0),
+        numPoints: 9,
+      );
 
       // Assert
       expect(calibrated.low[4].y, closeTo(2 * band.low[4].y, 1e-9));
@@ -220,18 +250,24 @@ void main() {
       final intakes = [intakeAt(0.0), intakeAt(7.0)];
 
       // Act
-      final markers = calculator.generateIntakeMarkers(intakes, unit,
-          tMin: simulationDay(-1.0), tMax: simulationDay(10.0));
+      final markers = calculator.generateIntakeMarkers(
+        intakes,
+        unit,
+        tMin: simulationDay(-1.0),
+        tMax: simulationDay(10.0),
+      );
 
       // Assert
       expect(markers.map((m) => m.intake), intakes);
-      expect(markers.map((m) => m.spot.x),
-          [chartX(simulationDay(0.0)), chartX(simulationDay(7.0))]);
+      expect(
+        markers.map((m) => m.spot.x),
+        [chartX(simulationDay(0.0)), chartX(simulationDay(7.0))],
+      );
       expect(markers.first.spot.y, 0.0);
       expect(
-          markers.last.spot.y,
-          calculator.totalConcentrationAtTime(
-              simulationDay(7.0), intakes, unit));
+        markers.last.spot.y,
+        calculator.totalConcentrationAtTime(simulationDay(7.0), intakes, unit),
+      );
     });
 
     test('applies the calibration factor to the marker level', () {
@@ -239,15 +275,22 @@ void main() {
       final intakes = [intakeAt(0.0), intakeAt(7.0)];
 
       // Act
-      final markers = calculator.generateIntakeMarkers(intakes, unit,
-          factor: 2.0, tMin: simulationDay(-1.0), tMax: simulationDay(10.0));
+      final markers = calculator.generateIntakeMarkers(
+        intakes,
+        unit,
+        factor: 2.0,
+        tMin: simulationDay(-1.0),
+        tMax: simulationDay(10.0),
+      );
 
       // Assert
-      expect(
-          markers.last.spot.y,
-          calculator.totalConcentrationAtTime(
-              simulationDay(7.0), intakes, unit,
-              factor: 2.0));
+      final calibrated = calculator.totalConcentrationAtTime(
+        simulationDay(7.0),
+        intakes,
+        unit,
+        factor: 2.0,
+      );
+      expect(markers.last.spot.y, calibrated);
     });
 
     test('keeps only intakes taken within the tMin/tMax range', () {
@@ -255,8 +298,12 @@ void main() {
       final intakes = [intakeAt(0.0), intakeAt(5.0), intakeAt(9.0)];
 
       // Act
-      final markers = calculator.generateIntakeMarkers(intakes, unit,
-          tMin: simulationDay(1.0), tMax: simulationDay(8.0));
+      final markers = calculator.generateIntakeMarkers(
+        intakes,
+        unit,
+        tMin: simulationDay(1.0),
+        tMax: simulationDay(8.0),
+      );
 
       // Assert
       expect(markers.map((m) => m.intake), [intakes[1]]);
@@ -273,8 +320,12 @@ void main() {
       );
 
       // Act
-      final markers = calculator.generateIntakeMarkers([notTaken], unit,
-          tMin: simulationDay(-1.0), tMax: simulationDay(10.0));
+      final markers = calculator.generateIntakeMarkers(
+        [notTaken],
+        unit,
+        tMin: simulationDay(-1.0),
+        tMax: simulationDay(10.0),
+      );
 
       // Assert
       expect(markers, isEmpty);

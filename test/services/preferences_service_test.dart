@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: minipps
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -412,6 +413,35 @@ void main() {
 
         // Assert
         expect(logicalDayStartMinutes, 390);
+      });
+    });
+
+    group('uncertaintyBandEnabled', () {
+      test('defaults to shown when not set', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act
+        final enabled = service.uncertaintyBandEnabled;
+
+        // Assert
+        expect(enabled, PreferencesService.defaultUncertaintyBand);
+      });
+
+      test('returns the saved value and notifies listeners', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+        var listenerNotified = false;
+        service.addListener(() {
+          listenerNotified = true;
+        });
+
+        // Act
+        await service.setUncertaintyBandEnabled(false);
+
+        // Assert
+        expect(service.uncertaintyBandEnabled, isFalse);
+        expect(listenerNotified, isTrue);
       });
     });
   });

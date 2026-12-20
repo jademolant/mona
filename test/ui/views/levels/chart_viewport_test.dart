@@ -71,7 +71,11 @@ void main() {
           twoWeeks.zoomY(2, anchorY: 100, shown: fit, fit: fit).yRange;
 
       final viewport = ChartViewport(
-          targetX: 100, daysBefore: 7, daysAfter: 6, yRange: zoomedY);
+        targetX: 100,
+        daysBefore: 7,
+        daysAfter: 6,
+        yRange: zoomedY,
+      );
 
       expect(viewport.panX(1).yRange, zoomedY);
       expect(viewport.zoomX(2, anchorX: 100).yRange, zoomedY);
@@ -103,10 +107,14 @@ void main() {
       final zoomedOut =
           twoWeeks.zoomY(1e-6, anchorY: 100, shown: fit, fit: fit);
 
-      expect(zoomedIn.yRange!.max - zoomedIn.yRange!.min,
-          closeTo(400 / ChartViewport.maxYZoomIn, 1e-9));
-      expect(zoomedOut.yRange!.max - zoomedOut.yRange!.min,
-          closeTo(400 * ChartViewport.maxYZoomOut, 1e-9));
+      expect(
+        zoomedIn.yRange!.max - zoomedIn.yRange!.min,
+        closeTo(400 / ChartViewport.maxYZoomIn, 1e-9),
+      );
+      expect(
+        zoomedOut.yRange!.max - zoomedOut.yRange!.min,
+        closeTo(400 * ChartViewport.maxYZoomOut, 1e-9),
+      );
     });
 
     test('panning does nothing while the chart fits the data', () {
@@ -201,7 +209,9 @@ void main() {
 
     test('picks a blood test tapped within reach', () {
       expect(
-          tap(const Offset(85, 45)), (series: ChartSeries.bloodTests, x: 8.0));
+        tap(const Offset(85, 45)),
+        (series: ChartSeries.bloodTests, x: 8.0),
+      );
     });
 
     test('prefers the intake when both markers are within reach', () {
@@ -232,8 +242,10 @@ void main() {
     test('switches from one marker to another', () {
       const current = (series: ChartSeries.intakes, x: 2.0);
 
-      expect(tap(const Offset(80, 40), current: current),
-          (series: ChartSeries.bloodTests, x: 8.0));
+      expect(
+        tap(const Offset(80, 40), current: current),
+        (series: ChartSeries.bloodTests, x: 8.0),
+      );
     });
 
     test('dismisses the selection when tapping away from the markers', () {
@@ -247,32 +259,69 @@ void main() {
     });
   });
 
+  group('levelSelectionAt', () {
+    const projection = ChartProjection(
+      plot: Rect.fromLTWH(0, 0, 100, 100),
+      minX: 0,
+      maxX: 10,
+      minY: 0,
+      maxY: 100,
+    );
+    const levels = [FlSpot(0, 0), FlSpot(5, 50), FlSpot(10, 100)];
+    const level = (series: ChartSeries.levels, x: 5.0);
+
+    test('picks the level closest in time to the finger', () {
+      expect(levelSelectionAt(const Offset(40, 50), projection, levels), level);
+    });
+
+    test('picks the level whatever the height of the finger', () {
+      expect(levelSelectionAt(const Offset(40, 0), projection, levels), level);
+      expect(levelSelectionAt(const Offset(40, 99), projection, levels), level);
+    });
+
+    test('picks nothing without levels', () {
+      expect(levelSelectionAt(const Offset(40, 50), projection, []), isNull);
+    });
+  });
+
   group('selectedSpotIndex', () {
     const spots = [FlSpot(0, 1), FlSpot(5, 2), FlSpot(10, 3)];
 
     test('a picked level is shown by the sample closest in time', () {
       expect(
-          selectedSpotIndex((series: ChartSeries.levels, x: 6.9), spots), 1);
+        selectedSpotIndex((series: ChartSeries.levels, x: 6.9), spots),
+        1,
+      );
       expect(selectedSpotIndex((series: ChartSeries.levels, x: 8), spots), 2);
     });
 
     test('a picked level outside the window is not shown', () {
-      expect(selectedSpotIndex((series: ChartSeries.levels, x: 11), spots),
-          isNull);
-      expect(selectedSpotIndex((series: ChartSeries.levels, x: -1), spots),
-          isNull);
+      expect(
+        selectedSpotIndex((series: ChartSeries.levels, x: 11), spots),
+        isNull,
+      );
+      expect(
+        selectedSpotIndex((series: ChartSeries.levels, x: -1), spots),
+        isNull,
+      );
     });
 
     test('a picked marker is shown only by itself', () {
       expect(
-          selectedSpotIndex((series: ChartSeries.intakes, x: 5), spots), 1);
-      expect(selectedSpotIndex((series: ChartSeries.intakes, x: 6), spots),
-          isNull);
+        selectedSpotIndex((series: ChartSeries.intakes, x: 5), spots),
+        1,
+      );
+      expect(
+        selectedSpotIndex((series: ChartSeries.intakes, x: 6), spots),
+        isNull,
+      );
     });
 
     test('nothing is shown without spots', () {
-      expect(selectedSpotIndex((series: ChartSeries.levels, x: 3), const []),
-          isNull);
+      expect(
+        selectedSpotIndex((series: ChartSeries.levels, x: 3), const []),
+        isNull,
+      );
     });
   });
 }

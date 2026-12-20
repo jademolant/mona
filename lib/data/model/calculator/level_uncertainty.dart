@@ -30,25 +30,34 @@ class LevelUncertainty {
 
   final List<HormoneSimulation> _simulations;
 
-  LevelUncertainty(
-      List<MedicationIntake> intakes, List<PosteriorSample> samples)
-      : _simulations = [
-          for (final sample in samples)
-            HormoneSimulation(
-              intakes,
-              {...defaultInjectionParams, ...sample.injections},
-              patchTwiceWeekly: sample.patchTwiceWeekly,
-              patchOnceWeekly: sample.patchOnceWeekly,
-            ),
-        ];
+  LevelUncertainty(List<MedicationIntake> intakes, List<PosteriorSample> draws)
+      : _simulations = _simulate(intakes, draws);
+
+  static List<HormoneSimulation> _simulate(
+    List<MedicationIntake> intakes,
+    List<PosteriorSample> samples,
+  ) {
+    final simulations = <HormoneSimulation>[];
+    for (final sample in samples) {
+      final simulation = HormoneSimulation(
+        intakes,
+        {...defaultInjectionParams, ...sample.injections},
+        patchTwiceWeekly: sample.patchTwiceWeekly,
+        patchOnceWeekly: sample.patchOnceWeekly,
+      );
+      simulations.add(simulation);
+    }
+    return simulations;
+  }
 
   RelativeBand relativeBandAt(DateTime t) {
     if (_simulations.isEmpty) return noSpread;
 
-    final levels = [
-      for (final simulation in _simulations)
-        simulation.levelAt(Hormone.estradiol, t),
-    ]..sort();
+    final levels = <double>[];
+    for (final simulation in _simulations) {
+      levels.add(simulation.levelAt(Hormone.estradiol, t));
+    }
+    levels.sort();
     final median = _quantile(levels, 0.5);
     if (median <= 0) return noSpread;
 

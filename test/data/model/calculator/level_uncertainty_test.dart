@@ -97,7 +97,9 @@ void main() {
       for (final ester in posteriorSamples.first.injections.keys) {
         // Arrange
         final uncertainty = LevelUncertainty(
-            [aSimulatedInjection(ester: ester)], posteriorSamples);
+          [aSimulatedInjection(ester: ester)],
+          posteriorSamples,
+        );
 
         // Act
         final band = uncertainty.relativeBandAt(simulationDay(3.0));

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_date_buttons.dart';
@@ -38,10 +39,11 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
   @override
   Widget build(BuildContext context) {
     // No range is selected once the window has been pinched to another width.
-    final duration = LevelDuration.values
-        .where((duration) => _windowOf(duration, _viewport)
-            .hasWindow(_viewport.daysBefore, _viewport.daysAfter))
-        .firstOrNull;
+    final duration = LevelDuration.values.where(_isShown).firstOrNull;
+
+    final preferences = context.watch<PreferencesService>();
+    // A phone held sideways is short: the chart gets all the room it can.
+    final isShort = MediaQuery.orientationOf(context) == Orientation.landscape;
 
     return LiquidGlassBottomClamp(
       child: Scaffold(
@@ -55,17 +57,18 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
               emptyMessage: "",
               child: Column(
                 children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                        vertical: 8.0, horizontal: borderPadding),
-                    child: ChartRangeSelector(
-                      index: duration?.index,
-                      onIndexChanged: (index) => setState(() {
-                        _viewport =
-                            _windowOf(LevelDuration.values[index], _viewport);
-                      }),
+                  if (!isShort)
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          vertical: 8.0, horizontal: borderPadding),
+                      child: ChartRangeSelector(
+                        index: duration?.index,
+                        onIndexChanged: (index) => setState(() {
+                          _viewport =
+                              _windowOf(LevelDuration.values[index], _viewport);
+                        }),
+                      ),
                     ),
-                  ),
                   Expanded(
                     child: MainGraph(
                       viewport: _viewport,
@@ -76,20 +79,24 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                   ),
                   Padding(
                     padding: EdgeInsets.only(
-                        top: 8.0,
-                        left: borderPadding,
-                        right: borderPadding,
-                        bottom: 24),
+                      top: isShort ? 0.0 : 8.0,
+                      left: borderPadding,
+                      right: borderPadding,
+                      bottom: isShort ? 4.0 : 24.0,
+                    ),
                     child: ChartDateButtons(
+                      compact: isShort,
+                      uncertaintyBandEnabled:
+                          preferences.uncertaintyBandEnabled,
+                      onUncertaintyBandToggled:
+                          preferences.setUncertaintyBandEnabled,
                       startDate: chartDate(_viewport.targetX),
                       onStartDateChanged: (newTargetDate) => setState(() {
-                        _viewport =
-                            _viewport.withTarget(chartX(newTargetDate));
+                        _viewport = _viewport.withTarget(chartX(newTargetDate));
                       }),
                       onReset: () => setState(() {
-                        _viewport = _viewport
-                            .withTarget(chartX(clock.now()))
-                            .withFittedY();
+                        final now = chartX(clock.now());
+                        _viewport = _viewport.withTarget(now).withFittedY();
                       }),
                     ),
                   ),
@@ -100,6 +107,11 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
         }),
       ),
     );
+  }
+
+  bool _isShown(LevelDuration duration) {
+    final window = _windowOf(duration, _viewport);
+    return window.hasWindow(_viewport.daysBefore, _viewport.daysAfter);
   }
 
   /// The window a range shows around the target, fitted to the data.

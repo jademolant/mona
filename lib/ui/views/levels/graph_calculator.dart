@@ -67,31 +67,39 @@ class GraphCalculator {
   /// One marker on the level curve for each simulated intake taken between
   /// [tMin] and [tMax].
   List<IntakeMarker> generateIntakeMarkers(
-      List<MedicationIntake> intakes, EstradiolUnit unit,
-      {double factor = 1.0, required DateTime tMin, required DateTime tMax}) {
+    List<MedicationIntake> intakes,
+    EstradiolUnit unit, {
+    double factor = 1.0,
+    required DateTime tMin,
+    required DateTime tMax,
+  }) {
     final simulation = HormoneSimulation(intakes, defaultInjectionParams);
+    final markers = <IntakeMarker>[];
 
-    return [
-      for (final intake in intakes)
-        if (isSimulated(intake) &&
-            !intake.takenDateTime!.isBefore(tMin) &&
-            !intake.takenDateTime!.isAfter(tMax))
-          (
-            intake: intake,
-            spot: FlSpot(chartX(intake.takenDateTime!),
-                _levelAt(simulation, intake.takenDateTime!, unit) * factor),
-          ),
-    ];
+    for (final intake in intakes) {
+      if (!isSimulated(intake)) continue;
+
+      final taken = intake.takenDateTime!;
+      if (taken.isBefore(tMin) || taken.isAfter(tMax)) continue;
+
+      final level = _levelAt(simulation, taken, unit) * factor;
+      markers.add((intake: intake, spot: FlSpot(chartX(taken), level)));
+    }
+
+    return markers;
   }
 
   /// The band of plausible levels around the level curve between [tMin] and
   /// [tMax].
-  BandSpots generateBandSpots(List<MedicationIntake> intakes,
-      EstradiolUnit unit, LevelUncertainty uncertainty,
-      {double factor = 1.0,
-      required DateTime tMin,
-      required DateTime tMax,
-      int numPoints = 300}) {
+  BandSpots generateBandSpots(
+    List<MedicationIntake> intakes,
+    EstradiolUnit unit,
+    LevelUncertainty uncertainty, {
+    double factor = 1.0,
+    required DateTime tMin,
+    required DateTime tMax,
+    int numPoints = 300,
+  }) {
     final BandSpots band = (low: <FlSpot>[], high: <FlSpot>[]);
     if (intakes.isEmpty) return band;
 

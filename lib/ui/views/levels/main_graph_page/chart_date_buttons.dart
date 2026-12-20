@@ -14,24 +14,33 @@ class ChartDateButtons extends StatelessWidget {
   final DateTime startDate;
   final ValueChanged<DateTime> onStartDateChanged;
   final VoidCallback onReset;
+  final bool uncertaintyBandEnabled;
+  final ValueChanged<bool> onUncertaintyBandToggled;
+
+  /// Smaller buttons, for when the screen is short.
+  final bool compact;
 
   const ChartDateButtons({
     super.key,
     required this.startDate,
     required this.onStartDateChanged,
     required this.onReset,
+    required this.uncertaintyBandEnabled,
+    required this.onUncertaintyBandToggled,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final size = compact ? M3EButtonSize.xs : M3EButtonSize.md;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         M3EButton(
           style: M3EButtonStyle.tonal,
-          size: M3EButtonSize.md,
+          size: size,
           onPressed: () => _selectDate(context),
           child:
               Text(DateFormat.yMMMd(context.intlLanguageTag).format(startDate)),
@@ -39,7 +48,7 @@ class ChartDateButtons extends StatelessWidget {
         const SizedBox(width: 8),
         M3EButton(
           style: M3EButtonStyle.filled,
-          size: M3EButtonSize.md,
+          size: size,
           decoration: M3EButtonDecoration.styleFrom(
             haptic: M3EHapticFeedback.light,
             backgroundColor: theme.colorScheme.secondary,
@@ -47,6 +56,23 @@ class ChartDateButtons extends StatelessWidget {
           ),
           onPressed: onReset,
           child: const Icon(Symbols.today_rounded),
+        ),
+        const SizedBox(width: 8),
+        // Blurred when the band is shown, sharp when it is not.
+        M3EButton(
+          style: uncertaintyBandEnabled
+              ? M3EButtonStyle.filled
+              : M3EButtonStyle.tonal,
+          size: size,
+          decoration: M3EButtonDecoration.styleFrom(
+            haptic: M3EHapticFeedback.light,
+          ),
+          onPressed: () => onUncertaintyBandToggled(!uncertaintyBandEnabled),
+          child: Icon(
+            uncertaintyBandEnabled
+                ? Symbols.blur_on_rounded
+                : Symbols.blur_off_rounded,
+          ),
         ),
       ],
     );

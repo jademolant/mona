@@ -42,6 +42,7 @@ class _ChartConstants {
   static const double bottomReservedSize = 40;
   static const double leftReservedSize = 30;
   static const double borderWidth = 1;
+  static const Duration animation = Duration(milliseconds: 150);
   static const double lineBarWidth = 3;
   static const double intakeDotRadius = 4;
   static const double intakeDotStrokeWidth = 2;
@@ -116,28 +117,29 @@ class _MainGraphState extends State<MainGraph> {
       tMin: startDate,
       tMax: endDate,
     );
-    final List<IntakeMarker> intakeMarkers =
-        GraphCalculator().generateIntakeMarkers(
+    final intakeMarkers = GraphCalculator().generateIntakeMarkers(
       intakes,
       unit,
       factor: factor,
       tMin: startDate,
       tMax: endDate,
     );
-    final List<FlSpot> intakeSpots =
-        intakeMarkers.map((marker) => marker.spot).toList();
-    final uncertainty = LevelUncertainty(intakes, posteriorSamples);
+    final intakeSpots = intakeMarkers.map((marker) => marker.spot).toList();
+    final uncertainty = preferencesProvider.uncertaintyBandEnabled
+        ? LevelUncertainty(intakes, posteriorSamples)
+        : null;
+    BandSpots? band;
     // The band is costly to draw: it waits for the fingers to lift.
-    final BandSpots? band = _isGesturing
-        ? null
-        : GraphCalculator().generateBandSpots(
-            intakes,
-            unit,
-            uncertainty,
-            factor: factor,
-            tMin: startDate,
-            tMax: endDate,
-          );
+    if (uncertainty != null && !_isGesturing) {
+      band = GraphCalculator().generateBandSpots(
+        intakes,
+        unit,
+        uncertainty,
+        factor: factor,
+        tMin: startDate,
+        tMax: endDate,
+      );
+    }
     FlSpot? todaySpot;
 
     if (tNow >= tMin && tNow <= tMax) {
@@ -168,19 +170,57 @@ class _MainGraphState extends State<MainGraph> {
     final selectedIndex = selection == null
         ? null
         : selectedSpotIndex(selection, seriesSpots[selection.series.index]);
-    List<int> showing(ChartSeries series) =>
-        selectedIndex != null && selection?.series == series
-            ? [selectedIndex]
-            : const [];
+    List<int> showing(ChartSeries series) {
+      if (selectedIndex == null || selection?.series != series) return const [];
+      return [selectedIndex];
+    }
+
     final lineBarsData = [
       _buildLineBarData(spots, theme, showing(ChartSeries.levels)),
       _buildBloodTestData(bloodSpots, theme, showing(ChartSeries.bloodTests)),
       _buildIntakeData(intakeSpots, theme, showing(ChartSeries.intakes)),
-      if (band != null) ...[
-        _buildBandBoundData(band.low),
-        _buildBandBoundData(band.high),
-      ],
     ];
+    // The band lies between two more bars, after those of [ChartSeries].
+    final betweenBarsData = <BetweenBarsData>[];
+    if (band != null) {
+      final bandColor = theme.colorScheme.secondary.withValues(alpha: 0.3);
+      lineBarsData.add(_buildBandBoundData(band.low));
+      lineBarsData.add(_buildBandBoundData(band.high));
+      final betweenBars = BetweenBarsData(
+        fromIndex: ChartSeries.values.length,
+        toIndex: ChartSeries.values.length + 1,
+        color: bandColor,
+      );
+      betweenBarsData.add(betweenBars);
+    }
+
+    final tooltipIndicators = <ShowingTooltipIndicators>[];
+    if (selection != null && selectedIndex != null) {
+      final barIndex = selection.series.index;
+      final spot = seriesSpots[barIndex][selectedIndex];
+      final picked = LineBarSpot(lineBarsData[barIndex], barIndex, spot);
+      tooltipIndicators.add(ShowingTooltipIndicators([picked]));
+    }
+
+    final titles = _buildTitlesData(context, unit, viewport.spanX);
+    final touchData = _buildLineTouchData(
+      context,
+      theme,
+      unit,
+      bloodTests,
+      intakeMarkers,
+      uncertainty,
+      viewport.spanX,
+    );
+    final todayLine = _buildTodayVerticalLine(
+      theme,
+      todaySpot,
+      tNow,
+      unit,
+      Directionality.of(context),
+    );
+    final isInstant = _isGesturing && !preferencesProvider.slimeModeEnabled;
+    final duration = isInstant ? Duration.zero : _ChartConstants.animation;
 
     return Row(
       textDirection: TextDirection.ltr,
@@ -201,15 +241,15 @@ class _MainGraphState extends State<MainGraph> {
                 right: borderPadding, top: 8.0, bottom: 8.0),
             child: LayoutBuilder(
               builder: (context, constraints) {
+                const border = _ChartConstants.borderWidth;
+                const left = _ChartConstants.leftReservedSize + border;
+                const bottomInset = _ChartConstants.bottomReservedSize + border;
                 final projection = ChartProjection(
                   plot: Rect.fromLTRB(
-                    _ChartConstants.leftReservedSize +
-                        _ChartConstants.borderWidth,
-                    _ChartConstants.borderWidth,
-                    constraints.maxWidth - _ChartConstants.borderWidth,
-                    constraints.maxHeight -
-                        _ChartConstants.bottomReservedSize -
-                        _ChartConstants.borderWidth,
+                    left,
+                    border,
+                    constraints.maxWidth - border,
+                    constraints.maxHeight - bottomInset,
                   ),
                   minX: tMin,
                   maxX: tMax,
@@ -234,9 +274,26 @@ class _MainGraphState extends State<MainGraph> {
                         current: selectedIndex == null ? null : selection,
                       );
                     }),
+                    // Holding a finger down, then dragging it, follows the
+                    // level along the curve.
+                    onLongPressStart: (details) => setState(() {
+                      _selection = levelSelectionAt(
+                        details.localPosition,
+                        projection,
+                        spots,
+                      );
+                    }),
+                    onLongPressMoveUpdate: (details) => setState(() {
+                      _selection = levelSelectionAt(
+                        details.localPosition,
+                        projection,
+                        spots,
+                      );
+                    }),
                     onScaleStart: _onScaleStart,
-                    onScaleUpdate: (details) =>
-                        _onScaleUpdate(details, projection, fit),
+                    onScaleUpdate: (details) {
+                      _onScaleUpdate(details, projection, fit);
+                    },
                     onScaleEnd: (_) => _lastFocalPoint = null,
                     // The chart only draws: every touch is handled here.
                     child: IgnorePointer(
@@ -260,46 +317,21 @@ class _MainGraphState extends State<MainGraph> {
                               dashArray: const [8, 4],
                             ),
                           ),
-                          titlesData:
-                              _buildTitlesData(context, unit, viewport.spanX),
+                          titlesData: titles,
                           borderData: FlBorderData(
                             show: true,
                             border: Border.all(
                               color: theme.colorScheme.outlineVariant,
-                              width: _ChartConstants.borderWidth,
+                              width: border,
                             ),
                           ),
                           lineBarsData: lineBarsData,
-                          betweenBarsData: [
-                            if (band != null)
-                              BetweenBarsData(
-                                fromIndex: ChartSeries.values.length,
-                                toIndex: ChartSeries.values.length + 1,
-                                color: theme.colorScheme.secondary
-                                    .withValues(alpha: 0.3),
-                              ),
-                          ],
-                          showingTooltipIndicators: [
-                            if (selection != null && selectedIndex != null)
-                              ShowingTooltipIndicators([
-                                LineBarSpot(
-                                  lineBarsData[selection.series.index],
-                                  selection.series.index,
-                                  seriesSpots[selection.series.index]
-                                      [selectedIndex],
-                                ),
-                              ]),
-                          ],
-                          lineTouchData: _buildLineTouchData(context, theme,
-                              unit, bloodTests, intakeMarkers, uncertainty,
-                              viewport.spanX),
-                          extraLinesData: _buildTodayVerticalLine(theme,
-                              todaySpot, tNow, unit, Directionality.of(context)),
+                          betweenBarsData: betweenBarsData,
+                          showingTooltipIndicators: tooltipIndicators,
+                          lineTouchData: touchData,
+                          extraLinesData: todayLine,
                         ),
-                        duration: _isGesturing &&
-                                !preferencesProvider.slimeModeEnabled
-                            ? Duration.zero
-                            : const Duration(milliseconds: 150),
+                        duration: duration,
                       ),
                     ),
                   ),
@@ -341,7 +373,10 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   void _onScaleUpdate(
-      ScaleUpdateDetails details, ChartProjection projection, YRange fit) {
+    ScaleUpdateDetails details,
+    ChartProjection projection,
+    YRange fit,
+  ) {
     final focalPoint = details.localFocalPoint;
     final lastFocalPoint = _lastFocalPoint ?? focalPoint;
     final spans = _fingerSpans();
@@ -364,16 +399,21 @@ class _MainGraphState extends State<MainGraph> {
     widget.onViewportUpdate((current) {
       var viewport = current.zoomX(scaleX, anchorX: anchorX);
       if (scaleY != 1.0) {
-        viewport = viewport.zoomY(scaleY,
-            anchorY: anchorY, shown: current.yRange ?? fit, fit: fit);
+        final shown = current.yRange ?? fit;
+        viewport = viewport.zoomY(
+          scaleY,
+          anchorY: anchorY,
+          shown: shown,
+          fit: fit,
+        );
       }
 
       viewport = viewport.panX(-moved.dx / plot.width * viewport.spanX);
       final yRange = viewport.yRange;
       if (yRange == null) return viewport;
-      return viewport.panY(
-          moved.dy / plot.height * (yRange.max - yRange.min),
-          fit: fit);
+
+      final dy = moved.dy / plot.height * (yRange.max - yRange.min);
+      return viewport.panY(dy, fit: fit);
     });
   }
 
@@ -405,7 +445,10 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   LineChartBarData _buildLineBarData(
-      List<FlSpot> spots, ThemeData theme, List<int> showingIndicators) {
+    List<FlSpot> spots,
+    ThemeData theme,
+    List<int> showingIndicators,
+  ) {
     return LineChartBarData(
       spots: spots,
       showingIndicators: showingIndicators,
@@ -420,8 +463,11 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  LineChartBarData _buildBloodTestData(List<FlSpot> bloodSpots, ThemeData theme,
-      List<int> showingIndicators) {
+  LineChartBarData _buildBloodTestData(
+    List<FlSpot> bloodSpots,
+    ThemeData theme,
+    List<int> showingIndicators,
+  ) {
     return LineChartBarData(
       spots: bloodSpots,
       showingIndicators: showingIndicators,
@@ -432,8 +478,11 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  LineChartBarData _buildIntakeData(List<FlSpot> intakeSpots, ThemeData theme,
-      List<int> showingIndicators) {
+  LineChartBarData _buildIntakeData(
+    List<FlSpot> intakeSpots,
+    ThemeData theme,
+    List<int> showingIndicators,
+  ) {
     return LineChartBarData(
       spots: intakeSpots,
       showingIndicators: showingIndicators,
@@ -464,14 +513,18 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   LineTouchData _buildLineTouchData(
-      BuildContext context,
-      ThemeData theme,
-      EstradiolUnit unit,
-      List<BloodTest> bloodTests,
-      List<IntakeMarker> intakeMarkers,
-      LevelUncertainty uncertainty,
-      double spanDays) {
+    BuildContext context,
+    ThemeData theme,
+    EstradiolUnit unit,
+    List<BloodTest> bloodTests,
+    List<IntakeMarker> intakeMarkers,
+    LevelUncertainty? uncertainty,
+    double spanDays,
+  ) {
     final withTime = timeAxisInterval(spanDays) != null;
+    final small = theme.textTheme.bodySmall ?? const TextStyle();
+    final style = small.copyWith(color: theme.colorScheme.onTertiaryContainer);
+    final direction = Directionality.of(context);
 
     return LineTouchData(
       handleBuiltInTouches: false,
@@ -498,24 +551,25 @@ class _MainGraphState extends State<MainGraph> {
         fitInsideVertically: true,
         getTooltipItems: (touchedSpots) {
           return touchedSpots.map((spot) {
+            final series = ChartSeries.values[spot.barIndex];
+            if (series == ChartSeries.intakes) {
+              final text = _intakesLabel(intakeMarkers, spot.x, context);
+              return LineTooltipItem(text, style, textDirection: direction);
+            }
+
             final date = _getDateLabel(spot.x, context, withTime: withTime);
-            final String text = switch (ChartSeries.values[spot.barIndex]) {
-              ChartSeries.levels =>
-                '${t.chartLevelTooltip(date: date, level: _levelWithRange(spot, unit, uncertainty))} ${unit.localizedName}',
-              ChartSeries.bloodTests =>
-                '${t.chartBloodTestLevelTooltip(date: date, level: '${bloodTests.comparisonAt(spot.x).prefix}${spot.y.toStringAsFixed(unit.decimalsToDisplay + 1)}')} ${unit.localizedName}',
-              ChartSeries.intakes => intakeMarkers
-                  .where((marker) => marker.spot.x == spot.x)
-                  .map((marker) => _intakeLabel(marker.intake, context))
-                  .join('\n'),
-            };
-            return LineTooltipItem(
-              text,
-              theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onTertiaryContainer) ??
-                  const TextStyle(),
-              textDirection: Directionality.of(context),
-            );
+            final value = spot.y.toStringAsFixed(unit.decimalsToDisplay + 1);
+            final String reading;
+            if (series == ChartSeries.levels) {
+              final level = _levelWithRange(spot, unit, uncertainty);
+              reading = t.chartLevelTooltip(date: date, level: level);
+            } else {
+              final level = '${bloodTests.comparisonAt(spot.x).prefix}$value';
+              reading = t.chartBloodTestLevelTooltip(date: date, level: level);
+            }
+
+            final text = '$reading ${unit.localizedName}';
+            return LineTooltipItem(text, style, textDirection: direction);
           }).toList();
         },
       ),
@@ -523,7 +577,10 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   FlTitlesData _buildTitlesData(
-      BuildContext context, EstradiolUnit unit, double spanDays) {
+    BuildContext context,
+    EstradiolUnit unit,
+    double spanDays,
+  ) {
     final hourlyInterval = timeAxisInterval(spanDays);
 
     return FlTitlesData(
@@ -542,9 +599,7 @@ class _MainGraphState extends State<MainGraph> {
               child: Transform.rotate(
                 angle: -math.pi / 4,
                 child: Text(
-                  hourlyInterval == null
-                      ? _getDateLabel(value, context)
-                      : _getTimeLabel(value, context),
+                  _axisLabel(value, context, hourlyInterval != null),
                   style: const TextStyle(
                     fontSize: _ChartConstants.labelFontSize,
                   ),
@@ -570,8 +625,16 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  String _getDateLabel(double value, BuildContext context,
-      {bool withTime = false}) {
+  String _axisLabel(double value, BuildContext context, bool hourly) {
+    if (hourly) return _getTimeLabel(value, context);
+    return _getDateLabel(value, context);
+  }
+
+  String _getDateLabel(
+    double value,
+    BuildContext context, {
+    bool withTime = false,
+  }) {
     final date = chartDate(value).toLocal();
     final format = DateFormat.Md(context.intlLanguageTag);
     return (withTime ? format.add_Hm() : format).format(date);
@@ -584,27 +647,37 @@ class _MainGraphState extends State<MainGraph> {
 
   /// The level, followed by the range the uncertainty band gives it.
   String _levelWithRange(
-      FlSpot spot, EstradiolUnit unit, LevelUncertainty uncertainty) {
+    FlSpot spot,
+    EstradiolUnit unit,
+    LevelUncertainty? uncertainty,
+  ) {
     final level = spot.y.toStringAsFixed(unit.decimalsToDisplay + 1);
-    final spread = uncertainty.relativeBandAt(chartDate(spot.x));
+    final spread = uncertainty?.relativeBandAt(chartDate(spot.x)) ?? noSpread;
     if (spread == noSpread) return level;
 
     final low = (spot.y * spread.low).toStringAsFixed(unit.decimalsToDisplay);
-    final high =
-        (spot.y * spread.high).toStringAsFixed(unit.decimalsToDisplay);
+    final high = (spot.y * spread.high).toStringAsFixed(unit.decimalsToDisplay);
     return '$level ($low–$high)';
+  }
+
+  /// The labels of the intakes taken at [x], one after the other.
+  String _intakesLabel(
+    List<IntakeMarker> markers,
+    double x,
+    BuildContext context,
+  ) {
+    final taken = markers.where((marker) => marker.spot.x == x);
+    return taken.map((m) => _intakeLabel(m.intake, context)).join('\n');
   }
 
   /// When the intake was taken, how much of what, and where.
   String _intakeLabel(MedicationIntake intake, BuildContext context) {
-    final taken = DateFormat.yMMMd(context.intlLanguageTag)
-        .add_jm()
-        .format(intake.takenDateTime!.toLocal());
-    final dose =
-        '${intake.takenDose} ${intake.molecule.localizedUnit(intake.dosingBasis)} • '
-        '${intake.molecule.localizedNameWithEster(intake.ester)}';
-    final placements =
-        intake.placements.map((p) => p.localizedName).join(', ');
+    final format = DateFormat.yMMMd(context.intlLanguageTag).add_jm();
+    final taken = format.format(intake.takenDateTime!.toLocal());
+    final unit = intake.molecule.localizedUnit(intake.dosingBasis);
+    final name = intake.molecule.localizedNameWithEster(intake.ester);
+    final dose = '${intake.takenDose} $unit • $name';
+    final placements = intake.placements.map((p) => p.localizedName).join(', ');
 
     return [taken, dose, if (placements.isNotEmpty) placements].join('\n');
   }

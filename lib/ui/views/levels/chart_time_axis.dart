@@ -19,8 +19,7 @@ double? timeAxisInterval(double spanDays) {
   const hourSteps = [1, 2, 3, 6, 12];
 
   if (spanDays >= 3) return null;
-  final hours = hourSteps.firstWhere(
-      (step) => spanDays * Duration.hoursPerDay / step <= maxLabels,
-      orElse: () => hourSteps.last);
+  bool fits(int step) => spanDays * Duration.hoursPerDay / step <= maxLabels;
+  final hours = hourSteps.firstWhere(fits, orElse: () => hourSteps.last);
   return hours / Duration.hoursPerDay;
 }

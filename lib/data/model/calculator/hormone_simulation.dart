@@ -113,8 +113,11 @@ typedef _SimulationIntake = ({
 });
 
 /// We don't track when a patch comes off, so we assume it's until the next logged one from that schedule.
-Iterable<_SimulationIntake> _patches(List<MedicationIntake> patches,
-    IntakeParams twiceWeeklyParams, IntakeParams onceWeeklyParams) sync* {
+Iterable<_SimulationIntake> _patches(
+  List<MedicationIntake> patches,
+  IntakeParams twiceWeeklyParams,
+  IntakeParams onceWeeklyParams,
+) sync* {
   for (final schedule in groupBy(patches, (p) => p.scheduleId).values) {
     schedule.sortBy((p) => p.takenDateTime!);
     final gaps = [
@@ -157,10 +160,15 @@ class HormoneSimulation {
                   time: intake.takenDateTime!,
                   daysWorn: null,
                 ),
-            ..._patches([
-              for (final intake in intakes)
-                if (isSimulated(intake) && _isReleaseRatePatch(intake)) intake,
-            ], patchTwiceWeekly, patchOnceWeekly),
+            ..._patches(
+              [
+                for (final intake in intakes)
+                  if (isSimulated(intake) && _isReleaseRatePatch(intake))
+                    intake,
+              ],
+              patchTwiceWeekly,
+              patchOnceWeekly,
+            ),
           ],
         };
 
