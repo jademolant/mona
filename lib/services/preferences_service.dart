@@ -32,6 +32,8 @@ class PreferencesService extends ChangeNotifier {
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
   static const _uncertaintyBandKey = 'uncertainty_band_enabled';
+  static const _violetThemeKey = 'violet_theme_enabled';
+  static const _calculatorPrefix = 'calculator_';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -43,6 +45,7 @@ class PreferencesService extends ChangeNotifier {
   static const int defaultLogicalDayStartMinutes = 240;
   static const bool defaultSlimeModeEnabled = false;
   static const bool defaultUncertaintyBand = true;
+  static const bool defaultVioletTheme = false;
   static const List<Placement> defaultPlacementsList = [
     PresetPlacement(PlacementPreset.left),
     PresetPlacement(PlacementPreset.right),
@@ -63,6 +66,23 @@ class PreferencesService extends ChangeNotifier {
   Future<void> setCustomThemeEnabled(bool isEnabled) async {
     await _prefs.setBool(_customThemeEnabledKey, isEnabled);
     notifyListeners();
+  }
+
+  bool get violetThemeEnabled =>
+      _prefs.getBool(_violetThemeKey) ?? defaultVioletTheme;
+
+  Future<void> setVioletThemeEnabled(bool isEnabled) async {
+    await _prefs.setBool(_violetThemeKey, isEnabled);
+    notifyListeners();
+  }
+
+  /// What the user last typed in the [field] of the calculator.
+  String? calculatorField(String field) {
+    return _prefs.getString('$_calculatorPrefix$field');
+  }
+
+  Future<void> setCalculatorField(String field, String value) async {
+    await _prefs.setString('$_calculatorPrefix$field', value);
   }
 
   CustomThemeSettings get customTheme {

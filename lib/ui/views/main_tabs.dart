@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Thomas "Seremptos"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -12,6 +13,7 @@ import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
+import 'calculator/calculator_page.dart';
 import 'home/home_page.dart';
 import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
@@ -102,6 +104,13 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
         },
         child: const Icon(Symbols.add_rounded),
       ),
+    ),
+    MainTabConfig(
+      title: t.nav_calculator,
+      page: const CalculatorPage(),
+      icon: Symbols.calculate_rounded,
+      navKey: const ValueKey('navTabCalculator'),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
     ),
   ];
 }

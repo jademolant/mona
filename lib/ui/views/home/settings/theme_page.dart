@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -22,6 +23,12 @@ class ThemePage extends StatelessWidget {
       appBar: AppBar(title: Text(t.theme)),
       body: ListView(
         children: [
+          SwitchListTile(
+            title: Text(t.themeViolet),
+            subtitle: Text(t.themeVioletDescription),
+            value: preferences.violetThemeEnabled,
+            onChanged: (v) => preferences.setVioletThemeEnabled(v),
+          ),
           SwitchListTile(
             title: Text(t.customThemeEnabled),
             value: preferences.customThemeEnabled,

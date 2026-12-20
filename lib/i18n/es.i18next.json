@@ -377,5 +377,22 @@
   "threeMonths": "3 M",
   "sixMonths": "6 M",
   "month": "M",
-  "year": "A"
+  "year": "A",
+  "nav_calculator": "Calculadora",
+  "calculatorDose": "Dosis",
+  "calculatorVialAndSyringe": "Tu vial y tu jeringa",
+  "calculatorTickValue": "Valor de 1 rayita",
+  "calculatorConvertMg": "Convertir miligramos",
+  "calculatorConvertMl": "Convertir mililitros",
+  "calculatorConvertTicks": "Convertir rayitas",
+  "calculatorEnterMg": "Escribe tus mg",
+  "calculatorEnterMl": "Escribe tus mL",
+  "calculatorEnterTicks": "Escribe tus rayitas",
+  "calculatorTicks": "rayitas",
+  "calculatorMolarMass": "Masa molar",
+  "calculatorEnterEstradiol": "Escribe tu nivel de estradiol",
+  "calculatorEnterTestosterone": "Escribe tu nivel de testosterona",
+  "calculatorSavedOnDevice": "Tus datos se guardan solo en este dispositivo",
+  "themeViolet": "Tema violeta",
+  "themeVioletDescription": "Los colores de la calculadora de dosis"
 }

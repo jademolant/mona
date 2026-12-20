@@ -697,6 +697,41 @@ class TranslationsEs extends Translations
   @override
   String get year => 'A';
   @override
+  String get nav_calculator => 'Calculadora';
+  @override
+  String get calculatorDose => 'Dosis';
+  @override
+  String get calculatorVialAndSyringe => 'Tu vial y tu jeringa';
+  @override
+  String get calculatorTickValue => 'Valor de 1 rayita';
+  @override
+  String get calculatorConvertMg => 'Convertir miligramos';
+  @override
+  String get calculatorConvertMl => 'Convertir mililitros';
+  @override
+  String get calculatorConvertTicks => 'Convertir rayitas';
+  @override
+  String get calculatorEnterMg => 'Escribe tus mg';
+  @override
+  String get calculatorEnterMl => 'Escribe tus mL';
+  @override
+  String get calculatorEnterTicks => 'Escribe tus rayitas';
+  @override
+  String get calculatorTicks => 'rayitas';
+  @override
+  String get calculatorMolarMass => 'Masa molar';
+  @override
+  String get calculatorEnterEstradiol => 'Escribe tu nivel de estradiol';
+  @override
+  String get calculatorEnterTestosterone => 'Escribe tu nivel de testosterona';
+  @override
+  String get calculatorSavedOnDevice =>
+      'Tus datos se guardan solo en este dispositivo';
+  @override
+  String get themeViolet => 'Tema violeta';
+  @override
+  String get themeVioletDescription => 'Los colores de la calculadora de dosis';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
         count,
@@ -1244,6 +1279,24 @@ extension on TranslationsEs {
       'sixMonths' => '6 M',
       'month' => 'M',
       'year' => 'A',
+      'nav_calculator' => 'Calculadora',
+      'calculatorDose' => 'Dosis',
+      'calculatorVialAndSyringe' => 'Tu vial y tu jeringa',
+      'calculatorTickValue' => 'Valor de 1 rayita',
+      'calculatorConvertMg' => 'Convertir miligramos',
+      'calculatorConvertMl' => 'Convertir mililitros',
+      'calculatorConvertTicks' => 'Convertir rayitas',
+      'calculatorEnterMg' => 'Escribe tus mg',
+      'calculatorEnterMl' => 'Escribe tus mL',
+      'calculatorEnterTicks' => 'Escribe tus rayitas',
+      'calculatorTicks' => 'rayitas',
+      'calculatorMolarMass' => 'Masa molar',
+      'calculatorEnterEstradiol' => 'Escribe tu nivel de estradiol',
+      'calculatorEnterTestosterone' => 'Escribe tu nivel de testosterona',
+      'calculatorSavedOnDevice' =>
+        'Tus datos se guardan solo en este dispositivo',
+      'themeViolet' => 'Tema violeta',
+      'themeVioletDescription' => 'Los colores de la calculadora de dosis',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
             count,
