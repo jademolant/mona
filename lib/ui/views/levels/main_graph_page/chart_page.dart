@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -9,10 +10,11 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-
+import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_date_buttons.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_graph.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_range_selector.dart';
+import 'package:mona/ui/views/levels/main_graph_page/chart_viewport.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
@@ -24,13 +26,22 @@ class ChartPage extends StatefulWidget {
 }
 
 class _ChartPageState extends State<ChartPage> with MinuteTicker {
-  LevelDuration _duration = LevelDuration.twoWeeks;
-  DateTime targetDate = clock.now().subtract(const Duration(days: 2));
-  bool _isPanning = false;
+  ChartViewport _viewport = _windowOf(
+    LevelDuration.twoWeeks,
+    ChartViewport(
+      targetX: chartX(clock.now().subtract(const Duration(days: 2))),
+      daysBefore: 0,
+      daysAfter: 0,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final dayBoundaries = _dayBoundaries();
+    // No range is selected once the window has been pinched to another width.
+    final duration = LevelDuration.values
+        .where((duration) => _windowOf(duration, _viewport)
+            .hasWindow(_viewport.daysBefore, _viewport.daysAfter))
+        .firstOrNull;
 
     return LiquidGlassBottomClamp(
       child: Scaffold(
@@ -48,38 +59,19 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                     padding: EdgeInsets.symmetric(
                         vertical: 8.0, horizontal: borderPadding),
                     child: ChartRangeSelector(
-                      index: _duration.index,
+                      index: duration?.index,
                       onIndexChanged: (index) => setState(() {
-                        _duration = LevelDuration.values[index];
+                        _viewport =
+                            _windowOf(LevelDuration.values[index], _viewport);
                       }),
                     ),
                   ),
                   Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        return GestureDetector(
-                          onHorizontalDragStart: (_) =>
-                              setState(() => _isPanning = true),
-                          onHorizontalDragUpdate: (details) {
-                            final width = constraints.maxWidth;
-                            if (width <= 0) return;
-                            final shift = _duration.days.inMicroseconds *
-                                ((details.primaryDelta ?? 0) / width);
-                            setState(() {
-                              targetDate = targetDate.subtract(
-                                Duration(microseconds: shift.round()),
-                              );
-                            });
-                          },
-                          onHorizontalDragEnd: (_) =>
-                              setState(() => _isPanning = false),
-                          child: MainGraph(
-                            startDate: dayBoundaries.$1,
-                            endDate: dayBoundaries.$2,
-                            isPanning: _isPanning,
-                          ),
-                        );
-                      },
+                    child: MainGraph(
+                      viewport: _viewport,
+                      onViewportUpdate: (update) => setState(() {
+                        _viewport = update(_viewport);
+                      }),
                     ),
                   ),
                   Padding(
@@ -89,10 +81,15 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                         right: borderPadding,
                         bottom: 24),
                     child: ChartDateButtons(
-                      index: _duration.index,
-                      startDate: targetDate,
+                      startDate: chartDate(_viewport.targetX),
                       onStartDateChanged: (newTargetDate) => setState(() {
-                        targetDate = newTargetDate;
+                        _viewport =
+                            _viewport.withTarget(chartX(newTargetDate));
+                      }),
+                      onReset: () => setState(() {
+                        _viewport = _viewport
+                            .withTarget(chartX(clock.now()))
+                            .withFittedY();
                       }),
                     ),
                   ),
@@ -105,19 +102,18 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
     );
   }
 
-  (DateTime, DateTime) _dayBoundaries() {
-    final (daysBefore, daysAfter) = switch (_duration) {
-      LevelDuration.week => (3, 3),
-      LevelDuration.twoWeeks => (7, 6),
-      LevelDuration.month => (15, 14),
-      LevelDuration.threeMonths => (45, 44),
-      LevelDuration.sixMonths => (90, 89),
-      LevelDuration.year => (182, 182),
+  /// The window a range shows around the target, fitted to the data.
+  static ChartViewport _windowOf(
+      LevelDuration duration, ChartViewport viewport) {
+    final (daysBefore, daysAfter) = switch (duration) {
+      LevelDuration.week => (3.0, 3.0),
+      LevelDuration.twoWeeks => (7.0, 6.0),
+      LevelDuration.month => (15.0, 14.0),
+      LevelDuration.threeMonths => (45.0, 44.0),
+      LevelDuration.sixMonths => (90.0, 89.0),
+      LevelDuration.year => (182.0, 182.0),
     };
 
-    return (
-      targetDate.subtract(Duration(days: daysBefore)),
-      targetDate.add(Duration(days: daysAfter)),
-    );
+    return viewport.withWindow(daysBefore, daysAfter);
   }
 }

@@ -2,6 +2,7 @@
 // SPDX-FileContributor: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: alix "a1ix2"
 // SPDX-FileContributor: minipps <contact@dospuntostr.es>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -112,7 +113,8 @@ typedef _SimulationIntake = ({
 });
 
 /// We don't track when a patch comes off, so we assume it's until the next logged one from that schedule.
-Iterable<_SimulationIntake> _patches(List<MedicationIntake> patches) sync* {
+Iterable<_SimulationIntake> _patches(List<MedicationIntake> patches,
+    IntakeParams twiceWeeklyParams, IntakeParams onceWeeklyParams) sync* {
   for (final schedule in groupBy(patches, (p) => p.scheduleId).values) {
     schedule.sortBy((p) => p.takenDateTime!);
     final gaps = [
@@ -124,7 +126,7 @@ Iterable<_SimulationIntake> _patches(List<MedicationIntake> patches) sync* {
     ];
     final median = gaps.isEmpty ? 0.0 : ([...gaps]..sort())[gaps.length ~/ 2];
     final weekly = median > 5.0;
-    final params = weekly ? patchOnceWeeklyParams : patchTwiceWeeklyParams;
+    final params = weekly ? onceWeeklyParams : twiceWeeklyParams;
     final lastWear = weekly ? 7.0 : 3.5;
 
     for (final (i, patch) in schedule.indexed) {
@@ -142,7 +144,9 @@ class HormoneSimulation {
   final Map<Hormone, List<_SimulationIntake>> _intakes;
 
   HormoneSimulation(
-      List<MedicationIntake> intakes, Map<Ester, IntakeParams> params)
+      List<MedicationIntake> intakes, Map<Ester, IntakeParams> params,
+      {IntakeParams patchTwiceWeekly = patchTwiceWeeklyParams,
+      IntakeParams patchOnceWeekly = patchOnceWeeklyParams})
       : _intakes = {
           Hormone.estradiol: [
             for (final intake in intakes)
@@ -156,7 +160,7 @@ class HormoneSimulation {
             ..._patches([
               for (final intake in intakes)
                 if (isSimulated(intake) && _isReleaseRatePatch(intake)) intake,
-            ]),
+            ], patchTwiceWeekly, patchOnceWeekly),
           ],
         };
 

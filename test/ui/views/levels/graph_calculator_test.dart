@@ -1,12 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/calculator/level_uncertainty.dart';
+import 'package:mona/data/model/calculator/posterior_samples.dart';
+import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
@@ -144,6 +150,134 @@ void main() {
 
       // Assert
       expect(spots.every((s) => s.y > 0.0), isTrue);
+    });
+  });
+
+  group('generateBandSpots', () {
+    final intakes = [intakeAt(0.0)];
+    final uncertainty = LevelUncertainty(intakes, posteriorSamples);
+
+    test('returns an empty band for no intakes', () {
+      // Act
+      final band = calculator.generateBandSpots(
+          [], unit, LevelUncertainty([], posteriorSamples),
+          tMin: simulationDay(0.0), tMax: simulationDay(10.0));
+
+      // Assert
+      expect(band.low, isEmpty);
+      expect(band.high, isEmpty);
+    });
+
+    test('samples both bounds from tMin to tMax', () {
+      // Act
+      final band = calculator.generateBandSpots(intakes, unit, uncertainty,
+          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+
+      // Assert
+      expect(band.low.length, 10);
+      expect(band.high.length, 10);
+      for (var i = 0; i < 10; i++) {
+        final x = chartX(simulationDay(1.0 + i));
+        expect(band.low[i].x, closeTo(x, 1e-9));
+        expect(band.high[i].x, closeTo(x, 1e-9));
+      }
+    });
+
+    test('surrounds the level curve', () {
+      // Act
+      final band = calculator.generateBandSpots(intakes, unit, uncertainty,
+          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+      final levels = calculator.generateLevelsSpots(intakes, unit,
+          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+
+      // Assert
+      for (var i = 0; i < levels.length; i++) {
+        expect(band.low[i].y, lessThan(levels[i].y));
+        expect(band.high[i].y, greaterThan(levels[i].y));
+      }
+    });
+
+    test('scales with the calibration factor', () {
+      // Act
+      final band = calculator.generateBandSpots(intakes, unit, uncertainty,
+          tMin: simulationDay(1.0), tMax: simulationDay(10.0), numPoints: 9);
+      final calibrated = calculator.generateBandSpots(
+          intakes, unit, uncertainty,
+          factor: 2.0,
+          tMin: simulationDay(1.0),
+          tMax: simulationDay(10.0),
+          numPoints: 9);
+
+      // Assert
+      expect(calibrated.low[4].y, closeTo(2 * band.low[4].y, 1e-9));
+      expect(calibrated.high[4].y, closeTo(2 * band.high[4].y, 1e-9));
+    });
+  });
+
+  group('generateIntakeMarkers', () {
+    test('marks each simulated intake at its time, on the level curve', () {
+      // Arrange
+      final intakes = [intakeAt(0.0), intakeAt(7.0)];
+
+      // Act
+      final markers = calculator.generateIntakeMarkers(intakes, unit,
+          tMin: simulationDay(-1.0), tMax: simulationDay(10.0));
+
+      // Assert
+      expect(markers.map((m) => m.intake), intakes);
+      expect(markers.map((m) => m.spot.x),
+          [chartX(simulationDay(0.0)), chartX(simulationDay(7.0))]);
+      expect(markers.first.spot.y, 0.0);
+      expect(
+          markers.last.spot.y,
+          calculator.totalConcentrationAtTime(
+              simulationDay(7.0), intakes, unit));
+    });
+
+    test('applies the calibration factor to the marker level', () {
+      // Arrange
+      final intakes = [intakeAt(0.0), intakeAt(7.0)];
+
+      // Act
+      final markers = calculator.generateIntakeMarkers(intakes, unit,
+          factor: 2.0, tMin: simulationDay(-1.0), tMax: simulationDay(10.0));
+
+      // Assert
+      expect(
+          markers.last.spot.y,
+          calculator.totalConcentrationAtTime(
+              simulationDay(7.0), intakes, unit,
+              factor: 2.0));
+    });
+
+    test('keeps only intakes taken within the tMin/tMax range', () {
+      // Arrange
+      final intakes = [intakeAt(0.0), intakeAt(5.0), intakeAt(9.0)];
+
+      // Act
+      final markers = calculator.generateIntakeMarkers(intakes, unit,
+          tMin: simulationDay(1.0), tMax: simulationDay(8.0));
+
+      // Assert
+      expect(markers.map((m) => m.intake), [intakes[1]]);
+    });
+
+    test('skips intakes that are not part of the simulation', () {
+      // Arrange
+      final notTaken = MedicationIntake(
+        takenDose: Decimal.one,
+        molecule: KnownMolecules.estradiol,
+        administrationRoute: AdministrationRoute.injection,
+        ester: Ester.valerate,
+        dosingBasis: DosingBasis.mass,
+      );
+
+      // Act
+      final markers = calculator.generateIntakeMarkers([notTaken], unit,
+          tMin: simulationDay(-1.0), tMax: simulationDay(10.0));
+
+      // Assert
+      expect(markers, isEmpty);
     });
   });
 

@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Alice Lorido "yakissa" <alice@lori.do>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
-import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
@@ -11,15 +11,15 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 
 class ChartDateButtons extends StatelessWidget {
-  final int index;
   final DateTime startDate;
   final ValueChanged<DateTime> onStartDateChanged;
+  final VoidCallback onReset;
 
   const ChartDateButtons({
     super.key,
-    required this.index,
     required this.startDate,
     required this.onStartDateChanged,
+    required this.onReset,
   });
 
   @override
@@ -45,7 +45,7 @@ class ChartDateButtons extends StatelessWidget {
             backgroundColor: theme.colorScheme.secondary,
             foregroundColor: theme.colorScheme.onSecondary,
           ),
-          onPressed: _resetToToday,
+          onPressed: onReset,
           child: const Icon(Symbols.today_rounded),
         ),
       ],
@@ -66,6 +66,4 @@ class ChartDateButtons extends StatelessWidget {
       onStartDateChanged(picked);
     }
   }
-
-  void _resetToToday() => onStartDateChanged(clock.now());
 }
