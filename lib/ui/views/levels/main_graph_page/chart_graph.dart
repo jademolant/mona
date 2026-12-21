@@ -59,10 +59,14 @@ class MainGraph extends StatefulWidget {
   final ChartViewport viewport;
   final ValueChanged<ViewportUpdate> onViewportUpdate;
 
+  /// The date picked in the calendar, marked with a line of its own.
+  final double? pickedX;
+
   const MainGraph({
     super.key,
     required this.viewport,
     required this.onViewportUpdate,
+    this.pickedX,
   });
 
   @override
@@ -230,12 +234,26 @@ class _MainGraphState extends State<MainGraph> {
       uncertainty,
       viewport.spanX,
     );
-    final todayLine = _buildTodayVerticalLine(
-      theme,
-      todaySpot,
-      tNow,
-      unit,
-      Directionality.of(context),
+    FlSpot? pickedSpot;
+    final pickedX = widget.pickedX;
+    if (pickedX != null && pickedX >= tMin && pickedX <= tMax) {
+      final pickedLevel = GraphCalculator().totalConcentrationAtTime(
+        chartDate(pickedX),
+        intakes,
+        unit,
+        factor: factor,
+      );
+      pickedSpot = FlSpot(pickedX, pickedLevel);
+    }
+    final nowLine = _buildTodayVerticalLine(theme, todaySpot, unit);
+    final pickedLine = _buildPickedVerticalLine(theme, pickedSpot, unit);
+    // The picked line comes first, so that it is drawn under both labels.
+    final dateLines = ExtraLinesData(
+      verticalLines: [
+        if (pickedLine != null) pickedLine,
+        if (nowLine != null) nowLine,
+      ],
+      extraLinesOnTop: true,
     );
     final isInstant = _isGesturing && !preferencesProvider.slimeModeEnabled;
     final duration = isInstant ? Duration.zero : _ChartConstants.animation;
@@ -349,7 +367,7 @@ class _MainGraphState extends State<MainGraph> {
                           betweenBarsData: betweenBarsData,
                           showingTooltipIndicators: tooltipIndicators,
                           lineTouchData: touchData,
-                          extraLinesData: todayLine,
+                          extraLinesData: dateLines,
                         ),
                         duration: duration,
                       ),
@@ -467,30 +485,62 @@ class _MainGraphState extends State<MainGraph> {
     });
   }
 
-  ExtraLinesData? _buildTodayVerticalLine(ThemeData theme, FlSpot? todaySpot,
-      double nowX, EstradiolUnit unit, TextDirection textDirection) {
+  /// A label of a vertical line, kept in reading order in right-to-left text.
+  String _lineLabel(String label) {
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return isRtl ? '\u2067$label\u2069' : label;
+  }
+
+  VerticalLine? _buildTodayVerticalLine(
+    ThemeData theme,
+    FlSpot? todaySpot,
+    EstradiolUnit unit,
+  ) {
     if (todaySpot == null) return null;
 
-    final nowLabel =
-        '${t.chartNowConcentration(value: _fixed(todaySpot.y, unit.decimalsToDisplay))} ${unit.localizedName}';
+    final level = _fixed(todaySpot.y, unit.decimalsToDisplay);
+    final now = t.chartNowConcentration(value: level);
+    final label = _lineLabel('$now ${unit.localizedName}');
+    final color = theme.colorScheme.tertiary;
 
-    return ExtraLinesData(
-      verticalLines: [
-        VerticalLine(
-          x: nowX,
-          color: theme.colorScheme.tertiary,
-          strokeWidth: 2,
-          dashArray: [6, 4],
-          label: VerticalLineLabel(
-            show: true,
-            labelResolver: (_) => textDirection == TextDirection.rtl
-                ? '\u2067$nowLabel\u2069'
-                : nowLabel,
-            style: TextStyle(fontSize: 11, color: theme.colorScheme.tertiary),
-          ),
-        )
-      ],
-      extraLinesOnTop: true,
+    return VerticalLine(
+      x: todaySpot.x,
+      color: color,
+      strokeWidth: 2,
+      dashArray: [6, 4],
+      label: VerticalLineLabel(
+        show: true,
+        labelResolver: (_) => label,
+        style: TextStyle(fontSize: 11, color: color),
+      ),
+    );
+  }
+
+  /// The line of the date picked in the calendar: lighter than the one of
+  /// now, with its label one row higher so that the two never overlap.
+  VerticalLine? _buildPickedVerticalLine(
+    ThemeData theme,
+    FlSpot? pickedSpot,
+    EstradiolUnit unit,
+  ) {
+    if (pickedSpot == null) return null;
+
+    final date = _getDateLabel(pickedSpot.x, context);
+    final level = _fixed(pickedSpot.y, unit.decimalsToDisplay);
+    final label = _lineLabel('$date: $level ${unit.localizedName}');
+    final color = theme.colorScheme.tertiary;
+
+    return VerticalLine(
+      x: pickedSpot.x,
+      color: color.withValues(alpha: 0.5),
+      strokeWidth: 2,
+      dashArray: [6, 4],
+      label: VerticalLineLabel(
+        show: true,
+        padding: const EdgeInsets.fromLTRB(6, 6, 6, 22),
+        labelResolver: (_) => label,
+        style: TextStyle(fontSize: 11, color: color.withValues(alpha: 0.8)),
+      ),
     );
   }
 

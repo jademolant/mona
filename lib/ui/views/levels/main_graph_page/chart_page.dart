@@ -36,6 +36,9 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
     ),
   );
 
+  // The date picked in the calendar, until the chart goes back to today.
+  double? _pickedX;
+
   @override
   Widget build(BuildContext context) {
     // No range is selected once the window has been pinched to another width.
@@ -72,6 +75,7 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                   Expanded(
                     child: MainGraph(
                       viewport: _viewport,
+                      pickedX: _pickedX,
                       onViewportUpdate: (update) => setState(() {
                         _viewport = update(_viewport);
                       }),
@@ -92,10 +96,13 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                           preferences.setUncertaintyBandEnabled,
                       startDate: chartDate(_viewport.targetX),
                       onStartDateChanged: (newTargetDate) => setState(() {
-                        _viewport = _viewport.withTarget(chartX(newTargetDate));
+                        final picked = chartX(newTargetDate);
+                        _pickedX = picked;
+                        _viewport = _viewport.withTarget(picked);
                       }),
                       onReset: () => setState(() {
                         final now = chartX(clock.now());
+                        _pickedX = null;
                         _viewport = _viewport.withTarget(now).withFittedY();
                       }),
                     ),
