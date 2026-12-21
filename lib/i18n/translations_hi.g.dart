@@ -615,6 +615,109 @@ class TranslationsHi extends Translations
   @override
   String get cannotExceedTotalCapacity => 'कुल क्षमता से अधिक नहीं';
   @override
+  String get getInvolved => 'योगदान करें';
+  @override
+  String get reportBug => 'बग की रिपोर्ट करें';
+  @override
+  String get reportBugDescription => 'GitHub पर एक इश्यू खोलें';
+  @override
+  String get translateApp => 'ऐप का अनुवाद करें';
+  @override
+  String get translateAppDescription =>
+      'Weblate पर Mona का अनुवाद करने में मदद करें';
+  @override
+  String get missingTranslation => 'क्या कोई अनुवाद छूट गया है?';
+  @override
+  String get donate => 'दान करें';
+  @override
+  String get donateDescription => 'Ko-fi पर Mona का समर्थन करें';
+  @override
+  String get LevelsCalibration => 'कैलिब्रेशन';
+  @override
+  String get LevelsCalibrationDescription =>
+      'रक्त परीक्षणों के आधार पर सिम्युलेटर को कैलिब्रेट करें';
+  @override
+  String get hrtStartDate => 'HRT शुरू होने की तारीख';
+  @override
+  String get hrtStartDateDefault => 'आपकी पहली खुराक की तारीख';
+  @override
+  String get addWastedAmount => 'अपशिष्ट राशि जोड़ें';
+  @override
+  String get clear => 'साफ़ करें';
+  @override
+  String get addDeadSpace => 'मृत अंतरिक्ष जोड़ें';
+  @override
+  String get suggested => 'सुझाया गया';
+  @override
+  String get deadSpaceStandard => 'मानक';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'कम मृत अंतरिक्ष वाली सिरिंज';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'कम मृत अंतरिक्ष वाली सुई';
+  @override
+  String get deadSpaceFixedNeedle => 'स्थिर सुई वाली सिरिंज';
+  @override
+  String get deadSpaceCustom => 'कस्टम';
+  @override
+  String get enterDeadSpace => 'मृत अंतरिक्ष दर्ज करें';
+  @override
+  String get injectionType => 'इंजेक्शन का प्रकार';
+  @override
+  String get intramuscular => 'इंट्रामस्क्युलर';
+  @override
+  String get subcutaneous => 'सबक्यूटेनियस';
+  @override
+  String get syringeType => 'सिरिंज का प्रकार';
+  @override
+  String get needleType => 'सुई का प्रकार';
+  @override
+  String get notSpecified => 'निर्दिष्ट नहीं';
+  @override
+  String get syringeTypeStandard => 'मानक';
+  @override
+  String get syringeTypeLowDeadSpace => 'कम मृत अंतरिक्ष';
+  @override
+  String get syringeTypeFixedNeedle => 'स्थिर सुई';
+  @override
+  String get needleTypeStandard => 'मानक';
+  @override
+  String get needleTypeLowDeadSpace => 'कम मृत अंतरिक्ष';
+  @override
+  String get ok => 'ठीक है';
+  @override
+  String get valueComparisonEqual => 'बराबर';
+  @override
+  String get valueComparisonBelow => 'बराबर या कम';
+  @override
+  String get valueComparisonAbove => 'बराबर या अधिक';
+  @override
+  String get calculatorTickValue => '1 निशान का मान';
+  @override
+  String get calculatorTicks => 'निशान';
+  @override
+  String get calculatorMolarMass => 'मोलर द्रव्यमान';
+  @override
+  String get calculatorEnterEstradiol => 'आपका एस्ट्राडियोल स्तर';
+  @override
+  String get calculatorEnterTestosterone => 'आपका टेस्टोस्टेरोन स्तर';
+  @override
+  String get levelCalculator => 'स्तर कैलकुलेटर';
+  @override
+  String get doseConcentration => 'एकाग्रता';
+  @override
+  String get decimalSeparator => 'दशमलव विभाजक';
+  @override
+  String get decimalPoint => 'बिंदु (0.5)';
+  @override
+  String get decimalComma => 'अल्पविराम (0,5)';
+  @override
+  String get levelsWidgetTitle => 'एस्ट्राडियोल स्तर';
+  @override
+  String get levelsWidgetDescription =>
+      'इस समय के आसपास आपका अनुमानित एस्ट्राडियोल स्तर दिखाता है';
+  @override
+  String get levelsWidgetPreviewSample => 'अभी 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(
         count,
@@ -1093,6 +1196,59 @@ extension on TranslationsHi {
       'mustBeAtMost' => ({required Object max}) => '${max}',
       'invalidTotalAmount' => 'कुल राशि',
       'cannotExceedTotalCapacity' => 'कुल क्षमता से अधिक नहीं',
+      'getInvolved' => 'योगदान करें',
+      'reportBug' => 'बग की रिपोर्ट करें',
+      'reportBugDescription' => 'GitHub पर एक इश्यू खोलें',
+      'translateApp' => 'ऐप का अनुवाद करें',
+      'translateAppDescription' =>
+        'Weblate पर Mona का अनुवाद करने में मदद करें',
+      'missingTranslation' => 'क्या कोई अनुवाद छूट गया है?',
+      'donate' => 'दान करें',
+      'donateDescription' => 'Ko-fi पर Mona का समर्थन करें',
+      'LevelsCalibration' => 'कैलिब्रेशन',
+      'LevelsCalibrationDescription' =>
+        'रक्त परीक्षणों के आधार पर सिम्युलेटर को कैलिब्रेट करें',
+      'hrtStartDate' => 'HRT शुरू होने की तारीख',
+      'hrtStartDateDefault' => 'आपकी पहली खुराक की तारीख',
+      'addWastedAmount' => 'अपशिष्ट राशि जोड़ें',
+      'clear' => 'साफ़ करें',
+      'addDeadSpace' => 'मृत अंतरिक्ष जोड़ें',
+      'suggested' => 'सुझाया गया',
+      'deadSpaceStandard' => 'मानक',
+      'deadSpaceLowDeadSpaceSyringe' => 'कम मृत अंतरिक्ष वाली सिरिंज',
+      'deadSpaceLowDeadSpaceNeedle' => 'कम मृत अंतरिक्ष वाली सुई',
+      'deadSpaceFixedNeedle' => 'स्थिर सुई वाली सिरिंज',
+      'deadSpaceCustom' => 'कस्टम',
+      'enterDeadSpace' => 'मृत अंतरिक्ष दर्ज करें',
+      'injectionType' => 'इंजेक्शन का प्रकार',
+      'intramuscular' => 'इंट्रामस्क्युलर',
+      'subcutaneous' => 'सबक्यूटेनियस',
+      'syringeType' => 'सिरिंज का प्रकार',
+      'needleType' => 'सुई का प्रकार',
+      'notSpecified' => 'निर्दिष्ट नहीं',
+      'syringeTypeStandard' => 'मानक',
+      'syringeTypeLowDeadSpace' => 'कम मृत अंतरिक्ष',
+      'syringeTypeFixedNeedle' => 'स्थिर सुई',
+      'needleTypeStandard' => 'मानक',
+      'needleTypeLowDeadSpace' => 'कम मृत अंतरिक्ष',
+      'ok' => 'ठीक है',
+      'valueComparisonEqual' => 'बराबर',
+      'valueComparisonBelow' => 'बराबर या कम',
+      'valueComparisonAbove' => 'बराबर या अधिक',
+      'calculatorTickValue' => '1 निशान का मान',
+      'calculatorTicks' => 'निशान',
+      'calculatorMolarMass' => 'मोलर द्रव्यमान',
+      'calculatorEnterEstradiol' => 'आपका एस्ट्राडियोल स्तर',
+      'calculatorEnterTestosterone' => 'आपका टेस्टोस्टेरोन स्तर',
+      'levelCalculator' => 'स्तर कैलकुलेटर',
+      'doseConcentration' => 'एकाग्रता',
+      'decimalSeparator' => 'दशमलव विभाजक',
+      'decimalPoint' => 'बिंदु (0.5)',
+      'decimalComma' => 'अल्पविराम (0,5)',
+      'levelsWidgetTitle' => 'एस्ट्राडियोल स्तर',
+      'levelsWidgetDescription' =>
+        'इस समय के आसपास आपका अनुमानित एस्ट्राडियोल स्तर दिखाता है',
+      'levelsWidgetPreviewSample' => 'अभी 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(
             count,

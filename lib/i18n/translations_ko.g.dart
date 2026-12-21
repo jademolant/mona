@@ -605,6 +605,103 @@ class TranslationsKo extends Translations
   @override
   String get cannotExceedTotalCapacity => '총량을 초과할 수 없음';
   @override
+  String notificationMedicationReminderBodyWeekday({required Object weekday}) =>
+      '${weekday}에 예정됨';
+  @override
+  String get LevelsCalibration => '보정';
+  @override
+  String get LevelsCalibrationDescription => '혈액검사를 기준으로 시뮬레이터 보정';
+  @override
+  String get HrtCounterDescription => 'HRT를 얼마나 했는지와 총 투여 횟수를 표시합니다';
+  @override
+  String get hrtStartDate => 'HRT 시작일';
+  @override
+  String get hrtStartDateDefault => '첫 투여 날짜';
+  @override
+  String get addWastedAmount => '폐기량 추가';
+  @override
+  String get clear => '지우기';
+  @override
+  String get addDeadSpace => '잔여 공간 추가';
+  @override
+  String get suggested => '추천';
+  @override
+  String get deadSpaceStandard => '보통';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => '저잔여 공간 주사기';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => '저잔여 공간 주사바늘';
+  @override
+  String get deadSpaceFixedNeedle => '바늘 일체형 주사기';
+  @override
+  String get deadSpaceCustom => '직접 입력';
+  @override
+  String get enterDeadSpace => '잔여 공간을 입력하세요';
+  @override
+  String get empty_blood_tests => '혈액검사 기록이 여기에 표시됩니다. 추가 버튼으로 시작해 보세요!';
+  @override
+  String dosePerUnitLabel({required Object unit}) => '${unit}당 용량';
+  @override
+  String get syringeType => '주사기 종류';
+  @override
+  String get needleType => '주사바늘 종류';
+  @override
+  String get notSpecified => '지정 안 함';
+  @override
+  String get syringeTypeStandard => '보통';
+  @override
+  String get syringeTypeLowDeadSpace => '저잔여 공간';
+  @override
+  String get syringeTypeFixedNeedle => '바늘 일체형';
+  @override
+  String get needleTypeStandard => '보통';
+  @override
+  String get needleTypeLowDeadSpace => '저잔여 공간';
+  @override
+  String get ok => '확인';
+  @override
+  String get transdermalDrops => '경피 점적액';
+  @override
+  String get valueComparisonEqual => '같음';
+  @override
+  String get valueComparisonBelow => '이하';
+  @override
+  String get valueComparisonAbove => '이상';
+  @override
+  String get applicationSitesDescription => '번갈아 사용하는 부위를 관리합니다';
+  @override
+  String get applicationSitesInstructions =>
+      '번갈아 사용하는 부위를 관리합니다. 부위는 투여 기록을 바탕으로 추천됩니다. 길게 눌러 순서를 바꾸세요.';
+  @override
+  String get placementSuggestionPerScheduleDescription =>
+      '다음 부위 추천에 이 일정의 기록만 사용합니다.';
+  @override
+  String get calculatorTickValue => '눈금 1칸의 값';
+  @override
+  String get calculatorTicks => '눈금';
+  @override
+  String get calculatorMolarMass => '몰 질량';
+  @override
+  String get calculatorEnterEstradiol => '내 에스트라디올 수치';
+  @override
+  String get calculatorEnterTestosterone => '내 테스토스테론 수치';
+  @override
+  String get levelCalculator => '수치 계산기';
+  @override
+  String get doseConcentration => '농도';
+  @override
+  String get decimalSeparator => '소수점 구분 기호';
+  @override
+  String get decimalPoint => '점 (0.5)';
+  @override
+  String get decimalComma => '쉼표 (0,5)';
+  @override
+  String get levelsWidgetTitle => '에스트라디올 수치';
+  @override
+  String get levelsWidgetDescription => '현재 시점 전후의 예상 에스트라디올 수치를 보여 줍니다';
+  @override
+  String get levelsWidgetPreviewSample => '지금 182 pg/mL';
+  @override
   String schedulesCreated({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
         count,
@@ -742,6 +839,18 @@ class TranslationsKo extends Translations
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
         count,
         other: '스프레이',
+      );
+  @override
+  String wipeRemaining({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
+        count,
+        other: '알코올 솜 ${count}개 남음',
+      );
+  @override
+  String administrationRouteUnitImplant({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
+        count,
+        other: '임플란트',
       );
 }
 
@@ -1035,6 +1144,56 @@ extension on TranslationsKo {
       'mustBeAtMost' => ({required Object max}) => '최대 ${max}여야 함',
       'invalidTotalAmount' => '유효하지 않은 합계',
       'cannotExceedTotalCapacity' => '총량을 초과할 수 없음',
+      'notificationMedicationReminderBodyWeekday' =>
+        ({required Object weekday}) => '${weekday}에 예정됨',
+      'LevelsCalibration' => '보정',
+      'LevelsCalibrationDescription' => '혈액검사를 기준으로 시뮬레이터 보정',
+      'HrtCounterDescription' => 'HRT를 얼마나 했는지와 총 투여 횟수를 표시합니다',
+      'hrtStartDate' => 'HRT 시작일',
+      'hrtStartDateDefault' => '첫 투여 날짜',
+      'addWastedAmount' => '폐기량 추가',
+      'clear' => '지우기',
+      'addDeadSpace' => '잔여 공간 추가',
+      'suggested' => '추천',
+      'deadSpaceStandard' => '보통',
+      'deadSpaceLowDeadSpaceSyringe' => '저잔여 공간 주사기',
+      'deadSpaceLowDeadSpaceNeedle' => '저잔여 공간 주사바늘',
+      'deadSpaceFixedNeedle' => '바늘 일체형 주사기',
+      'deadSpaceCustom' => '직접 입력',
+      'enterDeadSpace' => '잔여 공간을 입력하세요',
+      'empty_blood_tests' => '혈액검사 기록이 여기에 표시됩니다. 추가 버튼으로 시작해 보세요!',
+      'dosePerUnitLabel' => ({required Object unit}) => '${unit}당 용량',
+      'syringeType' => '주사기 종류',
+      'needleType' => '주사바늘 종류',
+      'notSpecified' => '지정 안 함',
+      'syringeTypeStandard' => '보통',
+      'syringeTypeLowDeadSpace' => '저잔여 공간',
+      'syringeTypeFixedNeedle' => '바늘 일체형',
+      'needleTypeStandard' => '보통',
+      'needleTypeLowDeadSpace' => '저잔여 공간',
+      'ok' => '확인',
+      'transdermalDrops' => '경피 점적액',
+      'valueComparisonEqual' => '같음',
+      'valueComparisonBelow' => '이하',
+      'valueComparisonAbove' => '이상',
+      'applicationSitesDescription' => '번갈아 사용하는 부위를 관리합니다',
+      'applicationSitesInstructions' =>
+        '번갈아 사용하는 부위를 관리합니다. 부위는 투여 기록을 바탕으로 추천됩니다. 길게 눌러 순서를 바꾸세요.',
+      'placementSuggestionPerScheduleDescription' =>
+        '다음 부위 추천에 이 일정의 기록만 사용합니다.',
+      'calculatorTickValue' => '눈금 1칸의 값',
+      'calculatorTicks' => '눈금',
+      'calculatorMolarMass' => '몰 질량',
+      'calculatorEnterEstradiol' => '내 에스트라디올 수치',
+      'calculatorEnterTestosterone' => '내 테스토스테론 수치',
+      'levelCalculator' => '수치 계산기',
+      'doseConcentration' => '농도',
+      'decimalSeparator' => '소수점 구분 기호',
+      'decimalPoint' => '점 (0.5)',
+      'decimalComma' => '쉼표 (0,5)',
+      'levelsWidgetTitle' => '에스트라디올 수치',
+      'levelsWidgetDescription' => '현재 시점 전후의 예상 에스트라디올 수치를 보여 줍니다',
+      'levelsWidgetPreviewSample' => '지금 182 pg/mL',
       'schedulesCreated' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
             count,
@@ -1150,6 +1309,16 @@ extension on TranslationsKo {
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
             count,
             other: '스프레이',
+          ),
+      'wipeRemaining' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
+            count,
+            other: '알코올 솜 ${count}개 남음',
+          ),
+      'administrationRouteUnitImplant' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
+            count,
+            other: '임플란트',
           ),
       _ => null,
     };

@@ -693,6 +693,33 @@ class TranslationsEnGb extends Translations
   @override
   String get cannotExceedTotalCapacity => 'Cannot exceed total capacity';
   @override
+  String get calculatorTickValue => 'Value of 1 tick';
+  @override
+  String get calculatorTicks => 'ticks';
+  @override
+  String get calculatorMolarMass => 'Molar mass';
+  @override
+  String get calculatorEnterEstradiol => 'Your oestradiol level';
+  @override
+  String get calculatorEnterTestosterone => 'Your testosterone level';
+  @override
+  String get levelCalculator => 'Level calculator';
+  @override
+  String get doseConcentration => 'Concentration';
+  @override
+  String get decimalSeparator => 'Decimal separator';
+  @override
+  String get decimalPoint => 'Point (0.5)';
+  @override
+  String get decimalComma => 'Comma (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Oestradiol levels';
+  @override
+  String get levelsWidgetDescription =>
+      'Show your estimated oestradiol level around now';
+  @override
+  String get levelsWidgetPreviewSample => 'Now 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
@@ -1211,6 +1238,20 @@ extension on TranslationsEnGb {
       'mustBeAtMost' => ({required Object max}) => 'Must be at most ${max}',
       'invalidTotalAmount' => 'Invalid total amount',
       'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
+      'calculatorTickValue' => 'Value of 1 tick',
+      'calculatorTicks' => 'ticks',
+      'calculatorMolarMass' => 'Molar mass',
+      'calculatorEnterEstradiol' => 'Your oestradiol level',
+      'calculatorEnterTestosterone' => 'Your testosterone level',
+      'levelCalculator' => 'Level calculator',
+      'doseConcentration' => 'Concentration',
+      'decimalSeparator' => 'Decimal separator',
+      'decimalPoint' => 'Point (0.5)',
+      'decimalComma' => 'Comma (0,5)',
+      'levelsWidgetTitle' => 'Oestradiol levels',
+      'levelsWidgetDescription' =>
+        'Show your estimated oestradiol level around now',
+      'levelsWidgetPreviewSample' => 'Now 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

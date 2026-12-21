@@ -644,6 +644,92 @@ class TranslationsNl extends Translations
   @override
   String get unitMicrogramPerL => 'µg/L';
   @override
+  String get LevelsCalibration => 'Kalibratie';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Kalibreer de simulator op basis van bloedwaardentesten';
+  @override
+  String get hrtStartDate => 'Startdatum HRT';
+  @override
+  String get hrtStartDateDefault => 'Datum van je eerste intake';
+  @override
+  String get addWastedAmount => 'Verloren hoeveelheid toevoegen';
+  @override
+  String get clear => 'Wissen';
+  @override
+  String get addDeadSpace => 'Dode ruimte toevoegen';
+  @override
+  String get suggested => 'Voorgesteld';
+  @override
+  String get deadSpaceStandard => 'Standaard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe =>
+      'Injectiespuit met weinig dode ruimte';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Naald met weinig dode ruimte';
+  @override
+  String get deadSpaceFixedNeedle => 'Injectiespuit met vaste naald';
+  @override
+  String get deadSpaceCustom => 'Aangepast';
+  @override
+  String get enterDeadSpace => 'Voer een dode ruimte in';
+  @override
+  String get syringeType => 'Type injectiespuit';
+  @override
+  String get needleType => 'Type naald';
+  @override
+  String get notSpecified => 'Niet opgegeven';
+  @override
+  String get syringeTypeStandard => 'Standaard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Weinig dode ruimte';
+  @override
+  String get syringeTypeFixedNeedle => 'Vaste naald';
+  @override
+  String get needleTypeStandard => 'Standaard';
+  @override
+  String get needleTypeLowDeadSpace => 'Weinig dode ruimte';
+  @override
+  String get ok => 'OK';
+  @override
+  String get deliveryForm => 'Vorm';
+  @override
+  String get valueComparisonEqual => 'Gelijk aan';
+  @override
+  String get valueComparisonBelow => 'Gelijk aan of lager dan';
+  @override
+  String get valueComparisonAbove => 'Gelijk aan of hoger dan';
+  @override
+  String get applicationSitesInstructions =>
+      'Beheer de plekken waartussen je afwisselt. Plekken worden voorgesteld op basis van je intakegeschiedenis. Houd ingedrukt om de volgorde te wijzigen.';
+  @override
+  String get calculatorTickValue => 'Waarde van 1 streepje';
+  @override
+  String get calculatorTicks => 'streepjes';
+  @override
+  String get calculatorMolarMass => 'Molaire massa';
+  @override
+  String get calculatorEnterEstradiol => 'Je oestradiol niveau';
+  @override
+  String get calculatorEnterTestosterone => 'Je testosteron niveau';
+  @override
+  String get levelCalculator => 'Waardencalculator';
+  @override
+  String get doseConcentration => 'Concentratie';
+  @override
+  String get decimalSeparator => 'Decimaalteken';
+  @override
+  String get decimalPoint => 'Punt (0.5)';
+  @override
+  String get decimalComma => 'Komma (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Oestradiol niveaus';
+  @override
+  String get levelsWidgetDescription =>
+      'Toont je geschatte oestradiol niveau rond dit moment';
+  @override
+  String get levelsWidgetPreviewSample => 'Nu 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
@@ -1138,6 +1224,50 @@ extension on TranslationsNl {
           'Moet op z\'n minst ${max} zijn',
       'unitNgPerL' => 'ng/L',
       'unitMicrogramPerL' => 'µg/L',
+      'LevelsCalibration' => 'Kalibratie',
+      'LevelsCalibrationDescription' =>
+        'Kalibreer de simulator op basis van bloedwaardentesten',
+      'hrtStartDate' => 'Startdatum HRT',
+      'hrtStartDateDefault' => 'Datum van je eerste intake',
+      'addWastedAmount' => 'Verloren hoeveelheid toevoegen',
+      'clear' => 'Wissen',
+      'addDeadSpace' => 'Dode ruimte toevoegen',
+      'suggested' => 'Voorgesteld',
+      'deadSpaceStandard' => 'Standaard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Injectiespuit met weinig dode ruimte',
+      'deadSpaceLowDeadSpaceNeedle' => 'Naald met weinig dode ruimte',
+      'deadSpaceFixedNeedle' => 'Injectiespuit met vaste naald',
+      'deadSpaceCustom' => 'Aangepast',
+      'enterDeadSpace' => 'Voer een dode ruimte in',
+      'syringeType' => 'Type injectiespuit',
+      'needleType' => 'Type naald',
+      'notSpecified' => 'Niet opgegeven',
+      'syringeTypeStandard' => 'Standaard',
+      'syringeTypeLowDeadSpace' => 'Weinig dode ruimte',
+      'syringeTypeFixedNeedle' => 'Vaste naald',
+      'needleTypeStandard' => 'Standaard',
+      'needleTypeLowDeadSpace' => 'Weinig dode ruimte',
+      'ok' => 'OK',
+      'deliveryForm' => 'Vorm',
+      'valueComparisonEqual' => 'Gelijk aan',
+      'valueComparisonBelow' => 'Gelijk aan of lager dan',
+      'valueComparisonAbove' => 'Gelijk aan of hoger dan',
+      'applicationSitesInstructions' =>
+        'Beheer de plekken waartussen je afwisselt. Plekken worden voorgesteld op basis van je intakegeschiedenis. Houd ingedrukt om de volgorde te wijzigen.',
+      'calculatorTickValue' => 'Waarde van 1 streepje',
+      'calculatorTicks' => 'streepjes',
+      'calculatorMolarMass' => 'Molaire massa',
+      'calculatorEnterEstradiol' => 'Je oestradiol niveau',
+      'calculatorEnterTestosterone' => 'Je testosteron niveau',
+      'levelCalculator' => 'Waardencalculator',
+      'doseConcentration' => 'Concentratie',
+      'decimalSeparator' => 'Decimaalteken',
+      'decimalPoint' => 'Punt (0.5)',
+      'decimalComma' => 'Komma (0,5)',
+      'levelsWidgetTitle' => 'Oestradiol niveaus',
+      'levelsWidgetDescription' =>
+        'Toont je geschatte oestradiol niveau rond dit moment',
+      'levelsWidgetPreviewSample' => 'Nu 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
             count,

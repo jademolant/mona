@@ -377,5 +377,18 @@
   "mustBeBetween1And28": "Doit être entre 1 et 28",
   "mustBeAtMost": "Doit être moins de {{max}}",
   "invalidTotalAmount": "Montant total invalide",
-  "cannotExceedTotalCapacity": "Ne peut pas dépasser la capacité totale"
+  "cannotExceedTotalCapacity": "Ne peut pas dépasser la capacité totale",
+  "calculatorTickValue": "Valeur d'une graduation",
+  "calculatorTicks": "graduations",
+  "calculatorMolarMass": "Masse molaire",
+  "calculatorEnterEstradiol": "Votre taux d'estradiol",
+  "calculatorEnterTestosterone": "Votre taux de testostérone",
+  "levelCalculator": "Calculateur de taux",
+  "doseConcentration": "Concentration",
+  "decimalSeparator": "Séparateur décimal",
+  "decimalPoint": "Point (0.5)",
+  "decimalComma": "Virgule (0,5)",
+  "levelsWidgetTitle": "Taux d'estradiol",
+  "levelsWidgetDescription": "Affiche votre taux d'estradiol estimé autour de maintenant",
+  "levelsWidgetPreviewSample": "Maintenant 182 pg/mL"
 }

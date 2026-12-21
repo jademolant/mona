@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hrt_widget_title">‫HRT پر وقت</string>
-    <string name="hrt_widget_description">‫آپ کتنے وقت سے HRT پر ہیں اور اپنی مکمل مدخل دکھائیے‫</string>
+    <string name="hrt_widget_title">ایسٹراڈیول کی سطحیں</string>
+    <string name="hrt_widget_description">اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے</string>
     <string name="hrt_home_widget_placeholder">‫اپنی پہلی مدخل لاگ کرنے کے لئے Mona کھولیے</string>
-    <string name="hrt_widget_preview_sample">‫8 مہینوں سے HRT پر</string>
-    <string name="hrt_widget_preview_intake_sample">16 مدخل لاگ شدہ</string>
+    <string name="hrt_widget_preview_level_sample">ابھی 182 pg/mL</string>
 </resources>

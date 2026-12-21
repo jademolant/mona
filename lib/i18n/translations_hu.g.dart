@@ -641,6 +641,86 @@ class TranslationsHu extends Translations
   @override
   String dosePerUnitLabel({required Object unit}) => 'Dózis per ${unit}';
   @override
+  String get LevelsCalibration => 'Kalibrálás';
+  @override
+  String get LevelsCalibrationDescription =>
+      'A szimulátor kalibrálása a vérvételek alapján';
+  @override
+  String get hrtStartDate => 'A HRT kezdő dátuma';
+  @override
+  String get hrtStartDateDefault => 'Az első beviteled dátuma';
+  @override
+  String get addWastedAmount => 'Elpazarolt mennyiség hozzáadása';
+  @override
+  String get clear => 'Törlés';
+  @override
+  String get addDeadSpace => 'Holttér hozzáadása';
+  @override
+  String get suggested => 'Javasolt';
+  @override
+  String get deadSpaceStandard => 'Átlagos';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Kis holtterű fecskendő';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Kis holtterű tű';
+  @override
+  String get deadSpaceFixedNeedle => 'Fix tűs fecskendő';
+  @override
+  String get deadSpaceCustom => 'Egyéni';
+  @override
+  String get enterDeadSpace => 'Add meg a holtteret';
+  @override
+  String get syringeType => 'Fecskendő típusa';
+  @override
+  String get needleType => 'Tű típusa';
+  @override
+  String get notSpecified => 'Nincs megadva';
+  @override
+  String get syringeTypeStandard => 'Átlagos';
+  @override
+  String get syringeTypeLowDeadSpace => 'Kis holttér';
+  @override
+  String get syringeTypeFixedNeedle => 'Fix tű';
+  @override
+  String get needleTypeStandard => 'Átlagos';
+  @override
+  String get needleTypeLowDeadSpace => 'Kis holttér';
+  @override
+  String get ok => 'OK';
+  @override
+  String get valueComparisonEqual => 'Egyenlő';
+  @override
+  String get valueComparisonBelow => 'Legfeljebb';
+  @override
+  String get valueComparisonAbove => 'Legalább';
+  @override
+  String get calculatorTickValue => 'Egy beosztás értéke';
+  @override
+  String get calculatorTicks => 'beosztás';
+  @override
+  String get calculatorMolarMass => 'Moláris tömeg';
+  @override
+  String get calculatorEnterEstradiol => 'Az ösztradiol szinted';
+  @override
+  String get calculatorEnterTestosterone => 'A tesztoszteron szinted';
+  @override
+  String get levelCalculator => 'Szintkalkulátor';
+  @override
+  String get doseConcentration => 'Koncentráció';
+  @override
+  String get decimalSeparator => 'Tizedesjel';
+  @override
+  String get decimalPoint => 'Pont (0.5)';
+  @override
+  String get decimalComma => 'Vessző (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Ösztradiol szintek';
+  @override
+  String get levelsWidgetDescription =>
+      'Megmutatja a becsült ösztradiol szintedet a jelenlegi időpont körül';
+  @override
+  String get levelsWidgetPreviewSample => 'Most 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
         count,
@@ -1134,6 +1214,47 @@ extension on TranslationsHu {
       'invalidTotalAmount' => 'Érvénytelen mennyiség',
       'cannotExceedTotalCapacity' => 'Nem lépheti túl a kapacítást',
       'dosePerUnitLabel' => ({required Object unit}) => 'Dózis per ${unit}',
+      'LevelsCalibration' => 'Kalibrálás',
+      'LevelsCalibrationDescription' =>
+        'A szimulátor kalibrálása a vérvételek alapján',
+      'hrtStartDate' => 'A HRT kezdő dátuma',
+      'hrtStartDateDefault' => 'Az első beviteled dátuma',
+      'addWastedAmount' => 'Elpazarolt mennyiség hozzáadása',
+      'clear' => 'Törlés',
+      'addDeadSpace' => 'Holttér hozzáadása',
+      'suggested' => 'Javasolt',
+      'deadSpaceStandard' => 'Átlagos',
+      'deadSpaceLowDeadSpaceSyringe' => 'Kis holtterű fecskendő',
+      'deadSpaceLowDeadSpaceNeedle' => 'Kis holtterű tű',
+      'deadSpaceFixedNeedle' => 'Fix tűs fecskendő',
+      'deadSpaceCustom' => 'Egyéni',
+      'enterDeadSpace' => 'Add meg a holtteret',
+      'syringeType' => 'Fecskendő típusa',
+      'needleType' => 'Tű típusa',
+      'notSpecified' => 'Nincs megadva',
+      'syringeTypeStandard' => 'Átlagos',
+      'syringeTypeLowDeadSpace' => 'Kis holttér',
+      'syringeTypeFixedNeedle' => 'Fix tű',
+      'needleTypeStandard' => 'Átlagos',
+      'needleTypeLowDeadSpace' => 'Kis holttér',
+      'ok' => 'OK',
+      'valueComparisonEqual' => 'Egyenlő',
+      'valueComparisonBelow' => 'Legfeljebb',
+      'valueComparisonAbove' => 'Legalább',
+      'calculatorTickValue' => 'Egy beosztás értéke',
+      'calculatorTicks' => 'beosztás',
+      'calculatorMolarMass' => 'Moláris tömeg',
+      'calculatorEnterEstradiol' => 'Az ösztradiol szinted',
+      'calculatorEnterTestosterone' => 'A tesztoszteron szinted',
+      'levelCalculator' => 'Szintkalkulátor',
+      'doseConcentration' => 'Koncentráció',
+      'decimalSeparator' => 'Tizedesjel',
+      'decimalPoint' => 'Pont (0.5)',
+      'decimalComma' => 'Vessző (0,5)',
+      'levelsWidgetTitle' => 'Ösztradiol szintek',
+      'levelsWidgetDescription' =>
+        'Megmutatja a becsült ösztradiol szintedet a jelenlegi időpont körül',
+      'levelsWidgetPreviewSample' => 'Most 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
             count,

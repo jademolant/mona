@@ -642,6 +642,79 @@ class TranslationsTh extends Translations
   @override
   String mustBeAtMost({required Object max}) => 'ได้มากที่สุด ${max}';
   @override
+  String get LevelsCalibration => 'การปรับเทียบ';
+  @override
+  String get LevelsCalibrationDescription => 'ปรับเทียบตัวจำลองตามผลตรวจเลือด';
+  @override
+  String get hrtStartDate => 'วันที่เริ่มเทคฮอร์โมน';
+  @override
+  String get hrtStartDateDefault => 'วันที่เทคฮอร์โมนครั้งแรกของคุณ';
+  @override
+  String get addWastedAmount => 'เพิ่มปริมาณที่เสียไป';
+  @override
+  String get clear => 'ล้าง';
+  @override
+  String get addDeadSpace => 'เพิ่มปริมาณเว้นเปล่า';
+  @override
+  String get suggested => 'แนะนำ';
+  @override
+  String get deadSpaceStandard => 'ปกติ';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'กระบอกฉีดยาแบบปริมาณเว้นเปล่าต่ำ';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'เข็มฉีดยาแบบปริมาณเว้นเปล่าต่ำ';
+  @override
+  String get deadSpaceFixedNeedle => 'กระบอกฉีดยาแบบเข็มติดตาย';
+  @override
+  String get deadSpaceCustom => 'กำหนดเอง';
+  @override
+  String get enterDeadSpace => 'กรอกปริมาณเว้นเปล่า';
+  @override
+  String get syringeType => 'ชนิดกระบอกฉีดยา';
+  @override
+  String get needleType => 'ชนิดเข็มฉีดยา';
+  @override
+  String get notSpecified => 'ไม่ระบุ';
+  @override
+  String get syringeTypeStandard => 'ปกติ';
+  @override
+  String get syringeTypeLowDeadSpace => 'ปริมาณเว้นเปล่าต่ำ';
+  @override
+  String get syringeTypeFixedNeedle => 'เข็มติดตาย';
+  @override
+  String get needleTypeStandard => 'ปกติ';
+  @override
+  String get needleTypeLowDeadSpace => 'ปริมาณเว้นเปล่าต่ำ';
+  @override
+  String get ok => 'ตกลง';
+  @override
+  String get calculatorTickValue => 'ค่าของ 1 ขีด';
+  @override
+  String get calculatorTicks => 'ขีด';
+  @override
+  String get calculatorMolarMass => 'มวลโมลาร์';
+  @override
+  String get calculatorEnterEstradiol => 'ระดับเอสตราไดออลของคุณ';
+  @override
+  String get calculatorEnterTestosterone => 'ระดับเทสโทสเตอโรนของคุณ';
+  @override
+  String get levelCalculator => 'เครื่องคำนวณระดับฮอร์โมน';
+  @override
+  String get doseConcentration => 'ความเข้มข้น';
+  @override
+  String get decimalSeparator => 'ตัวคั่นทศนิยม';
+  @override
+  String get decimalPoint => 'จุด (0.5)';
+  @override
+  String get decimalComma => 'จุลภาค (0,5)';
+  @override
+  String get levelsWidgetTitle => 'ระดับเอสตราไดออล';
+  @override
+  String get levelsWidgetDescription =>
+      'แสดงระดับเอสตราไดออลโดยประมาณของคุณในช่วงเวลาปัจจุบัน';
+  @override
+  String get levelsWidgetPreviewSample => 'ตอนนี้ 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
         count,
@@ -1108,6 +1181,43 @@ extension on TranslationsTh {
       'applicationSitesInstructions' =>
         'จัดการสถานที่ใช้ยาที่จะวนเรื่อยๆ สถานที่จะถูกแนะนำตามประวัติการเทค กดค้างเพื่อเรียงใหม่',
       'mustBeAtMost' => ({required Object max}) => 'ได้มากที่สุด ${max}',
+      'LevelsCalibration' => 'การปรับเทียบ',
+      'LevelsCalibrationDescription' => 'ปรับเทียบตัวจำลองตามผลตรวจเลือด',
+      'hrtStartDate' => 'วันที่เริ่มเทคฮอร์โมน',
+      'hrtStartDateDefault' => 'วันที่เทคฮอร์โมนครั้งแรกของคุณ',
+      'addWastedAmount' => 'เพิ่มปริมาณที่เสียไป',
+      'clear' => 'ล้าง',
+      'addDeadSpace' => 'เพิ่มปริมาณเว้นเปล่า',
+      'suggested' => 'แนะนำ',
+      'deadSpaceStandard' => 'ปกติ',
+      'deadSpaceLowDeadSpaceSyringe' => 'กระบอกฉีดยาแบบปริมาณเว้นเปล่าต่ำ',
+      'deadSpaceLowDeadSpaceNeedle' => 'เข็มฉีดยาแบบปริมาณเว้นเปล่าต่ำ',
+      'deadSpaceFixedNeedle' => 'กระบอกฉีดยาแบบเข็มติดตาย',
+      'deadSpaceCustom' => 'กำหนดเอง',
+      'enterDeadSpace' => 'กรอกปริมาณเว้นเปล่า',
+      'syringeType' => 'ชนิดกระบอกฉีดยา',
+      'needleType' => 'ชนิดเข็มฉีดยา',
+      'notSpecified' => 'ไม่ระบุ',
+      'syringeTypeStandard' => 'ปกติ',
+      'syringeTypeLowDeadSpace' => 'ปริมาณเว้นเปล่าต่ำ',
+      'syringeTypeFixedNeedle' => 'เข็มติดตาย',
+      'needleTypeStandard' => 'ปกติ',
+      'needleTypeLowDeadSpace' => 'ปริมาณเว้นเปล่าต่ำ',
+      'ok' => 'ตกลง',
+      'calculatorTickValue' => 'ค่าของ 1 ขีด',
+      'calculatorTicks' => 'ขีด',
+      'calculatorMolarMass' => 'มวลโมลาร์',
+      'calculatorEnterEstradiol' => 'ระดับเอสตราไดออลของคุณ',
+      'calculatorEnterTestosterone' => 'ระดับเทสโทสเตอโรนของคุณ',
+      'levelCalculator' => 'เครื่องคำนวณระดับฮอร์โมน',
+      'doseConcentration' => 'ความเข้มข้น',
+      'decimalSeparator' => 'ตัวคั่นทศนิยม',
+      'decimalPoint' => 'จุด (0.5)',
+      'decimalComma' => 'จุลภาค (0,5)',
+      'levelsWidgetTitle' => 'ระดับเอสตราไดออล',
+      'levelsWidgetDescription' =>
+        'แสดงระดับเอสตราไดออลโดยประมาณของคุณในช่วงเวลาปัจจุบัน',
+      'levelsWidgetPreviewSample' => 'ตอนนี้ 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
             count,

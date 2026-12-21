@@ -1024,6 +1024,16 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Comma (0,5)'
   String get decimalComma => 'Comma (0,5)';
 
+  /// en: 'Estradiol levels'
+  String get levelsWidgetTitle => 'Estradiol levels';
+
+  /// en: 'Show your estimated estradiol level around now'
+  String get levelsWidgetDescription =>
+      'Show your estimated estradiol level around now';
+
+  /// en: 'Now 182 pg/mL'
+  String get levelsWidgetPreviewSample => 'Now 182 pg/mL';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1577,6 +1587,10 @@ extension on Translations {
       'decimalSeparator' => 'Decimal separator',
       'decimalPoint' => 'Point (0.5)',
       'decimalComma' => 'Comma (0,5)',
+      'levelsWidgetTitle' => 'Estradiol levels',
+      'levelsWidgetDescription' =>
+        'Show your estimated estradiol level around now',
+      'levelsWidgetPreviewSample' => 'Now 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

@@ -560,6 +560,162 @@ class TranslationsPt extends Translations
   @override
   String get mustBeBetween1And28 => 'Deve estar entre 1 e 28';
   @override
+  String get asNeeded => 'Quando necessário';
+  @override
+  String get scheduleFrequencyDailyDescription =>
+      'Todos os dias, a horas específicas';
+  @override
+  String get scheduleFrequencyIntervalDescription => 'De poucos em poucos dias';
+  @override
+  String get scheduleFrequencyWeeklyDescription => 'Em certos dias da semana';
+  @override
+  String get scheduleFrequencyMonthlyDescription =>
+      'No mesmo dia todos os meses';
+  @override
+  String get scheduleFrequencyAsNeeded => 'Quando necessário';
+  @override
+  String get scheduleFrequencyAsNeededDescription => 'Sem horário fixo';
+  @override
+  String get getInvolved => 'Participar';
+  @override
+  String get reportBug => 'Reportar um erro';
+  @override
+  String get reportBugDescription => 'Abrir uma issue no GitHub';
+  @override
+  String get translateApp => 'Traduzir a aplicação';
+  @override
+  String get translateAppDescription => 'Ajuda a traduzir a Mona no Weblate';
+  @override
+  String get missingTranslation => 'Falta alguma tradução?';
+  @override
+  String get donate => 'Doar';
+  @override
+  String get donateDescription => 'Apoia a Mona no Ko-fi';
+  @override
+  String get backupSaved => 'Cópia de segurança guardada';
+  @override
+  String get secretSettings => 'Definições secretas';
+  @override
+  String get slimeMode => 'Modo slime';
+  @override
+  String get LevelsCalibration => 'Calibração';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Calibrar o simulador com base nos exames de sangue';
+  @override
+  String get hrtStartDate => 'Data de início da TH';
+  @override
+  String get hrtStartDateDefault => 'Data da tua primeira dose';
+  @override
+  String get addWastedAmount => 'Adicionar quantidade desperdiçada';
+  @override
+  String get clear => 'Limpar';
+  @override
+  String get addDeadSpace => 'Adicionar espaço morto';
+  @override
+  String get suggested => 'Sugerido';
+  @override
+  String get deadSpaceStandard => 'Padrão';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Seringa de baixo espaço morto';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Agulha de baixo espaço morto';
+  @override
+  String get deadSpaceFixedNeedle => 'Seringa de agulha fixa';
+  @override
+  String get deadSpaceCustom => 'Personalizado';
+  @override
+  String get enterDeadSpace => 'Introduz um espaço morto';
+  @override
+  String get injectionType => 'Tipo de injeção';
+  @override
+  String get intramuscular => 'Intramuscular';
+  @override
+  String get subcutaneous => 'Subcutânea';
+  @override
+  String get empty_levels =>
+      'Adiciona um exame de sangue ou regista uma injeção de estradiol para começar';
+  @override
+  String get estradiolLevelsTitle => 'Níveis de estradiol';
+  @override
+  String get week => 'S';
+  @override
+  String get twoWeeks => '2 S';
+  @override
+  String get threeMonths => '3 M';
+  @override
+  String get sixMonths => '6 M';
+  @override
+  String get month => 'M';
+  @override
+  String get year => 'A';
+  @override
+  String get syringeType => 'Tipo de seringa';
+  @override
+  String get needleType => 'Tipo de agulha';
+  @override
+  String get notSpecified => 'Não especificado';
+  @override
+  String get syringeTypeStandard => 'Padrão';
+  @override
+  String get syringeTypeLowDeadSpace => 'Baixo espaço morto';
+  @override
+  String get syringeTypeFixedNeedle => 'Agulha fixa';
+  @override
+  String get needleTypeStandard => 'Padrão';
+  @override
+  String get needleTypeLowDeadSpace => 'Baixo espaço morto';
+  @override
+  String get ok => 'OK';
+  @override
+  String get deliveryForm => 'Forma';
+  @override
+  String get deliveryFormPump => 'Doseador';
+  @override
+  String get deliveryFormSachet => 'Saqueta';
+  @override
+  String get deliveryFormGram => 'Bisnaga';
+  @override
+  String get valueComparisonEqual => 'Igual a';
+  @override
+  String get valueComparisonBelow => 'Igual ou inferior a';
+  @override
+  String get valueComparisonAbove => 'Igual ou superior a';
+  @override
+  String get applicationSites => 'Locais de aplicação';
+  @override
+  String get applicationSitesInstructions =>
+      'Gere os locais entre os quais alternas. Os locais são sugeridos com base no teu histórico de doses. Mantém premido para reordenar.';
+  @override
+  String mustBeAtMost({required Object max}) => 'Não pode exceder ${max}';
+  @override
+  String get calculatorTickValue => 'Valor de 1 tracinho';
+  @override
+  String get calculatorTicks => 'tracinhos';
+  @override
+  String get calculatorMolarMass => 'Massa molar';
+  @override
+  String get calculatorEnterEstradiol => 'O teu nível de estradiol';
+  @override
+  String get calculatorEnterTestosterone => 'O teu nível de testosterona';
+  @override
+  String get levelCalculator => 'Calculadora de níveis';
+  @override
+  String get doseConcentration => 'Concentração';
+  @override
+  String get decimalSeparator => 'Separador decimal';
+  @override
+  String get decimalPoint => 'Ponto (0.5)';
+  @override
+  String get decimalComma => 'Vírgula (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Níveis de estradiol';
+  @override
+  String get levelsWidgetDescription =>
+      'Mostra o teu nível estimado de estradiol em torno de agora';
+  @override
+  String get levelsWidgetPreviewSample => 'Agora 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
         count,
@@ -743,6 +899,22 @@ class TranslationsPt extends Translations
         one: '${count} toma registada',
         many: '${count} tomas registadas',
         other: '${count} tomas registadas',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
+        count,
+        one: 'saqueta',
+        many: 'saquetas',
+        other: 'saquetas',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
+        count,
+        one: 'grama',
+        many: 'gramas',
+        other: 'gramas',
       );
 }
 
@@ -1023,6 +1195,86 @@ extension on TranslationsPt {
       'placementSuggestionPerScheduleDescription' =>
         'Baseia a sugestão da próxima zona apenas no histórico deste horário.',
       'mustBeBetween1And28' => 'Deve estar entre 1 e 28',
+      'asNeeded' => 'Quando necessário',
+      'scheduleFrequencyDailyDescription' =>
+        'Todos os dias, a horas específicas',
+      'scheduleFrequencyIntervalDescription' => 'De poucos em poucos dias',
+      'scheduleFrequencyWeeklyDescription' => 'Em certos dias da semana',
+      'scheduleFrequencyMonthlyDescription' => 'No mesmo dia todos os meses',
+      'scheduleFrequencyAsNeeded' => 'Quando necessário',
+      'scheduleFrequencyAsNeededDescription' => 'Sem horário fixo',
+      'getInvolved' => 'Participar',
+      'reportBug' => 'Reportar um erro',
+      'reportBugDescription' => 'Abrir uma issue no GitHub',
+      'translateApp' => 'Traduzir a aplicação',
+      'translateAppDescription' => 'Ajuda a traduzir a Mona no Weblate',
+      'missingTranslation' => 'Falta alguma tradução?',
+      'donate' => 'Doar',
+      'donateDescription' => 'Apoia a Mona no Ko-fi',
+      'backupSaved' => 'Cópia de segurança guardada',
+      'secretSettings' => 'Definições secretas',
+      'slimeMode' => 'Modo slime',
+      'LevelsCalibration' => 'Calibração',
+      'LevelsCalibrationDescription' =>
+        'Calibrar o simulador com base nos exames de sangue',
+      'hrtStartDate' => 'Data de início da TH',
+      'hrtStartDateDefault' => 'Data da tua primeira dose',
+      'addWastedAmount' => 'Adicionar quantidade desperdiçada',
+      'clear' => 'Limpar',
+      'addDeadSpace' => 'Adicionar espaço morto',
+      'suggested' => 'Sugerido',
+      'deadSpaceStandard' => 'Padrão',
+      'deadSpaceLowDeadSpaceSyringe' => 'Seringa de baixo espaço morto',
+      'deadSpaceLowDeadSpaceNeedle' => 'Agulha de baixo espaço morto',
+      'deadSpaceFixedNeedle' => 'Seringa de agulha fixa',
+      'deadSpaceCustom' => 'Personalizado',
+      'enterDeadSpace' => 'Introduz um espaço morto',
+      'injectionType' => 'Tipo de injeção',
+      'intramuscular' => 'Intramuscular',
+      'subcutaneous' => 'Subcutânea',
+      'empty_levels' =>
+        'Adiciona um exame de sangue ou regista uma injeção de estradiol para começar',
+      'estradiolLevelsTitle' => 'Níveis de estradiol',
+      'week' => 'S',
+      'twoWeeks' => '2 S',
+      'threeMonths' => '3 M',
+      'sixMonths' => '6 M',
+      'month' => 'M',
+      'year' => 'A',
+      'syringeType' => 'Tipo de seringa',
+      'needleType' => 'Tipo de agulha',
+      'notSpecified' => 'Não especificado',
+      'syringeTypeStandard' => 'Padrão',
+      'syringeTypeLowDeadSpace' => 'Baixo espaço morto',
+      'syringeTypeFixedNeedle' => 'Agulha fixa',
+      'needleTypeStandard' => 'Padrão',
+      'needleTypeLowDeadSpace' => 'Baixo espaço morto',
+      'ok' => 'OK',
+      'deliveryForm' => 'Forma',
+      'deliveryFormPump' => 'Doseador',
+      'deliveryFormSachet' => 'Saqueta',
+      'deliveryFormGram' => 'Bisnaga',
+      'valueComparisonEqual' => 'Igual a',
+      'valueComparisonBelow' => 'Igual ou inferior a',
+      'valueComparisonAbove' => 'Igual ou superior a',
+      'applicationSites' => 'Locais de aplicação',
+      'applicationSitesInstructions' =>
+        'Gere os locais entre os quais alternas. Os locais são sugeridos com base no teu histórico de doses. Mantém premido para reordenar.',
+      'mustBeAtMost' => ({required Object max}) => 'Não pode exceder ${max}',
+      'calculatorTickValue' => 'Valor de 1 tracinho',
+      'calculatorTicks' => 'tracinhos',
+      'calculatorMolarMass' => 'Massa molar',
+      'calculatorEnterEstradiol' => 'O teu nível de estradiol',
+      'calculatorEnterTestosterone' => 'O teu nível de testosterona',
+      'levelCalculator' => 'Calculadora de níveis',
+      'doseConcentration' => 'Concentração',
+      'decimalSeparator' => 'Separador decimal',
+      'decimalPoint' => 'Ponto (0.5)',
+      'decimalComma' => 'Vírgula (0,5)',
+      'levelsWidgetTitle' => 'Níveis de estradiol',
+      'levelsWidgetDescription' =>
+        'Mostra o teu nível estimado de estradiol em torno de agora',
+      'levelsWidgetPreviewSample' => 'Agora 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
             count,
@@ -1184,6 +1436,20 @@ extension on TranslationsPt {
             one: '${count} toma registada',
             many: '${count} tomas registadas',
             other: '${count} tomas registadas',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
+            count,
+            one: 'saqueta',
+            many: 'saquetas',
+            other: 'saquetas',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
+            count,
+            one: 'grama',
+            many: 'gramas',
+            other: 'gramas',
           ),
       _ => null,
     };

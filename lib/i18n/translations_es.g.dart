@@ -717,6 +717,13 @@ class TranslationsEs extends Translations
   @override
   String get decimalComma => 'Coma (0,5)';
   @override
+  String get levelsWidgetTitle => 'Niveles de estradiol';
+  @override
+  String get levelsWidgetDescription =>
+      'Muestra tu nivel estimado de estradiol en torno a ahora';
+  @override
+  String get levelsWidgetPreviewSample => 'Ahora 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
         count,
@@ -1274,6 +1281,10 @@ extension on TranslationsEs {
       'decimalSeparator' => 'Separador decimal',
       'decimalPoint' => 'Punto (0.5)',
       'decimalComma' => 'Coma (0,5)',
+      'levelsWidgetTitle' => 'Niveles de estradiol',
+      'levelsWidgetDescription' =>
+        'Muestra tu nivel estimado de estradiol en torno a ahora',
+      'levelsWidgetPreviewSample' => 'Ahora 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
             count,

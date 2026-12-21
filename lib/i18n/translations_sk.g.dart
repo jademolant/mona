@@ -597,6 +597,128 @@ class TranslationsSk extends Translations
   @override
   String get translateApp => 'Preložiť aplikáciu';
   @override
+  String get translateAppDescription => 'Pomôž preložiť Mona na Weblate';
+  @override
+  String get missingTranslation => 'Chýba nejaký preklad?';
+  @override
+  String get donate => 'Prispieť';
+  @override
+  String get donateDescription => 'Podpor Mona na Ko-fi';
+  @override
+  String get LevelsCalibration => 'Kalibrácia';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Kalibrovať simulátor podľa krvných testov';
+  @override
+  String get hrtStartDate => 'Dátum začiatku HRT';
+  @override
+  String get hrtStartDateDefault => 'Dátum tvojej prvej dávky';
+  @override
+  String get addWastedAmount => 'Pridať stratené množstvo';
+  @override
+  String get clear => 'Vymazať';
+  @override
+  String get addDeadSpace => 'Pridať mŕtvy priestor';
+  @override
+  String get suggested => 'Odporúčané';
+  @override
+  String get deadSpaceStandard => 'Štandardný';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe =>
+      'Striekačka s nízkym mŕtvym priestorom';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Ihla s nízkym mŕtvym priestorom';
+  @override
+  String get deadSpaceFixedNeedle => 'Striekačka s pevnou ihlou';
+  @override
+  String get deadSpaceCustom => 'Vlastné';
+  @override
+  String get enterDeadSpace => 'Zadaj mŕtvy priestor';
+  @override
+  String get injectionType => 'Typ injekcie';
+  @override
+  String get intramuscular => 'Intramuskulárna';
+  @override
+  String get subcutaneous => 'Subkutánna';
+  @override
+  String get week => 'T';
+  @override
+  String get twoWeeks => '2 T';
+  @override
+  String get threeMonths => '3 M';
+  @override
+  String get sixMonths => '6 M';
+  @override
+  String get month => 'M';
+  @override
+  String get year => 'R';
+  @override
+  String get syringeType => 'Typ striekačky';
+  @override
+  String get needleType => 'Typ ihly';
+  @override
+  String get notSpecified => 'Neuvedené';
+  @override
+  String get syringeTypeStandard => 'Štandardná';
+  @override
+  String get syringeTypeLowDeadSpace => 'Nízky mŕtvy priestor';
+  @override
+  String get syringeTypeFixedNeedle => 'Pevná ihla';
+  @override
+  String get needleTypeStandard => 'Štandardná';
+  @override
+  String get needleTypeLowDeadSpace => 'Nízky mŕtvy priestor';
+  @override
+  String get ok => 'OK';
+  @override
+  String get deliveryForm => 'Forma';
+  @override
+  String get deliveryFormPump => 'Dávkovač';
+  @override
+  String get deliveryFormSachet => 'Vrecko';
+  @override
+  String get deliveryFormGram => 'Tuba';
+  @override
+  String get valueComparisonEqual => 'Rovná sa';
+  @override
+  String get valueComparisonBelow => 'Najviac';
+  @override
+  String get valueComparisonAbove => 'Najmenej';
+  @override
+  String get applicationSites => 'Miesta aplikácie';
+  @override
+  String get applicationSitesInstructions =>
+      'Spravuj miesta, ktoré striedaš. Miesta sa navrhujú podľa histórie tvojich dávok. Dlhým stlačením zmeníš poradie.';
+  @override
+  String mustBeAtMost({required Object max}) => 'Musí byť najviac ${max}';
+  @override
+  String get calculatorTickValue => 'Hodnota 1 dielika';
+  @override
+  String get calculatorTicks => 'dieliky';
+  @override
+  String get calculatorMolarMass => 'Molárna hmotnosť';
+  @override
+  String get calculatorEnterEstradiol => 'Tvoja hodnota estradiolu';
+  @override
+  String get calculatorEnterTestosterone => 'Tvoja hodnota testosterónu';
+  @override
+  String get levelCalculator => 'Kalkulačka hodnôt';
+  @override
+  String get doseConcentration => 'Koncentrácia';
+  @override
+  String get decimalSeparator => 'Oddeľovač desatinných miest';
+  @override
+  String get decimalPoint => 'Bodka (0.5)';
+  @override
+  String get decimalComma => 'Čiarka (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Hodnoty estradiolu';
+  @override
+  String get levelsWidgetDescription =>
+      'Zobrazí tvoju odhadovanú hodnotu estradiolu okolo aktuálneho času';
+  @override
+  String get levelsWidgetPreviewSample => 'Teraz 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
         count,
@@ -780,6 +902,22 @@ class TranslationsSk extends Translations
         one: 'Deň ${day}, každý mesiac',
         few: 'Deň ${day}, každé ${count} mesiace',
         other: 'Deň ${day}, každých ${count} mesiacov',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
+        count,
+        one: 'vrecko',
+        few: 'vrecká',
+        other: 'vreciek',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
+        count,
+        one: 'gram',
+        few: 'gramy',
+        other: 'gramov',
       );
 }
 
@@ -1076,6 +1214,68 @@ extension on TranslationsSk {
       'reportBug' => 'Nahlásiť chybu',
       'reportBugDescription' => 'Otvorte problém na GitHub',
       'translateApp' => 'Preložiť aplikáciu',
+      'translateAppDescription' => 'Pomôž preložiť Mona na Weblate',
+      'missingTranslation' => 'Chýba nejaký preklad?',
+      'donate' => 'Prispieť',
+      'donateDescription' => 'Podpor Mona na Ko-fi',
+      'LevelsCalibration' => 'Kalibrácia',
+      'LevelsCalibrationDescription' =>
+        'Kalibrovať simulátor podľa krvných testov',
+      'hrtStartDate' => 'Dátum začiatku HRT',
+      'hrtStartDateDefault' => 'Dátum tvojej prvej dávky',
+      'addWastedAmount' => 'Pridať stratené množstvo',
+      'clear' => 'Vymazať',
+      'addDeadSpace' => 'Pridať mŕtvy priestor',
+      'suggested' => 'Odporúčané',
+      'deadSpaceStandard' => 'Štandardný',
+      'deadSpaceLowDeadSpaceSyringe' => 'Striekačka s nízkym mŕtvym priestorom',
+      'deadSpaceLowDeadSpaceNeedle' => 'Ihla s nízkym mŕtvym priestorom',
+      'deadSpaceFixedNeedle' => 'Striekačka s pevnou ihlou',
+      'deadSpaceCustom' => 'Vlastné',
+      'enterDeadSpace' => 'Zadaj mŕtvy priestor',
+      'injectionType' => 'Typ injekcie',
+      'intramuscular' => 'Intramuskulárna',
+      'subcutaneous' => 'Subkutánna',
+      'week' => 'T',
+      'twoWeeks' => '2 T',
+      'threeMonths' => '3 M',
+      'sixMonths' => '6 M',
+      'month' => 'M',
+      'year' => 'R',
+      'syringeType' => 'Typ striekačky',
+      'needleType' => 'Typ ihly',
+      'notSpecified' => 'Neuvedené',
+      'syringeTypeStandard' => 'Štandardná',
+      'syringeTypeLowDeadSpace' => 'Nízky mŕtvy priestor',
+      'syringeTypeFixedNeedle' => 'Pevná ihla',
+      'needleTypeStandard' => 'Štandardná',
+      'needleTypeLowDeadSpace' => 'Nízky mŕtvy priestor',
+      'ok' => 'OK',
+      'deliveryForm' => 'Forma',
+      'deliveryFormPump' => 'Dávkovač',
+      'deliveryFormSachet' => 'Vrecko',
+      'deliveryFormGram' => 'Tuba',
+      'valueComparisonEqual' => 'Rovná sa',
+      'valueComparisonBelow' => 'Najviac',
+      'valueComparisonAbove' => 'Najmenej',
+      'applicationSites' => 'Miesta aplikácie',
+      'applicationSitesInstructions' =>
+        'Spravuj miesta, ktoré striedaš. Miesta sa navrhujú podľa histórie tvojich dávok. Dlhým stlačením zmeníš poradie.',
+      'mustBeAtMost' => ({required Object max}) => 'Musí byť najviac ${max}',
+      'calculatorTickValue' => 'Hodnota 1 dielika',
+      'calculatorTicks' => 'dieliky',
+      'calculatorMolarMass' => 'Molárna hmotnosť',
+      'calculatorEnterEstradiol' => 'Tvoja hodnota estradiolu',
+      'calculatorEnterTestosterone' => 'Tvoja hodnota testosterónu',
+      'levelCalculator' => 'Kalkulačka hodnôt',
+      'doseConcentration' => 'Koncentrácia',
+      'decimalSeparator' => 'Oddeľovač desatinných miest',
+      'decimalPoint' => 'Bodka (0.5)',
+      'decimalComma' => 'Čiarka (0,5)',
+      'levelsWidgetTitle' => 'Hodnoty estradiolu',
+      'levelsWidgetDescription' =>
+        'Zobrazí tvoju odhadovanú hodnotu estradiolu okolo aktuálneho času',
+      'levelsWidgetPreviewSample' => 'Teraz 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
             count,
@@ -1237,6 +1437,20 @@ extension on TranslationsSk {
             one: 'Deň ${day}, každý mesiac',
             few: 'Deň ${day}, každé ${count} mesiace',
             other: 'Deň ${day}, každých ${count} mesiacov',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
+            count,
+            one: 'vrecko',
+            few: 'vrecká',
+            other: 'vreciek',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
+            count,
+            one: 'gram',
+            few: 'gramy',
+            other: 'gramov',
           ),
       _ => null,
     };

@@ -350,5 +350,20 @@
   "mustBeBetween1And28": "۱ تا ۲۸ کے درمیاں میں ہونا چاہیے",
   "mustBeAtMost": "‫زیادہ سے زیادہ {{max}} ہونا چاہیے",
   "invalidTotalAmount": "نا جائز کل مقدار",
-  "cannotExceedTotalCapacity": "کل گنجائش سے تجاوز نہیں کیا جا سکتا"
+  "cannotExceedTotalCapacity": "کل گنجائش سے تجاوز نہیں کیا جا سکتا",
+  "hrtStartDate": "HRT شروع کرنے کی تاریخ",
+  "hrtStartDateDefault": "آپ کے پہلے مدخل کی تاریخ",
+  "calculatorTickValue": "ایک نشان کی قدر",
+  "calculatorTicks": "نشانات",
+  "calculatorMolarMass": "مولر کمیت",
+  "calculatorEnterEstradiol": "آپ کی ایسٹراڈیول سطح",
+  "calculatorEnterTestosterone": "آپ کی ٹیسٹاسٹیرون سطح",
+  "levelCalculator": "سطح کا حساب کنندہ",
+  "doseConcentration": "مرکوزیت",
+  "decimalSeparator": "اعشاری علامت",
+  "decimalPoint": "نقطہ (0.5)",
+  "decimalComma": "کاما (0,5)",
+  "levelsWidgetTitle": "ایسٹراڈیول کی سطحیں",
+  "levelsWidgetDescription": "اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے",
+  "levelsWidgetPreviewSample": "ابھی 182 pg/mL"
 }

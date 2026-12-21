@@ -645,6 +645,79 @@ class TranslationsHe extends Translations
   String get cannotExceedTotalCapacity =>
       'הכמות אינה יכולה לחרוג מהקיבולת הכוללת';
   @override
+  String get LevelsCalibration => 'כיול';
+  @override
+  String get LevelsCalibrationDescription => 'כיול הסימולטור לפי בדיקות דם';
+  @override
+  String get hrtStartDate => 'תאריך תחילת הטיפול ההורמונלי';
+  @override
+  String get hrtStartDateDefault => 'תאריך הנטילה הראשונה שלך';
+  @override
+  String get addWastedAmount => 'הוספת נפח שהתבזבז';
+  @override
+  String get clear => 'ניקוי';
+  @override
+  String get addDeadSpace => 'הוספת נפח חלל מת';
+  @override
+  String get suggested => 'מוצע';
+  @override
+  String get deadSpaceStandard => 'רגיל';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'מזרק עם חלל מת נמוך';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'מחט עם חלל מת נמוך';
+  @override
+  String get deadSpaceFixedNeedle => 'מזרק עם מחט קבועה';
+  @override
+  String get deadSpaceCustom => 'מותאם אישית';
+  @override
+  String get enterDeadSpace => 'יש להזין נפח חלל מת';
+  @override
+  String get syringeType => 'סוג המזרק';
+  @override
+  String get needleType => 'סוג המחט';
+  @override
+  String get notSpecified => 'לא צוין';
+  @override
+  String get syringeTypeStandard => 'רגיל';
+  @override
+  String get syringeTypeLowDeadSpace => 'חלל מת נמוך';
+  @override
+  String get syringeTypeFixedNeedle => 'מחט קבועה';
+  @override
+  String get needleTypeStandard => 'רגילה';
+  @override
+  String get needleTypeLowDeadSpace => 'חלל מת נמוך';
+  @override
+  String get ok => 'אישור';
+  @override
+  String get calculatorTickValue => 'ערך של שנת אחת';
+  @override
+  String get calculatorTicks => 'שנתות';
+  @override
+  String get calculatorMolarMass => 'מסה מולרית';
+  @override
+  String get calculatorEnterEstradiol => 'רמת האסטרדיול שלך';
+  @override
+  String get calculatorEnterTestosterone => 'רמת הטסטוסטרון שלך';
+  @override
+  String get levelCalculator => 'מחשבון רמות';
+  @override
+  String get doseConcentration => 'ריכוז';
+  @override
+  String get decimalSeparator => 'מפריד עשרוני';
+  @override
+  String get decimalPoint => 'נקודה (0.5)';
+  @override
+  String get decimalComma => 'פסיק (0,5)';
+  @override
+  String get levelsWidgetTitle => 'רמות אסטרדיול';
+  @override
+  String get levelsWidgetDescription =>
+      'הצגת רמת האסטרדיול המשוערת שלך סביב הרגע הנוכחי';
+  @override
+  String get levelsWidgetPreviewSample => 'עכשיו 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
         count,
@@ -1158,6 +1231,43 @@ extension on TranslationsHe {
           'הערך חייב להיות לכל היותר ${max}',
       'invalidTotalAmount' => 'הכמות הכוללת אינה תקינה',
       'cannotExceedTotalCapacity' => 'הכמות אינה יכולה לחרוג מהקיבולת הכוללת',
+      'LevelsCalibration' => 'כיול',
+      'LevelsCalibrationDescription' => 'כיול הסימולטור לפי בדיקות דם',
+      'hrtStartDate' => 'תאריך תחילת הטיפול ההורמונלי',
+      'hrtStartDateDefault' => 'תאריך הנטילה הראשונה שלך',
+      'addWastedAmount' => 'הוספת נפח שהתבזבז',
+      'clear' => 'ניקוי',
+      'addDeadSpace' => 'הוספת נפח חלל מת',
+      'suggested' => 'מוצע',
+      'deadSpaceStandard' => 'רגיל',
+      'deadSpaceLowDeadSpaceSyringe' => 'מזרק עם חלל מת נמוך',
+      'deadSpaceLowDeadSpaceNeedle' => 'מחט עם חלל מת נמוך',
+      'deadSpaceFixedNeedle' => 'מזרק עם מחט קבועה',
+      'deadSpaceCustom' => 'מותאם אישית',
+      'enterDeadSpace' => 'יש להזין נפח חלל מת',
+      'syringeType' => 'סוג המזרק',
+      'needleType' => 'סוג המחט',
+      'notSpecified' => 'לא צוין',
+      'syringeTypeStandard' => 'רגיל',
+      'syringeTypeLowDeadSpace' => 'חלל מת נמוך',
+      'syringeTypeFixedNeedle' => 'מחט קבועה',
+      'needleTypeStandard' => 'רגילה',
+      'needleTypeLowDeadSpace' => 'חלל מת נמוך',
+      'ok' => 'אישור',
+      'calculatorTickValue' => 'ערך של שנת אחת',
+      'calculatorTicks' => 'שנתות',
+      'calculatorMolarMass' => 'מסה מולרית',
+      'calculatorEnterEstradiol' => 'רמת האסטרדיול שלך',
+      'calculatorEnterTestosterone' => 'רמת הטסטוסטרון שלך',
+      'levelCalculator' => 'מחשבון רמות',
+      'doseConcentration' => 'ריכוז',
+      'decimalSeparator' => 'מפריד עשרוני',
+      'decimalPoint' => 'נקודה (0.5)',
+      'decimalComma' => 'פסיק (0,5)',
+      'levelsWidgetTitle' => 'רמות אסטרדיול',
+      'levelsWidgetDescription' =>
+        'הצגת רמת האסטרדיול המשוערת שלך סביב הרגע הנוכחי',
+      'levelsWidgetPreviewSample' => 'עכשיו 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
             count,

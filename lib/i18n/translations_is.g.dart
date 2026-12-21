@@ -636,6 +636,89 @@ class TranslationsIs extends Translations
   @override
   String get intramuscular => 'Dæling í vöðva';
   @override
+  String get LevelsCalibration => 'Kvörðun';
+  @override
+  String get LevelsCalibrationDescription => 'Kvarða herminn út frá blóðprufum';
+  @override
+  String get hrtStartDate => 'Upphafsdagur HRT';
+  @override
+  String get hrtStartDateDefault => 'Dagsetning fyrsta inntaks þíns';
+  @override
+  String get addWastedAmount => 'Bæta við sóuðu magni';
+  @override
+  String get clear => 'Hreinsa';
+  @override
+  String get deadSpace => 'Dautt rými';
+  @override
+  String get addDeadSpace => 'Bæta við dauðu rými';
+  @override
+  String get suggested => 'Tillaga';
+  @override
+  String get deadSpaceStandard => 'Staðall';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Sprauta með litlu dauðu rými';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Nál með litlu dauðu rými';
+  @override
+  String get deadSpaceFixedNeedle => 'Sprauta með fastri nál';
+  @override
+  String get deadSpaceCustom => 'Sérsniðið';
+  @override
+  String get enterDeadSpace => 'Sláðu inn dautt rými';
+  @override
+  String get subcutaneous => 'Undir húð';
+  @override
+  String get syringeType => 'Gerð sprautu';
+  @override
+  String get needleType => 'Gerð nálar';
+  @override
+  String get notSpecified => 'Ótilgreint';
+  @override
+  String get syringeTypeStandard => 'Staðall';
+  @override
+  String get syringeTypeLowDeadSpace => 'Lítið dautt rými';
+  @override
+  String get syringeTypeFixedNeedle => 'Föst nál';
+  @override
+  String get needleTypeStandard => 'Staðall';
+  @override
+  String get needleTypeLowDeadSpace => 'Lítið dautt rými';
+  @override
+  String get ok => 'Í lagi';
+  @override
+  String get valueComparisonEqual => 'Jafnt og';
+  @override
+  String get valueComparisonBelow => 'Jafnt eða lægra en';
+  @override
+  String get valueComparisonAbove => 'Jafnt eða hærra en';
+  @override
+  String get calculatorTickValue => 'Gildi eins striks';
+  @override
+  String get calculatorTicks => 'strik';
+  @override
+  String get calculatorMolarMass => 'Mólmassi';
+  @override
+  String get calculatorEnterEstradiol => 'Estradíólstig þitt';
+  @override
+  String get calculatorEnterTestosterone => 'Testósterónstig þitt';
+  @override
+  String get levelCalculator => 'Stigareiknivél';
+  @override
+  String get doseConcentration => 'Einbeiting';
+  @override
+  String get decimalSeparator => 'Tugabrotstákn';
+  @override
+  String get decimalPoint => 'Punktur (0.5)';
+  @override
+  String get decimalComma => 'Komma (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Estradíólstig';
+  @override
+  String get levelsWidgetDescription =>
+      'Sýnir áætlað estradíólstig þitt í kringum núverandi tíma';
+  @override
+  String get levelsWidgetPreviewSample => 'Núna 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
         count,
@@ -1127,6 +1210,48 @@ extension on TranslationsIs {
       'donateDescription' => 'Styðjið Monu á Ko-fi',
       'injectionType' => 'Innspýtingartegund',
       'intramuscular' => 'Dæling í vöðva',
+      'LevelsCalibration' => 'Kvörðun',
+      'LevelsCalibrationDescription' => 'Kvarða herminn út frá blóðprufum',
+      'hrtStartDate' => 'Upphafsdagur HRT',
+      'hrtStartDateDefault' => 'Dagsetning fyrsta inntaks þíns',
+      'addWastedAmount' => 'Bæta við sóuðu magni',
+      'clear' => 'Hreinsa',
+      'deadSpace' => 'Dautt rými',
+      'addDeadSpace' => 'Bæta við dauðu rými',
+      'suggested' => 'Tillaga',
+      'deadSpaceStandard' => 'Staðall',
+      'deadSpaceLowDeadSpaceSyringe' => 'Sprauta með litlu dauðu rými',
+      'deadSpaceLowDeadSpaceNeedle' => 'Nál með litlu dauðu rými',
+      'deadSpaceFixedNeedle' => 'Sprauta með fastri nál',
+      'deadSpaceCustom' => 'Sérsniðið',
+      'enterDeadSpace' => 'Sláðu inn dautt rými',
+      'subcutaneous' => 'Undir húð',
+      'syringeType' => 'Gerð sprautu',
+      'needleType' => 'Gerð nálar',
+      'notSpecified' => 'Ótilgreint',
+      'syringeTypeStandard' => 'Staðall',
+      'syringeTypeLowDeadSpace' => 'Lítið dautt rými',
+      'syringeTypeFixedNeedle' => 'Föst nál',
+      'needleTypeStandard' => 'Staðall',
+      'needleTypeLowDeadSpace' => 'Lítið dautt rými',
+      'ok' => 'Í lagi',
+      'valueComparisonEqual' => 'Jafnt og',
+      'valueComparisonBelow' => 'Jafnt eða lægra en',
+      'valueComparisonAbove' => 'Jafnt eða hærra en',
+      'calculatorTickValue' => 'Gildi eins striks',
+      'calculatorTicks' => 'strik',
+      'calculatorMolarMass' => 'Mólmassi',
+      'calculatorEnterEstradiol' => 'Estradíólstig þitt',
+      'calculatorEnterTestosterone' => 'Testósterónstig þitt',
+      'levelCalculator' => 'Stigareiknivél',
+      'doseConcentration' => 'Einbeiting',
+      'decimalSeparator' => 'Tugabrotstákn',
+      'decimalPoint' => 'Punktur (0.5)',
+      'decimalComma' => 'Komma (0,5)',
+      'levelsWidgetTitle' => 'Estradíólstig',
+      'levelsWidgetDescription' =>
+        'Sýnir áætlað estradíólstig þitt í kringum núverandi tíma',
+      'levelsWidgetPreviewSample' => 'Núna 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
             count,

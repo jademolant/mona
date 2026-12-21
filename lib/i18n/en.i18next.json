@@ -362,5 +362,8 @@
   "doseConcentration": "Concentration",
   "decimalSeparator": "Decimal separator",
   "decimalPoint": "Point (0.5)",
-  "decimalComma": "Comma (0,5)"
+  "decimalComma": "Comma (0,5)",
+  "levelsWidgetTitle": "Estradiol levels",
+  "levelsWidgetDescription": "Show your estimated estradiol level around now",
+  "levelsWidgetPreviewSample": "Now 182 pg/mL"
 }

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hrt_widget_title">Tempo em TH</string>
-    <string name="hrt_widget_description">Mostra há quanto tempo estás em TH e o total de tomas</string>
+    <string name="hrt_widget_title">Níveis de estradiol</string>
+    <string name="hrt_widget_description">Mostra o teu nível estimado de estradiol em torno de agora</string>
     <string name="hrt_home_widget_placeholder">Abre a Mona para registares a tua primeira toma</string>
-    <string name="hrt_widget_preview_sample">Em TH há 8 meses</string>
-    <string name="hrt_widget_preview_intake_sample">16 tomas registadas</string>
+    <string name="hrt_widget_preview_level_sample">Agora 182 pg/mL</string>
 </resources>

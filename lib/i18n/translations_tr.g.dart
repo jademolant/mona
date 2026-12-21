@@ -695,6 +695,33 @@ class TranslationsTr extends Translations
   @override
   String get hrtStartDateDefault => 'İlk alımını yaptığın tarih';
   @override
+  String get calculatorTickValue => '1 çizginin değeri';
+  @override
+  String get calculatorTicks => 'çizgi';
+  @override
+  String get calculatorMolarMass => 'Molar kütle';
+  @override
+  String get calculatorEnterEstradiol => 'Estradiol seviyen';
+  @override
+  String get calculatorEnterTestosterone => 'Testosteron seviyen';
+  @override
+  String get levelCalculator => 'Seviye hesaplayıcı';
+  @override
+  String get doseConcentration => 'Konsantrasyon';
+  @override
+  String get decimalSeparator => 'Ondalık ayırıcı';
+  @override
+  String get decimalPoint => 'Nokta (0.5)';
+  @override
+  String get decimalComma => 'Virgül (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Estradiol seviyeleri';
+  @override
+  String get levelsWidgetDescription =>
+      'Şu an civarındaki tahmini estradiol seviyeni gösterir';
+  @override
+  String get levelsWidgetPreviewSample => 'Şimdi 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
         count,
@@ -1216,6 +1243,20 @@ extension on TranslationsTr {
       'ok' => 'Tamam',
       'hrtStartDate' => 'HRT\'ye başlama tarihi',
       'hrtStartDateDefault' => 'İlk alımını yaptığın tarih',
+      'calculatorTickValue' => '1 çizginin değeri',
+      'calculatorTicks' => 'çizgi',
+      'calculatorMolarMass' => 'Molar kütle',
+      'calculatorEnterEstradiol' => 'Estradiol seviyen',
+      'calculatorEnterTestosterone' => 'Testosteron seviyen',
+      'levelCalculator' => 'Seviye hesaplayıcı',
+      'doseConcentration' => 'Konsantrasyon',
+      'decimalSeparator' => 'Ondalık ayırıcı',
+      'decimalPoint' => 'Nokta (0.5)',
+      'decimalComma' => 'Virgül (0,5)',
+      'levelsWidgetTitle' => 'Estradiol seviyeleri',
+      'levelsWidgetDescription' =>
+        'Şu an civarındaki tahmini estradiol seviyeni gösterir',
+      'levelsWidgetPreviewSample' => 'Şimdi 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
             count,

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hrt_widget_title">HRT 时长</string>
-    <string name="hrt_widget_description">显示你进行 HRT 的时长，以及服用总次数</string>
+    <string name="hrt_widget_title">雌二醇数值</string>
+    <string name="hrt_widget_description">显示你当前时间前后的预估雌二醇数值</string>
     <string name="hrt_home_widget_placeholder">打开 Mona 记录你的第一次服用</string>
-    <string name="hrt_widget_preview_sample">HRT 已 8 个月</string>
-    <string name="hrt_widget_preview_intake_sample">已记录 16 次服用</string>
+    <string name="hrt_widget_preview_level_sample">现在 182 pg/mL</string>
 </resources>

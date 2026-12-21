@@ -658,6 +658,80 @@ class TranslationsDe extends Translations
   @override
   String get deliveryFormGram => 'Tube';
   @override
+  String get LevelsCalibration => 'Kalibrierung';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Simulator anhand von Bluttests kalibrieren';
+  @override
+  String get hrtStartDate => 'HET-Startdatum';
+  @override
+  String get hrtStartDateDefault => 'Datum deiner ersten Einnahme';
+  @override
+  String get addWastedAmount => 'Verworfene Menge hinzufügen';
+  @override
+  String get clear => 'Leeren';
+  @override
+  String get addDeadSpace => 'Totraum hinzufügen';
+  @override
+  String get suggested => 'Vorgeschlagen';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Spritze mit geringem Totraum';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Nadel mit geringem Totraum';
+  @override
+  String get deadSpaceFixedNeedle => 'Spritze mit fester Nadel';
+  @override
+  String get deadSpaceCustom => 'Benutzerdefiniert';
+  @override
+  String get enterDeadSpace => 'Totraum eingeben';
+  @override
+  String get syringeType => 'Spritzentyp';
+  @override
+  String get needleType => 'Nadeltyp';
+  @override
+  String get notSpecified => 'Nicht angegeben';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Geringer Totraum';
+  @override
+  String get syringeTypeFixedNeedle => 'Feste Nadel';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Geringer Totraum';
+  @override
+  String get ok => 'OK';
+  @override
+  String get calculatorTickValue => 'Wert eines Teilstrichs';
+  @override
+  String get calculatorTicks => 'Teilstriche';
+  @override
+  String get calculatorMolarMass => 'Molare Masse';
+  @override
+  String get calculatorEnterEstradiol => 'Dein Östradiolspiegel';
+  @override
+  String get calculatorEnterTestosterone => 'Dein Testosteronspiegel';
+  @override
+  String get levelCalculator => 'Spiegelrechner';
+  @override
+  String get doseConcentration => 'Konzentration';
+  @override
+  String get decimalSeparator => 'Dezimaltrennzeichen';
+  @override
+  String get decimalPoint => 'Punkt (0.5)';
+  @override
+  String get decimalComma => 'Komma (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Östradiolspiegel';
+  @override
+  String get levelsWidgetDescription =>
+      'Zeigt deinen geschätzten Östradiolspiegel rund um den jetzigen Zeitpunkt';
+  @override
+  String get levelsWidgetPreviewSample => 'Jetzt 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1160,6 +1234,44 @@ extension on TranslationsDe {
       'deliveryFormPump' => 'Pumpe',
       'deliveryFormSachet' => 'Beutel',
       'deliveryFormGram' => 'Tube',
+      'LevelsCalibration' => 'Kalibrierung',
+      'LevelsCalibrationDescription' =>
+        'Simulator anhand von Bluttests kalibrieren',
+      'hrtStartDate' => 'HET-Startdatum',
+      'hrtStartDateDefault' => 'Datum deiner ersten Einnahme',
+      'addWastedAmount' => 'Verworfene Menge hinzufügen',
+      'clear' => 'Leeren',
+      'addDeadSpace' => 'Totraum hinzufügen',
+      'suggested' => 'Vorgeschlagen',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Spritze mit geringem Totraum',
+      'deadSpaceLowDeadSpaceNeedle' => 'Nadel mit geringem Totraum',
+      'deadSpaceFixedNeedle' => 'Spritze mit fester Nadel',
+      'deadSpaceCustom' => 'Benutzerdefiniert',
+      'enterDeadSpace' => 'Totraum eingeben',
+      'syringeType' => 'Spritzentyp',
+      'needleType' => 'Nadeltyp',
+      'notSpecified' => 'Nicht angegeben',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Geringer Totraum',
+      'syringeTypeFixedNeedle' => 'Feste Nadel',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Geringer Totraum',
+      'ok' => 'OK',
+      'calculatorTickValue' => 'Wert eines Teilstrichs',
+      'calculatorTicks' => 'Teilstriche',
+      'calculatorMolarMass' => 'Molare Masse',
+      'calculatorEnterEstradiol' => 'Dein Östradiolspiegel',
+      'calculatorEnterTestosterone' => 'Dein Testosteronspiegel',
+      'levelCalculator' => 'Spiegelrechner',
+      'doseConcentration' => 'Konzentration',
+      'decimalSeparator' => 'Dezimaltrennzeichen',
+      'decimalPoint' => 'Punkt (0.5)',
+      'decimalComma' => 'Komma (0,5)',
+      'levelsWidgetTitle' => 'Östradiolspiegel',
+      'levelsWidgetDescription' =>
+        'Zeigt deinen geschätzten Östradiolspiegel rund um den jetzigen Zeitpunkt',
+      'levelsWidgetPreviewSample' => 'Jetzt 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,

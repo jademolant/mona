@@ -705,6 +705,33 @@ class TranslationsFr extends Translations
   String get cannotExceedTotalCapacity =>
       'Ne peut pas dépasser la capacité totale';
   @override
+  String get calculatorTickValue => 'Valeur d\'une graduation';
+  @override
+  String get calculatorTicks => 'graduations';
+  @override
+  String get calculatorMolarMass => 'Masse molaire';
+  @override
+  String get calculatorEnterEstradiol => 'Votre taux d\'estradiol';
+  @override
+  String get calculatorEnterTestosterone => 'Votre taux de testostérone';
+  @override
+  String get levelCalculator => 'Calculateur de taux';
+  @override
+  String get doseConcentration => 'Concentration';
+  @override
+  String get decimalSeparator => 'Séparateur décimal';
+  @override
+  String get decimalPoint => 'Point (0.5)';
+  @override
+  String get decimalComma => 'Virgule (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Taux d\'estradiol';
+  @override
+  String get levelsWidgetDescription =>
+      'Affiche votre taux d\'estradiol estimé autour de maintenant';
+  @override
+  String get levelsWidgetPreviewSample => 'Maintenant 182 pg/mL';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
         count,
@@ -1257,6 +1284,20 @@ extension on TranslationsFr {
       'mustBeAtMost' => ({required Object max}) => 'Doit être moins de ${max}',
       'invalidTotalAmount' => 'Montant total invalide',
       'cannotExceedTotalCapacity' => 'Ne peut pas dépasser la capacité totale',
+      'calculatorTickValue' => 'Valeur d\'une graduation',
+      'calculatorTicks' => 'graduations',
+      'calculatorMolarMass' => 'Masse molaire',
+      'calculatorEnterEstradiol' => 'Votre taux d\'estradiol',
+      'calculatorEnterTestosterone' => 'Votre taux de testostérone',
+      'levelCalculator' => 'Calculateur de taux',
+      'doseConcentration' => 'Concentration',
+      'decimalSeparator' => 'Séparateur décimal',
+      'decimalPoint' => 'Point (0.5)',
+      'decimalComma' => 'Virgule (0,5)',
+      'levelsWidgetTitle' => 'Taux d\'estradiol',
+      'levelsWidgetDescription' =>
+        'Affiche votre taux d\'estradiol estimé autour de maintenant',
+      'levelsWidgetPreviewSample' => 'Maintenant 182 pg/mL',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
             count,
