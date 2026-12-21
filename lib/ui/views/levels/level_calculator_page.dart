@@ -221,6 +221,7 @@ class _CalculatorCard extends StatelessWidget {
                 Expanded(child: Text(title, style: titleStyle)),
               ],
             ),
+            const SizedBox(height: 6),
             Text(subtitle, style: mutedStyle),
             const SizedBox(height: _gap),
             ...children,
