@@ -71,11 +71,13 @@ class _NewConsumableItemSpecificsPageState
   void _addItem() async {
     final item = _buildItem(_consumableType!);
     final tick = _tickController.text;
-    if (item is Syringe && tick.isNotEmpty) {
-      context.read<PreferencesService>().setSyringeTick(item.id, tick);
-    }
+    final preferences = context.read<PreferencesService>();
     final created =
         await Provider.of<SupplyItemProvider>(context, listen: false).add(item);
+    // The syringe gets its id when it is stored.
+    if (created is Syringe && tick.isNotEmpty) {
+      await preferences.setSyringeTick(created.id, tick);
+    }
 
     if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop(created);
