@@ -93,7 +93,9 @@ class _EditItemPageState extends State<EditItemPage> {
     _preferences = Provider.of<PreferencesService>(context, listen: false);
     final item = widget.item;
     final tick = item is Syringe ? _preferences.syringeTick(item.id) : '';
-    _tickController = TextEditingController(text: tick);
+    _tickController = TextEditingController(
+      text: _preferences.decimalSeparator.write(tick),
+    );
     if (item is Syringe) _syringeType = item.syringeType;
     if (item is Needle) _needleType = item.needleType;
   }

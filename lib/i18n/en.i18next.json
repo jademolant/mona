@@ -353,13 +353,14 @@
   "mustBeAtMost": "Must be at most {{max}}",
   "invalidTotalAmount": "Invalid total amount",
   "cannotExceedTotalCapacity": "Cannot exceed total capacity",
-  "calculatorVialAndSyringe": "Your vial and your syringe",
   "calculatorTickValue": "Value of 1 tick",
   "calculatorTicks": "ticks",
   "calculatorMolarMass": "Molar mass",
   "calculatorEnterEstradiol": "Enter your estradiol level",
   "calculatorEnterTestosterone": "Enter your testosterone level",
-  "calculatorSavedOnDevice": "Your data is only saved on this device",
   "levelCalculator": "Level calculator",
-  "vialConcentration": "Vial concentration"
+  "doseConcentration": "Concentration",
+  "decimalSeparator": "Decimal separator",
+  "decimalPoint": "Point (0.5)",
+  "decimalComma": "Comma (0,5)"
 }

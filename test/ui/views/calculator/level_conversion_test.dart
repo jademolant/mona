@@ -4,6 +4,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/ui/views/calculator/level_conversion.dart';
+import 'package:mona/util/decimal_separator.dart';
 
 void main() {
   const estradiol = CalculatorHormone.estradiol;
@@ -62,17 +63,22 @@ void main() {
 
   group('formatLevel', () {
     test('groups thousands to read, not to type', () {
-      expect(formatLevel(3467.4, 'en'), '3,467');
-      expect(formatLevelInput(3467.4, 'en'), '3467');
+      expect(formatLevel(3467.4, DecimalSeparator.point), '3,467');
+      expect(formatLevelInput(3467.4, DecimalSeparator.point), '3467');
     });
 
-    test('uses the decimal mark of the language', () {
-      expect(formatLevel(0.3671, 'es'), '0,3671');
-      expect(formatLevelInput(0.3671, 'es'), '0,3671');
+    test('uses the chosen decimal mark', () {
+      expect(formatLevel(0.3671, DecimalSeparator.comma), '0,3671');
+      expect(formatLevelInput(0.3671, DecimalSeparator.comma), '0,3671');
+      expect(formatLevel(0.3671, DecimalSeparator.point), '0.3671');
+    });
+
+    test('groups thousands with a point when decimals take a comma', () {
+      expect(formatLevel(34674, DecimalSeparator.comma), '34.674');
     });
 
     test('shows a dash when there is no level', () {
-      expect(formatLevel(double.nan, 'en'), '—');
+      expect(formatLevel(double.nan, DecimalSeparator.point), '—');
     });
   });
 }

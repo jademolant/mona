@@ -3,9 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
@@ -78,7 +76,7 @@ class _LevelCalculatorPageState extends State<LevelCalculatorPage> {
   /// Makes the level of a result row the one to convert from.
   void _useLevel(CalculatorHormone hormone, LevelUnit unit, double pgPerMl) {
     final level = hormone.fromPgPerMl(pgPerMl, unit);
-    final text = formatLevelInput(level, context.intlLanguageTag);
+    final text = formatLevelInput(level, _preferences.decimalSeparator);
     setState(() {
       _fields[hormone]!.text = text;
       _units[hormone] = unit;
@@ -99,21 +97,11 @@ class _LevelCalculatorPageState extends State<LevelCalculatorPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final savedNote = Text(
-      t.calculatorSavedOnDevice,
-      textAlign: TextAlign.center,
-      style: theme.textTheme.bodySmall?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-
     final children = <Widget>[];
     for (final hormone in CalculatorHormone.values) {
       children.add(_levelCard(context, hormone));
       children.add(const SizedBox(height: _gap));
     }
-    children.add(savedNote);
 
     return Scaffold(
       appBar: AppBar(title: Text(t.levelCalculator)),
@@ -127,13 +115,13 @@ class _LevelCalculatorPageState extends State<LevelCalculatorPage> {
   }
 
   Widget _levelCard(BuildContext context, CalculatorHormone hormone) {
-    final locale = context.intlLanguageTag;
+    final separator = _preferences.decimalSeparator;
     final isEstradiol = hormone == CalculatorHormone.estradiol;
     final name = isEstradiol ? t.estradiol : t.testosterone;
     final label = isEstradiol
         ? t.calculatorEnterEstradiol
         : t.calculatorEnterTestosterone;
-    final molarMass = NumberFormat('0.00', locale).format(hormone.molarMass);
+    final molarMass = separator.write(hormone.molarMass.toStringAsFixed(2));
     final unit = _units[hormone]!;
     final pgPerMl = _pgPerMl(hormone);
 
@@ -146,7 +134,7 @@ class _LevelCalculatorPageState extends State<LevelCalculatorPage> {
       if (level.isFinite) onTap = () => _useLevel(hormone, other, pgPerMl);
 
       final row = _LevelRow(
-        value: formatLevel(level, locale),
+        value: formatLevel(level, separator),
         unit: other.label,
         onTap: onTap,
       );

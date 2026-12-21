@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:intl/intl.dart';
+import 'package:mona/util/decimal_separator.dart';
 
 /// The units blood tests report hormone levels in.
 enum LevelUnit {
@@ -79,12 +80,15 @@ double roundLevel(double level) {
 }
 
 /// A level to read, with a dash when there is nothing to show.
-String formatLevel(double level, String locale) {
+String formatLevel(double level, DecimalSeparator separator) {
   if (!level.isFinite) return '—';
-  return NumberFormat('#,##0.######', locale).format(roundLevel(level));
+
+  final english = NumberFormat('#,##0.######', 'en').format(roundLevel(level));
+  return separator.writeGrouped(english);
 }
 
 /// A level to type into a field: as [formatLevel], without grouping.
-String formatLevelInput(double level, String locale) {
-  return NumberFormat('0.######', locale).format(roundLevel(level));
+String formatLevelInput(double level, DecimalSeparator separator) {
+  final english = NumberFormat('0.######', 'en').format(roundLevel(level));
+  return separator.write(english);
 }

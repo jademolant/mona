@@ -188,7 +188,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         TextEditingController(text: widget.schedule.dose.toString());
     final concentration =
         _preferencesService.vialConcentration(widget.schedule.id);
-    _concentrationController = TextEditingController(text: concentration);
+    _concentrationController = TextEditingController(
+      text: _preferencesService.decimalSeparator.write(concentration),
+    );
     _molecule = widget.schedule.molecule;
     _administrationRoute = widget.schedule.administrationRoute;
     _ester = widget.schedule.ester;
@@ -260,7 +262,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         if (_isInjection)
           FormTextField(
             controller: _concentrationController,
-            label: t.vialConcentration,
+            label: t.doseConcentration,
             onChanged: _refresh,
             inputType: TextInputType.numberWithOptions(decimal: true),
             suffixText: 'mg/mL',

@@ -12,6 +12,7 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
+import 'package:mona/util/decimal_separator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PreferencesService extends ChangeNotifier {
@@ -36,6 +37,10 @@ class PreferencesService extends ChangeNotifier {
   static const _vialConcentrationPrefix = 'vial_concentration_';
   static const _syringeTickPrefix = 'syringe_tick_';
   static const _looseSyringeTickKey = 'calculator_tick';
+  static const _decimalSeparatorKey = 'decimal_separator';
+
+  /// What a backup leaves out: the language belongs to the device.
+  static const Set<String> keysKeptOutOfBackups = {_languageTagKey};
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -47,6 +52,10 @@ class PreferencesService extends ChangeNotifier {
   static const int defaultLogicalDayStartMinutes = 240;
   static const bool defaultSlimeModeEnabled = false;
   static const bool defaultUncertaintyBand = true;
+  static const String defaultVialConcentration = '40';
+  static const String defaultSyringeTick = '0.01';
+  static const DecimalSeparator defaultDecimalSeparator =
+      DecimalSeparator.point;
   static const List<Placement> defaultPlacementsList = [
     PresetPlacement(PlacementPreset.left),
     PresetPlacement(PlacementPreset.right),
@@ -78,10 +87,25 @@ class PreferencesService extends ChangeNotifier {
     await _prefs.setString('$_calculatorPrefix$field', value);
   }
 
+  /// The mark numbers are written with.
+  DecimalSeparator get decimalSeparator {
+    final saved = _prefs.getString(_decimalSeparatorKey);
+    for (final separator in DecimalSeparator.values) {
+      if (separator.name == saved) return separator;
+    }
+    return defaultDecimalSeparator;
+  }
+
+  Future<void> setDecimalSeparator(DecimalSeparator separator) async {
+    await _prefs.setString(_decimalSeparatorKey, separator.name);
+    notifyListeners();
+  }
+
   /// The concentration of the vial used for a schedule, in mg/mL, as typed.
-  /// Empty when it was never given.
+  /// The most usual one until it is given.
   String vialConcentration(int scheduleId) {
-    return _prefs.getString('$_vialConcentrationPrefix$scheduleId') ?? '';
+    final saved = _prefs.getString('$_vialConcentrationPrefix$scheduleId');
+    return saved ?? defaultVialConcentration;
   }
 
   Future<void> setVialConcentration(int scheduleId, String value) async {
@@ -91,13 +115,13 @@ class PreferencesService extends ChangeNotifier {
 
   /// The volume between two ticks of a syringe of the supplies, in mL, as
   /// typed. Without a syringe, or when the syringe has none, the volume last
-  /// given for a syringe that is not in the supplies.
+  /// given for a syringe that is not in the supplies, or the most usual one.
   String syringeTick(int? syringeId) {
     if (syringeId != null) {
       final own = _prefs.getString('$_syringeTickPrefix$syringeId') ?? '';
       if (own.isNotEmpty) return own;
     }
-    return _prefs.getString(_looseSyringeTickKey) ?? '';
+    return _prefs.getString(_looseSyringeTickKey) ?? defaultSyringeTick;
   }
 
   /// Sets the tick volume of a syringe of the supplies, or of the syringe that

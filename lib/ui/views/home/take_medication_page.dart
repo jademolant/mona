@@ -30,7 +30,6 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
-import 'package:mona/ui/views/calculator/dose_conversion.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/dose_amount_box.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
@@ -41,7 +40,6 @@ import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
-import 'package:mona/ui/widgets/vial_and_syringe_dialog.dart';
 import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -180,23 +178,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     return _selectedConsumables.whereType<Syringe>().firstOrNull;
   }
 
-  /// Asks for the vial and the syringe. The concentration belongs to the
-  /// schedule and the tick volume to the syringe, so both are kept there.
-  Future<void> _editVialAndSyringe(PreferencesService preferences) async {
-    final scheduleId = widget.schedule.id;
-    final syringeId = _selectedSyringe?.id;
-    final VialAndSyringe current = (
-      concentration: preferences.vialConcentration(scheduleId),
-      tick: preferences.syringeTick(syringeId),
-    );
-
-    final typed = await showVialAndSyringeDialog(context, current);
-    if (typed == null) return;
-
-    await preferences.setVialConcentration(scheduleId, typed.concentration);
-    await preferences.setSyringeTick(syringeId, typed.tick);
-  }
-
   /// An injection is drawn up by volume: its amount is shown in milligrams,
   /// millilitres and syringe ticks at once.
   Widget _buildDoseField(PreferencesService preferences) {
@@ -213,17 +194,17 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       );
     }
 
-    final concentration = preferences.vialConcentration(schedule.id);
-    final tick = preferences.syringeTick(_selectedSyringe?.id);
-    final conversion = DoseConversion(
-      concentration: parseDecimal(concentration),
-      tick: parseDecimal(tick),
-    );
+    final syringeId = _selectedSyringe?.id;
     return DoseAmountBox(
       mgController: _takenDoseController,
-      conversion: conversion,
+      concentration: preferences.vialConcentration(schedule.id),
+      tick: preferences.syringeTick(syringeId),
+      separator: preferences.decimalSeparator,
       onChanged: _onTakenDoseChanged,
-      onEditVialAndSyringe: () => _editVialAndSyringe(preferences),
+      onConcentrationChanged: (typed) {
+        preferences.setVialConcentration(schedule.id, typed);
+      },
+      onTickChanged: (typed) => preferences.setSyringeTick(syringeId, typed),
       errorText: _takenDoseError,
     );
   }

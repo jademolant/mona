@@ -378,13 +378,14 @@
   "sixMonths": "6 M",
   "month": "M",
   "year": "A",
-  "calculatorVialAndSyringe": "Tu vial y tu jeringa",
-  "calculatorTickValue": "Valor de 1 rayita",
+  "calculatorTickValue": "Valor de una rayita",
   "calculatorTicks": "rayitas",
   "calculatorMolarMass": "Masa molar",
   "calculatorEnterEstradiol": "Escribe tu nivel de estradiol",
   "calculatorEnterTestosterone": "Escribe tu nivel de testosterona",
-  "calculatorSavedOnDevice": "Tus datos se guardan solo en este dispositivo",
   "levelCalculator": "Calculadora de niveles",
-  "vialConcentration": "Concentración del vial"
+  "doseConcentration": "Concentración",
+  "decimalSeparator": "Separador decimal",
+  "decimalPoint": "Punto (0.5)",
+  "decimalComma": "Coma (0,5)"
 }

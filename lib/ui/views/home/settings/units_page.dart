@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eva Tatarka "evant" <eva@tatarka.me>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -7,6 +8,7 @@ import 'package:mona/data/model/units.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/util/decimal_separator.dart';
 import 'package:provider/provider.dart';
 
 class UnitsPage extends StatelessWidget {
@@ -21,6 +23,10 @@ class UnitsPage extends StatelessWidget {
 
     void onTestosteroneUnitChanged(TestosteroneUnit? value) {
       if (value != null) preferencesService.setTestosteroneUnit(value);
+    }
+
+    void onDecimalSeparatorChanged(DecimalSeparator? value) {
+      if (value != null) preferencesService.setDecimalSeparator(value);
     }
 
     return Scaffold(
@@ -56,6 +62,25 @@ class UnitsPage extends StatelessWidget {
                     title: Text(unit.localizedName),
                     value: unit,
                   ),
+              ],
+            ),
+          ),
+          ListTile(
+            title: Text(t.decimalSeparator),
+          ),
+          RadioGroup<DecimalSeparator>(
+            groupValue: preferencesService.decimalSeparator,
+            onChanged: onDecimalSeparatorChanged,
+            child: Column(
+              children: [
+                RadioListTile<DecimalSeparator>(
+                  title: Text(t.decimalPoint),
+                  value: DecimalSeparator.point,
+                ),
+                RadioListTile<DecimalSeparator>(
+                  title: Text(t.decimalComma),
+                  value: DecimalSeparator.comma,
+                ),
               ],
             ),
           ),

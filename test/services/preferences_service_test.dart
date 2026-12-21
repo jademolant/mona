@@ -11,6 +11,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/util/decimal_separator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fixtures.dart';
 
@@ -446,11 +447,22 @@ void main() {
     });
 
     group('vialConcentration', () {
-      test('is empty for a schedule that never had one', () async {
+      test('is the usual one for a schedule that never had one', () async {
         // Arrange
         final service = await PreferencesService.init();
 
         // Act & Assert
+        expect(service.vialConcentration(1), '40');
+      });
+
+      test('stays empty once it was emptied', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act
+        await service.setVialConcentration(1, '');
+
+        // Assert
         expect(service.vialConcentration(1), '');
       });
 
@@ -463,23 +475,49 @@ void main() {
         });
 
         // Act
-        await service.setVialConcentration(1, '40');
+        await service.setVialConcentration(1, '20');
 
         // Assert
-        expect(service.vialConcentration(1), '40');
-        expect(service.vialConcentration(2), '');
+        expect(service.vialConcentration(1), '20');
+        expect(service.vialConcentration(2), '40');
+        expect(listenerNotified, isTrue);
+      });
+    });
+
+    group('decimalSeparator', () {
+      test('is the point until one is chosen', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act & Assert
+        expect(service.decimalSeparator, DecimalSeparator.point);
+      });
+
+      test('keeps the chosen one and notifies listeners', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+        var listenerNotified = false;
+        service.addListener(() {
+          listenerNotified = true;
+        });
+
+        // Act
+        await service.setDecimalSeparator(DecimalSeparator.comma);
+
+        // Assert
+        expect(service.decimalSeparator, DecimalSeparator.comma);
         expect(listenerNotified, isTrue);
       });
     });
 
     group('syringeTick', () {
-      test('is empty when no syringe ever had one', () async {
+      test('is the usual one when no syringe ever had one', () async {
         // Arrange
         final service = await PreferencesService.init();
 
         // Act & Assert
-        expect(service.syringeTick(null), '');
-        expect(service.syringeTick(7), '');
+        expect(service.syringeTick(null), '0.01');
+        expect(service.syringeTick(7), '0.01');
       });
 
       test('is kept for each syringe of the supplies', () async {
@@ -487,11 +525,11 @@ void main() {
         final service = await PreferencesService.init();
 
         // Act
-        await service.setSyringeTick(7, '0.01');
+        await service.setSyringeTick(7, '0.05');
         await service.setSyringeTick(8, '0.02');
 
         // Assert
-        expect(service.syringeTick(7), '0.01');
+        expect(service.syringeTick(7), '0.05');
         expect(service.syringeTick(8), '0.02');
       });
 

@@ -32,6 +32,7 @@ import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_viewport.dart';
+import 'package:mona/util/decimal_separator.dart';
 import 'package:provider/provider.dart';
 
 class _ChartConstants {
@@ -87,12 +88,20 @@ class _MainGraphState extends State<MainGraph> {
   ChartProjection? _projection;
   List<FlSpot> _levels = const [];
 
+  DecimalSeparator _separator = PreferencesService.defaultDecimalSeparator;
+
   bool get _isGesturing => _fingers.isNotEmpty;
+
+  /// A level with [decimals] decimals and the chosen decimal mark.
+  String _fixed(double level, int decimals) {
+    return _separator.write(level.toStringAsFixed(decimals));
+  }
 
   @override
   Widget build(BuildContext context) {
     final medicationIntakeProvider = context.watch<MedicationIntakeProvider>();
     final preferencesProvider = context.watch<PreferencesService>();
+    _separator = preferencesProvider.decimalSeparator;
     final doCalibration = preferencesProvider.calibrationEnabled;
     final bloodTestProvider = context.watch<BloodTestProvider>();
     final theme = Theme.of(context);
@@ -463,7 +472,7 @@ class _MainGraphState extends State<MainGraph> {
     if (todaySpot == null) return null;
 
     final nowLabel =
-        '${t.chartNowConcentration(value: todaySpot.y.toStringAsFixed(unit.decimalsToDisplay))} ${unit.localizedName}';
+        '${t.chartNowConcentration(value: _fixed(todaySpot.y, unit.decimalsToDisplay))} ${unit.localizedName}';
 
     return ExtraLinesData(
       verticalLines: [
@@ -599,7 +608,7 @@ class _MainGraphState extends State<MainGraph> {
             }
 
             final date = _getDateLabel(spot.x, context, withTime: withTime);
-            final value = spot.y.toStringAsFixed(unit.decimalsToDisplay + 1);
+            final value = _fixed(spot.y, unit.decimalsToDisplay + 1);
             final String reading;
             if (series == ChartSeries.levels) {
               final level = _levelWithRange(spot, unit, uncertainty);
@@ -655,7 +664,7 @@ class _MainGraphState extends State<MainGraph> {
           showTitles: true,
           reservedSize: _ChartConstants.leftReservedSize,
           getTitlesWidget: (value, meta) {
-            return Text(value.toStringAsFixed(unit.decimalsToDisplay),
+            return Text(_fixed(value, unit.decimalsToDisplay),
                 style:
                     const TextStyle(fontSize: _ChartConstants.labelFontSize));
           },
@@ -692,12 +701,12 @@ class _MainGraphState extends State<MainGraph> {
     EstradiolUnit unit,
     LevelUncertainty? uncertainty,
   ) {
-    final level = spot.y.toStringAsFixed(unit.decimalsToDisplay + 1);
+    final level = _fixed(spot.y, unit.decimalsToDisplay + 1);
     final spread = uncertainty?.relativeBandAt(chartDate(spot.x)) ?? noSpread;
     if (spread == noSpread) return level;
 
-    final low = (spot.y * spread.low).toStringAsFixed(unit.decimalsToDisplay);
-    final high = (spot.y * spread.high).toStringAsFixed(unit.decimalsToDisplay);
+    final low = _fixed(spot.y * spread.low, unit.decimalsToDisplay);
+    final high = _fixed(spot.y * spread.high, unit.decimalsToDisplay);
     return '$level ($low–$high)';
   }
 

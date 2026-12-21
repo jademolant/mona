@@ -994,9 +994,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Cannot exceed total capacity'
   String get cannotExceedTotalCapacity => 'Cannot exceed total capacity';
 
-  /// en: 'Your vial and your syringe'
-  String get calculatorVialAndSyringe => 'Your vial and your syringe';
-
   /// en: 'Value of 1 tick'
   String get calculatorTickValue => 'Value of 1 tick';
 
@@ -1012,15 +1009,20 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Enter your testosterone level'
   String get calculatorEnterTestosterone => 'Enter your testosterone level';
 
-  /// en: 'Your data is only saved on this device'
-  String get calculatorSavedOnDevice =>
-      'Your data is only saved on this device';
-
   /// en: 'Level calculator'
   String get levelCalculator => 'Level calculator';
 
-  /// en: 'Vial concentration'
-  String get vialConcentration => 'Vial concentration';
+  /// en: 'Concentration'
+  String get doseConcentration => 'Concentration';
+
+  /// en: 'Decimal separator'
+  String get decimalSeparator => 'Decimal separator';
+
+  /// en: 'Point (0.5)'
+  String get decimalPoint => 'Point (0.5)';
+
+  /// en: 'Comma (0,5)'
+  String get decimalComma => 'Comma (0,5)';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -1565,15 +1567,16 @@ extension on Translations {
       'mustBeAtMost' => ({required Object max}) => 'Must be at most ${max}',
       'invalidTotalAmount' => 'Invalid total amount',
       'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
-      'calculatorVialAndSyringe' => 'Your vial and your syringe',
       'calculatorTickValue' => 'Value of 1 tick',
       'calculatorTicks' => 'ticks',
       'calculatorMolarMass' => 'Molar mass',
       'calculatorEnterEstradiol' => 'Enter your estradiol level',
       'calculatorEnterTestosterone' => 'Enter your testosterone level',
-      'calculatorSavedOnDevice' => 'Your data is only saved on this device',
       'levelCalculator' => 'Level calculator',
-      'vialConcentration' => 'Vial concentration',
+      'doseConcentration' => 'Concentration',
+      'decimalSeparator' => 'Decimal separator',
+      'decimalPoint' => 'Point (0.5)',
+      'decimalComma' => 'Comma (0,5)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

@@ -139,6 +139,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final bloodTestProvider = context.watch<BloodTestProvider>();
     final preferencesProvider = context.watch<PreferencesService>();
     final unit = preferencesProvider.estradiolUnit;
+    final separator = preferencesProvider.decimalSeparator;
     final doCalibration = preferencesProvider.calibrationEnabled;
     final intakes = intakeProvider.intakes;
     final bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
@@ -182,7 +183,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
               alignment: Alignment.centerRight,
               child: Text.rich(
                 TextSpan(
-                  text: nowLevel.toStringAsFixed(unit.decimalsToDisplay),
+                  text: separator.write(
+                    nowLevel.toStringAsFixed(unit.decimalsToDisplay),
+                  ),
                   style: theme.textTheme.headlineSmall
                       ?.copyWith(color: colorScheme.tertiary),
                   children: [

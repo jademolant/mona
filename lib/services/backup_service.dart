@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Hexyliae
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -11,9 +12,11 @@ import 'package:file_selector/file_selector.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
+import 'package:mona/services/preferences_backup.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
 class BackupService {
@@ -27,6 +30,7 @@ class BackupService {
   Future<String> _generateBackupJson() async {
     final db = await AppDatabase.getInstance().database;
     final packageInfo = await PackageInfo.fromPlatform();
+    final preferences = await SharedPreferences.getInstance();
 
     final data = {
       for (final table in _tables) table: await db.query(table),
@@ -39,6 +43,7 @@ class BackupService {
         'export_date': clock.now().toIso8601String(),
       },
       'data': data,
+      backupPreferencesKey: preferencesToBackUp(preferences),
     };
 
     return const JsonEncoder.withIndent('  ').convert(backupData);
@@ -115,6 +120,16 @@ class BackupService {
     }
   }
 
+  /// Backups made before the settings were saved have none: the settings of
+  /// this device are then left as they are.
+  Future<void> _restorePreferences(Map<String, dynamic> backupData) async {
+    final saved = backupData[backupPreferencesKey];
+    if (saved is! Map<String, dynamic>) return;
+
+    final preferences = await SharedPreferences.getInstance();
+    await restorePreferences(preferences, saved);
+  }
+
   void _validateBackup(Map<String, dynamic> backupData) {
     if (!backupData.containsKey('metadata') || backupData['metadata'] is! Map) {
       throw const FormatException('Invalid backup: missing metadata');
@@ -187,6 +202,7 @@ class BackupService {
 
     _validateBackup(backupData);
     await _processImport(backupData);
+    await _restorePreferences(backupData);
     return true;
   }
 }

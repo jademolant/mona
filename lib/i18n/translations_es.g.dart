@@ -697,9 +697,7 @@ class TranslationsEs extends Translations
   @override
   String get year => 'A';
   @override
-  String get calculatorVialAndSyringe => 'Tu vial y tu jeringa';
-  @override
-  String get calculatorTickValue => 'Valor de 1 rayita';
+  String get calculatorTickValue => 'Valor de una rayita';
   @override
   String get calculatorTicks => 'rayitas';
   @override
@@ -709,12 +707,15 @@ class TranslationsEs extends Translations
   @override
   String get calculatorEnterTestosterone => 'Escribe tu nivel de testosterona';
   @override
-  String get calculatorSavedOnDevice =>
-      'Tus datos se guardan solo en este dispositivo';
-  @override
   String get levelCalculator => 'Calculadora de niveles';
   @override
-  String get vialConcentration => 'Concentración del vial';
+  String get doseConcentration => 'Concentración';
+  @override
+  String get decimalSeparator => 'Separador decimal';
+  @override
+  String get decimalPoint => 'Punto (0.5)';
+  @override
+  String get decimalComma => 'Coma (0,5)';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
@@ -1263,16 +1264,16 @@ extension on TranslationsEs {
       'sixMonths' => '6 M',
       'month' => 'M',
       'year' => 'A',
-      'calculatorVialAndSyringe' => 'Tu vial y tu jeringa',
-      'calculatorTickValue' => 'Valor de 1 rayita',
+      'calculatorTickValue' => 'Valor de una rayita',
       'calculatorTicks' => 'rayitas',
       'calculatorMolarMass' => 'Masa molar',
       'calculatorEnterEstradiol' => 'Escribe tu nivel de estradiol',
       'calculatorEnterTestosterone' => 'Escribe tu nivel de testosterona',
-      'calculatorSavedOnDevice' =>
-        'Tus datos se guardan solo en este dispositivo',
       'levelCalculator' => 'Calculadora de niveles',
-      'vialConcentration' => 'Concentración del vial',
+      'doseConcentration' => 'Concentración',
+      'decimalSeparator' => 'Separador decimal',
+      'decimalPoint' => 'Punto (0.5)',
+      'decimalComma' => 'Coma (0,5)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
             count,
