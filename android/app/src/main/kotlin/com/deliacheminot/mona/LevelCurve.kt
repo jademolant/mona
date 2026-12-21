@@ -38,11 +38,15 @@ class LevelCurve(
         return levels[before] + (levels[after] - levels[before]) * share
     }
 
+    /** A level with [digits] decimals and the decimal mark chosen in the app. */
+    fun number(level: Double, digits: Int): String {
+        val text = String.format(Locale.ROOT, "%.${digits.coerceIn(0, 6)}f", level)
+        return text.replace(".", decimalMark)
+    }
+
     /** The level as the chart of the app writes it for now. */
     fun label(level: Double): String {
-        val digits = decimals.coerceIn(0, 6)
-        val number = String.format(Locale.ROOT, "%.${digits}f", level)
-        return nowLabel.replace("{}", number.replace(".", decimalMark)) + " " + unit
+        return nowLabel.replace("{}", number(level, decimals)) + " " + unit
     }
 
     companion object {
@@ -72,4 +76,22 @@ class LevelCurve(
             }
         }
     }
+}
+
+/**
+ * The distance between the lines of an axis that goes up to about three times
+ * [roughStep]: the closest of 1, 2 or 5 times a power of ten that is no smaller.
+ */
+fun niceAxisStep(roughStep: Double): Double {
+    if (roughStep <= 0.0 || roughStep.isNaN() || roughStep.isInfinite()) return 1.0
+
+    val magnitude = Math.pow(10.0, Math.floor(Math.log10(roughStep)))
+    val share = roughStep / magnitude
+    val nice = when {
+        share <= 1.0 -> 1.0
+        share <= 2.0 -> 2.0
+        share <= 5.0 -> 5.0
+        else -> 10.0
+    }
+    return nice * magnitude
 }

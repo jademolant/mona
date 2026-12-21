@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
+import android.net.Uri
 import android.os.Build
 import android.util.TypedValue
 import androidx.compose.runtime.Composable
@@ -35,13 +36,24 @@ import androidx.glance.text.TextStyle
 import es.antonborri.home_widget.HomeWidgetGlanceState
 import es.antonborri.home_widget.HomeWidgetGlanceStateDefinition
 import es.antonborri.home_widget.actionStartActivity
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 private const val PADDING_DP = 12f
 private const val LABEL_TEXT_SP = 12f
+private const val AXIS_TEXT_SP = 10f
+
+// Dates are written at least this far apart.
+private const val DATE_SPACING_DP = 44f
+private const val WINDOW_DAYS = 14
+
+// What a tap on the widget opens: the app reads it to show the levels chart.
+private const val LEVELS_URI = "mona://levels"
 
 // The chart shows this long before and after now.
-private const val HALF_WINDOW_MILLIS = 7L * 24L * 60L * 60L * 1000L
+private const val HALF_WINDOW_MILLIS = WINDOW_DAYS * 12L * 60L * 60L * 1000L
 private const val SAMPLES = 160
 
 private fun GlanceModifier.appWidgetBackgroundRadius(): GlanceModifier =
@@ -71,6 +83,8 @@ class HrtGlanceWidget : GlanceAppWidget() {
         GlanceTheme {
             val curveColor = GlanceTheme.colors.primary.getColor(context).toArgb()
             val nowColor = GlanceTheme.colors.tertiary.getColor(context).toArgb()
+            val axisColor = GlanceTheme.colors.onSurfaceVariant.getColor(context).toArgb()
+            val gridColor = GlanceTheme.colors.outline.getColor(context).toArgb()
 
             Box(
                 modifier = GlanceModifier
@@ -78,7 +92,12 @@ class HrtGlanceWidget : GlanceAppWidget() {
                     .background(GlanceTheme.colors.widgetBackground)
                     .appWidgetBackgroundRadius()
                     .padding(PADDING_DP.dp)
-                    .clickable(onClick = actionStartActivity<MainActivity>(context)),
+                    .clickable(
+                        onClick = actionStartActivity<MainActivity>(
+                            context,
+                            Uri.parse(LEVELS_URI),
+                        ),
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 if (curve == null) {
@@ -99,7 +118,10 @@ class HrtGlanceWidget : GlanceAppWidget() {
                         heightDp = size.height.value - PADDING_DP * 2f,
                         curveColor = curveColor,
                         nowColor = nowColor,
+                        axisColor = axisColor,
+                        gridColor = gridColor,
                         nowMillis = nowMillis,
+                        locale = Locale.forLanguageTag(localeTag),
                     )
                     Image(
                         provider = ImageProvider(chart),
@@ -114,7 +136,8 @@ class HrtGlanceWidget : GlanceAppWidget() {
 
     /**
      * The levels of the days around now, with now in the middle: a dashed line,
-     * a dot on the curve and the level written next to them.
+     * a dot on the curve and the level written next to them. Both axes are
+     * numbered, over a dashed grid.
      */
     private fun drawChart(
         context: Context,
@@ -123,7 +146,10 @@ class HrtGlanceWidget : GlanceAppWidget() {
         heightDp: Float,
         curveColor: Int,
         nowColor: Int,
+        axisColor: Int,
+        gridColor: Int,
         nowMillis: Long,
+        locale: Locale,
     ): Bitmap {
         val metrics = context.resources.displayMetrics
         val density = metrics.density
@@ -133,31 +159,107 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val height = heightPx.toFloat()
         val labelSize =
             TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SP, metrics)
+        val axisSize =
+            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, AXIS_TEXT_SP, metrics)
 
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
         val from = nowMillis - HALF_WINDOW_MILLIS
+        val to = nowMillis + HALF_WINDOW_MILLIS
         val samples = List(SAMPLES + 1) { index ->
-            curve.levelAt(from + 2L * HALF_WINDOW_MILLIS * index.toLong() / SAMPLES.toLong())
+            curve.levelAt(from + (to - from) * index.toLong() / SAMPLES.toLong())
         }
-        val highest = (samples.maxOrNull() ?: 0.0).coerceAtLeast(1.0)
+        val highest = (samples.maxOrNull() ?: 0.0).coerceAtLeast(1.0) * 1.1
 
-        // The label is written above the highest level.
-        val top = labelSize * 1.6f
-        val stroke = 2f * density
-        val bottom = height - stroke
-        fun x(index: Int): Float = width * index.toFloat() / SAMPLES.toFloat()
-        fun y(level: Double): Float = bottom - (level / highest).toFloat() * (bottom - top)
+        // The lines of the level axis, and how their numbers are written.
+        val levelStep = niceAxisStep(highest / 3.0)
+        val levelDigits = if (levelStep < 1.0) curve.decimals.coerceAtLeast(1) else 0
+        val levelLines = ArrayList<Double>()
+        var levelLine = 0.0
+        while (levelLine <= highest) {
+            levelLines.add(levelLine)
+            levelLine += levelStep
+        }
+
+        val text = Paint(Paint.ANTI_ALIAS_FLAG)
+        text.color = axisColor
+        text.textSize = axisSize
+        val gap = 4f * density
+        var numbersWidth = 0f
+        for (line in levelLines) {
+            val numberWidth = text.measureText(curve.number(line, levelDigits))
+            if (numberWidth > numbersWidth) numbersWidth = numberWidth
+        }
+
+        // The plot leaves room for the numbers on the left, the dates below and
+        // the level of now above.
+        val plotLeft = numbersWidth + gap
+        val plotRight = width
+        val plotTop = labelSize * 1.6f
+        val plotBottom = height - axisSize * 1.5f
+        val plotWidth = (plotRight - plotLeft).coerceAtLeast(1f)
+        val plotHeight = (plotBottom - plotTop).coerceAtLeast(1f)
+        fun xOf(millis: Long): Float =
+            plotLeft + plotWidth * (millis - from).toFloat() / (to - from).toFloat()
+        fun yOf(level: Double): Float = plotBottom - (level / highest).toFloat() * plotHeight
+
+        val grid = Paint(Paint.ANTI_ALIAS_FLAG)
+        grid.style = Paint.Style.STROKE
+        grid.color = gridColor
+        grid.alpha = 110
+        grid.strokeWidth = density
+        grid.pathEffect = DashPathEffect(floatArrayOf(3f * density, 3f * density), 0f)
+        val gridLines = Path()
+
+        text.textAlign = Paint.Align.RIGHT
+        for (line in levelLines) {
+            val y = yOf(line)
+            gridLines.moveTo(plotLeft, y)
+            gridLines.lineTo(plotRight, y)
+            val number = curve.number(line, levelDigits)
+            canvas.drawText(number, numbersWidth, y + axisSize * 0.35f, text)
+        }
+
+        // One date every few days, counted from today so that today is one.
+        val datesThatFit = (plotWidth / (DATE_SPACING_DP * density)).toInt().coerceAtLeast(1)
+        val daysApart = ((WINDOW_DAYS + datesThatFit - 1) / datesThatFit).coerceAtLeast(1)
+        val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "Md")
+        val dateFormat = SimpleDateFormat(pattern, locale)
+        val day = Calendar.getInstance()
+        day.timeInMillis = nowMillis
+        day.set(Calendar.HOUR_OF_DAY, 0)
+        day.set(Calendar.MINUTE, 0)
+        day.set(Calendar.SECOND, 0)
+        day.set(Calendar.MILLISECOND, 0)
+        while (day.timeInMillis - daysApart * 24L * 60L * 60L * 1000L >= from) {
+            day.add(Calendar.DAY_OF_MONTH, -daysApart)
+        }
+
+        text.textAlign = Paint.Align.CENTER
+        while (day.timeInMillis <= to) {
+            val x = xOf(day.timeInMillis)
+            if (x >= plotLeft) {
+                gridLines.moveTo(x, plotTop)
+                gridLines.lineTo(x, plotBottom)
+                val date = dateFormat.format(Date(day.timeInMillis))
+                val half = text.measureText(date) / 2f
+                val dateX = x.coerceIn(half, (width - half).coerceAtLeast(half))
+                canvas.drawText(date, dateX, height - axisSize * 0.2f, text)
+            }
+            day.add(Calendar.DAY_OF_MONTH, daysApart)
+        }
+        canvas.drawPath(gridLines, grid)
 
         val line = Path()
-        line.moveTo(x(0), y(samples[0]))
+        line.moveTo(xOf(from), yOf(samples[0]))
         for (index in 1..SAMPLES) {
-            line.lineTo(x(index), y(samples[index]))
+            val millis = from + (to - from) * index.toLong() / SAMPLES.toLong()
+            line.lineTo(xOf(millis), yOf(samples[index]))
         }
         val area = Path(line)
-        area.lineTo(width, height)
-        area.lineTo(0f, height)
+        area.lineTo(plotRight, plotBottom)
+        area.lineTo(plotLeft, plotBottom)
         area.close()
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -168,13 +270,13 @@ class HrtGlanceWidget : GlanceAppWidget() {
 
         paint.style = Paint.Style.STROKE
         paint.alpha = 255
-        paint.strokeWidth = stroke
+        paint.strokeWidth = 2f * density
         canvas.drawPath(line, paint)
 
-        val centre = width / 2f
+        val centre = xOf(nowMillis)
         val nowLine = Path()
         nowLine.moveTo(centre, 0f)
-        nowLine.lineTo(centre, height)
+        nowLine.lineTo(centre, plotBottom)
         paint.color = nowColor
         paint.strokeWidth = 1.5f * density
         paint.pathEffect = DashPathEffect(floatArrayOf(6f * density, 4f * density), 0f)
@@ -183,15 +285,15 @@ class HrtGlanceWidget : GlanceAppWidget() {
 
         val nowLevel = curve.levelAt(nowMillis)
         paint.style = Paint.Style.FILL
-        canvas.drawCircle(centre, y(nowLevel), 4f * density, paint)
+        canvas.drawCircle(centre, yOf(nowLevel), 4f * density, paint)
 
         val label = curve.label(nowLevel)
-        val gap = 6f * density
+        val labelGap = 6f * density
         paint.textSize = labelSize
         paint.isFakeBoldText = true
         val labelWidth = paint.measureText(label)
-        val fitsOnTheRight = centre + gap + labelWidth <= width
-        val labelX = if (fitsOnTheRight) centre + gap else centre - gap - labelWidth
+        val fitsOnTheRight = centre + labelGap + labelWidth <= width
+        val labelX = if (fitsOnTheRight) centre + labelGap else centre - labelGap - labelWidth
         canvas.drawText(label, labelX.coerceAtLeast(0f), labelSize, paint)
 
         return bitmap

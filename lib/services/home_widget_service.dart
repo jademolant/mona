@@ -18,6 +18,10 @@ class HomeWidgetService {
   static const String _qualifiedAndroidName =
       'com.deliacheminot.mona.HrtGlanceReceiver';
 
+  /// The host of the address a tap on the widget opens the app with. The
+  /// widget names it too, in HrtGlanceWidget.kt.
+  static const String levelsLaunchHost = 'levels';
+
   @visibleForTesting
   static bool Function()? isPlatformSupported = () => isAndroid;
 

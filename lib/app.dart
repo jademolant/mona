@@ -5,10 +5,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:dynamic_system_colors/dynamic_system_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/data/model/date.dart';
@@ -16,6 +19,7 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/distribution.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/fallback_localizations.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
@@ -29,6 +33,7 @@ import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
+import 'package:mona/ui/views/levels/main_graph_page/chart_page.dart';
 import 'package:provider/provider.dart';
 import 'ui/views/main_page.dart';
 
@@ -53,6 +58,8 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   late NotificationScheduler _notificationScheduler;
   final HomeWidgetService _homeWidgetService = HomeWidgetService();
   bool _initialized = false;
+  StreamSubscription<Uri?>? _homeWidgetTaps;
+  bool _isLevelsChartOpen = false;
 
   @override
   void initState() {
@@ -88,12 +95,17 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _medicationIntakeProvider.addListener(_routeLaunchTap);
       _pendingLaunchTap = await NotificationService().getAppLaunchTap();
       _routeLaunchTap();
+
+      if (!isAndroid) return;
+      _homeWidgetTaps = HomeWidget.widgetClicked.listen(_openFromHomeWidget);
+      _openFromHomeWidget(await HomeWidget.initiallyLaunchedFromHomeWidget());
     });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _homeWidgetTaps?.cancel();
     if (_initialized) {
       _medicationScheduleProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateNotifications);
@@ -145,6 +157,19 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       nowLabel: t.chartNowConcentration(value: '{}'),
       separator: preferences.decimalSeparator,
     );
+  }
+
+  /// A tap on the home screen widget opens the chart the widget is a part of.
+  void _openFromHomeWidget(Uri? address) {
+    if (address?.host != HomeWidgetService.levelsLaunchHost) return;
+    if (!mounted || _isLevelsChartOpen) return;
+
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null) return;
+
+    _isLevelsChartOpen = true;
+    final chart = MaterialPageRoute<void>(builder: (_) => ChartPage());
+    navigator.push(chart).whenComplete(() => _isLevelsChartOpen = false);
   }
 
   void _routeLaunchTap() {
