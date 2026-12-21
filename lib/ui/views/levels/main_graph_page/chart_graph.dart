@@ -13,6 +13,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/calculator/level_uncertainty.dart';
 import 'package:mona/data/model/calculator/posterior_samples.dart';
@@ -20,11 +21,13 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/home_widget_levels.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
@@ -104,6 +107,7 @@ class _MainGraphState extends State<MainGraph> {
   @override
   Widget build(BuildContext context) {
     final medicationIntakeProvider = context.watch<MedicationIntakeProvider>();
+    final scheduleProvider = context.watch<MedicationScheduleProvider>();
     final preferencesProvider = context.watch<PreferencesService>();
     _separator = preferencesProvider.decimalSeparator;
     final doCalibration = preferencesProvider.calibrationEnabled;
@@ -126,8 +130,17 @@ class _MainGraphState extends State<MainGraph> {
     final intakes = medicationIntakeProvider.intakes;
     List<BloodTest> bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
     final factor = calculateFactor(bloodTests, intakes, doCalibration);
+    // After the next injection, the levels are a forecast that counts it in.
+    final slots = SlotsBuilder(
+      medicationIntakeProvider,
+      scheduleProvider,
+    ).intakeSlots();
+    final nextInjection = nextScheduledInjection(slots);
+    final nextMoment = nextInjection?.takenDateTime;
+    final nextX = nextMoment == null ? null : chartX(nextMoment);
+    final simulated = withNextInjection(intakes, nextInjection);
     final List<FlSpot> spots = GraphCalculator().generateLevelsSpots(
-      intakes,
+      simulated,
       unit,
       factor: factor,
       tMin: startDate,
@@ -148,13 +161,13 @@ class _MainGraphState extends State<MainGraph> {
     );
     final intakeSpots = intakeMarkers.map((marker) => marker.spot).toList();
     final uncertainty = preferencesProvider.uncertaintyBandEnabled
-        ? LevelUncertainty(intakes, posteriorSamples)
+        ? LevelUncertainty(simulated, posteriorSamples)
         : null;
     BandSpots? band;
     // The band is costly to draw: it waits for the fingers to lift.
     if (uncertainty != null && !_isGesturing) {
       band = GraphCalculator().generateBandSpots(
-        intakes,
+        simulated,
         unit,
         uncertainty,
         factor: factor,
@@ -197,8 +210,9 @@ class _MainGraphState extends State<MainGraph> {
       return [selectedIndex];
     }
 
+    final forecast = forecastShare(nextX, tMin, tMax);
     final lineBarsData = [
-      _buildLineBarData(spots, theme, showing(ChartSeries.levels)),
+      _buildLineBarData(spots, theme, showing(ChartSeries.levels), forecast),
       _buildBloodTestData(bloodSpots, theme, showing(ChartSeries.bloodTests)),
       _buildIntakeData(intakeSpots, theme, showing(ChartSeries.intakes)),
     ];
@@ -214,6 +228,17 @@ class _MainGraphState extends State<MainGraph> {
         color: bandColor,
       );
       betweenBarsData.add(betweenBars);
+    }
+    // The next injection has its dot where the forecast begins, drawn last.
+    if (nextX != null && nextX >= tMin && nextX <= tMax) {
+      final nextLevel = GraphCalculator().totalConcentrationAtTime(
+        chartDate(nextX),
+        simulated,
+        unit,
+        factor: factor,
+      );
+      final nextSpot = FlSpot(nextX, nextLevel);
+      lineBarsData.add(_buildNextInjectionData(nextSpot, theme));
     }
 
     final tooltipIndicators = <ShowingTooltipIndicators>[];
@@ -239,7 +264,7 @@ class _MainGraphState extends State<MainGraph> {
     if (pickedX != null && pickedX >= tMin && pickedX <= tMax) {
       final pickedLevel = GraphCalculator().totalConcentrationAtTime(
         chartDate(pickedX),
-        intakes,
+        simulated,
         unit,
         factor: factor,
       );
@@ -544,21 +569,61 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
+  /// The level curve. From [forecast] on, a share of its width, it is drawn
+  /// in the colour of what is still to come.
   LineChartBarData _buildLineBarData(
     List<FlSpot> spots,
     ThemeData theme,
     List<int> showingIndicators,
+    double? forecast,
   ) {
+    final taken = theme.colorScheme.primary;
+    final toCome = theme.colorScheme.tertiary;
+    final takenArea = taken.withValues(alpha: 0.3);
+    final toComeArea = toCome.withValues(alpha: 0.3);
+    // fl_chart takes a colour or a gradient, not both.
+    final hasForecast = forecast != null;
+
     return LineChartBarData(
       spots: spots,
       showingIndicators: showingIndicators,
       isCurved: true,
-      color: theme.colorScheme.primary,
+      color: hasForecast ? null : taken,
+      gradient: _colourChange(taken, toCome, forecast),
       barWidth: _ChartConstants.lineBarWidth,
       dotData: FlDotData(show: false),
       belowBarData: BarAreaData(
         show: true,
-        color: theme.colorScheme.primary.withValues(alpha: 0.3),
+        color: hasForecast ? null : takenArea,
+        gradient: _colourChange(takenArea, toComeArea, forecast),
+      ),
+    );
+  }
+
+  /// One colour up to [share] of the width and the other after it, with no
+  /// blend between them.
+  LinearGradient? _colourChange(Color before, Color after, double? share) {
+    if (share == null) return null;
+
+    return LinearGradient(
+      colors: [before, before, after, after],
+      stops: [0, share, share, 1],
+    );
+  }
+
+  LineChartBarData _buildNextInjectionData(FlSpot spot, ThemeData theme) {
+    return LineChartBarData(
+      spots: [spot],
+      color: theme.colorScheme.tertiary,
+      barWidth: 0,
+      dotData: FlDotData(
+        show: true,
+        getDotPainter: (spot, percent, bar, index) => FlDotCirclePainter(
+          radius: _ChartConstants.intakeDotRadius,
+          color: theme.colorScheme.surface,
+          strokeWidth: _ChartConstants.intakeDotStrokeWidth,
+          strokeColor: theme.colorScheme.tertiary,
+        ),
       ),
     );
   }

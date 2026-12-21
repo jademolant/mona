@@ -348,4 +348,24 @@ void main() {
       );
     });
   });
+
+  group('forecastShare', () {
+    test('is where the next injection sits along the chart', () {
+      expect(forecastShare(15, 10, 20), 0.5);
+      expect(forecastShare(12.5, 10, 20), 0.25);
+    });
+
+    test('is the whole chart once the next injection is behind it', () {
+      expect(forecastShare(5, 10, 20), 0);
+    });
+
+    test('is nothing when the next injection is ahead of the chart', () {
+      expect(forecastShare(20, 10, 20), isNull);
+      expect(forecastShare(25, 10, 20), isNull);
+    });
+
+    test('is nothing without a next injection', () {
+      expect(forecastShare(null, 10, 20), isNull);
+    });
+  });
 }

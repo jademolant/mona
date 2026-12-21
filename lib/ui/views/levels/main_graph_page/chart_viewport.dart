@@ -165,6 +165,14 @@ double axisPinchScale(double previousSpan, double currentSpan) {
   return math.max(currentSpan, floor) / math.max(previousSpan, floor);
 }
 
+/// How far along a chart from [minX] to [maxX] the forecast begins, as a share
+/// of its width: at [nextX], the next injection. Null when the chart shows no
+/// forecast.
+double? forecastShare(double? nextX, double minX, double maxX) {
+  if (nextX == null || nextX >= maxX || maxX <= minX) return null;
+  return ((nextX - minX) / (maxX - minX)).clamp(0.0, 1.0);
+}
+
 /// The series of the chart, in the order they are given to fl_chart.
 enum ChartSeries { levels, bloodTests, intakes }
 

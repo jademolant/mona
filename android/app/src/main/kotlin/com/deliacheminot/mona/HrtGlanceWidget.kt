@@ -168,11 +168,18 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        val share = nowShare(nowMillis, curve.nextInjectionMillis, WINDOW_MILLIS)
+        // What comes after the next injection is a forecast that counts it in:
+        // the chart leaves room for its peak.
+        val nextInjection = curve.nextInjectionMillis
+        val hasForecast = nextInjection != null && nextInjection > nowMillis
+        val forecastFrom = if (hasForecast) nextInjection!! else Long.MAX_VALUE
+        val shownUntil = if (hasForecast) curve.forecastShownUntilMillis() else null
+        val share = nowShare(nowMillis, shownUntil, WINDOW_MILLIS)
         val from = nowMillis - (WINDOW_MILLIS * share).toLong()
         val to = from + WINDOW_MILLIS
         val samples = List(SAMPLES + 1) { index ->
-            curve.levelAt(from + (to - from) * index.toLong() / SAMPLES.toLong())
+            val millis = from + (to - from) * index.toLong() / SAMPLES.toLong()
+            if (millis > forecastFrom) curve.forecastAt(millis) else curve.levelAt(millis)
         }
         val highest = (samples.maxOrNull() ?: 0.0).coerceAtLeast(1.0) * 1.1
 
@@ -267,15 +274,26 @@ class HrtGlanceWidget : GlanceAppWidget() {
         area.close()
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.style = Paint.Style.FILL
-        paint.color = curveColor
-        paint.alpha = 77
-        canvas.drawPath(area, paint)
-
-        paint.style = Paint.Style.STROKE
-        paint.alpha = 255
-        paint.strokeWidth = 2f * density
-        canvas.drawPath(line, paint)
+        // The curve up to the next injection, then the forecast in the colour
+        // of what is still to come.
+        val forecastX = if (forecastFrom <= to) xOf(forecastFrom) else width
+        val parts = listOf(
+            Triple(0f, forecastX, curveColor),
+            Triple(forecastX, width, nowColor),
+        )
+        for ((partLeft, partRight, partColor) in parts) {
+            canvas.save()
+            canvas.clipRect(partLeft, 0f, partRight, height)
+            paint.style = Paint.Style.FILL
+            paint.color = partColor
+            paint.alpha = 77
+            canvas.drawPath(area, paint)
+            paint.style = Paint.Style.STROKE
+            paint.alpha = 255
+            paint.strokeWidth = 2f * density
+            canvas.drawPath(line, paint)
+            canvas.restore()
+        }
 
         val centre = xOf(nowMillis)
         val nowLine = Path()
@@ -291,12 +309,11 @@ class HrtGlanceWidget : GlanceAppWidget() {
         paint.style = Paint.Style.FILL
         canvas.drawCircle(centre, yOf(nowLevel), 4f * density, paint)
 
-        // The next injection the schedules ask for: a ringed dot on the curve.
-        val nextInjection = curve.nextInjectionMillis
-        if (nextInjection != null && nextInjection > nowMillis && nextInjection <= to) {
-            val nextX = xOf(nextInjection)
-            val nextY = yOf(curve.levelAt(nextInjection))
-            paint.color = curveColor
+        // The next injection the schedules ask for: a ringed dot on the curve,
+        // where the forecast begins.
+        if (forecastFrom <= to) {
+            val nextX = xOf(forecastFrom)
+            val nextY = yOf(curve.levelAt(forecastFrom))
             canvas.drawCircle(nextX, nextY, 3.5f * density, paint)
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 1.5f * density

@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
@@ -75,8 +76,13 @@ void main() {
       expect(dataFor([])['levels'], isEmpty);
     });
 
-    test('says when the next injection is, if there is one', () {
-      final next = now.add(const Duration(days: 3));
+    test('says when the next injection is, and what it leads to', () {
+      final next = aMedicationIntake(
+        dose: Decimal.fromInt(4),
+        takenDateTime: now.add(const Duration(days: 3)),
+        administrationRoute: AdministrationRoute.injection,
+        ester: Ester.valerate,
+      );
       final text = levelsWidgetData(
         now: now,
         intakes: [injection],
@@ -89,19 +95,48 @@ void main() {
       );
       final data = jsonDecode(text) as Map<String, dynamic>;
 
-      expect(data['nextInjection'], next.millisecondsSinceEpoch);
-      expect(dataFor([injection]).containsKey('nextInjection'), isFalse);
+      final levels = data['levels'] as List<dynamic>;
+      final forecast = data['forecast'] as List<dynamic>;
+      final untilNext = levelsWidgetPast + const Duration(days: 3);
+      final stepsToNext = untilNext.inHours ~/ levelsWidgetStep.inHours;
+      final twoDaysLater = stepsToNext + 48 ~/ levelsWidgetStep.inHours;
+
+      expect(
+        data['nextInjection'],
+        next.takenDateTime!.millisecondsSinceEpoch,
+      );
+      expect(forecast, hasLength(levels.length));
+      expect(forecast[stepsToNext], closeTo(levels[stepsToNext] as num, 1e-9));
+      expect(
+        forecast[twoDaysLater] as num,
+        greaterThan(levels[twoDaysLater] as num),
+      );
+    });
+
+    test('has no forecast without a next injection', () {
+      final data = dataFor([injection]);
+
+      expect(data.containsKey('nextInjection'), isFalse);
+      expect(data.containsKey('forecast'), isFalse);
     });
   });
 
   group('nextScheduledInjection', () {
+    // A morning: midday is still to come.
+    final morning = DateTime(2026, 6, 15, 9);
+
     IntakeSlot slot(
       ScheduleStatus status,
       Date date, {
       AdministrationRoute route = AdministrationRoute.injection,
+      Ester? ester = Ester.valerate,
     }) {
       return IntakeSlot(
-        schedule: aMedicationSchedule(administrationRoute: route),
+        schedule: aMedicationSchedule(
+          administrationRoute: route,
+          ester: ester,
+          dose: Decimal.fromInt(4),
+        ),
         status: status,
         date: date,
       );
@@ -109,36 +144,92 @@ void main() {
 
     Date inDays(int days) => Date.today().add(Duration(days: days));
 
-    test('is the soonest injection still to come, at midday', () {
-      final slots = [
-        slot(ScheduleStatus.upcoming, inDays(5)),
-        slot(ScheduleStatus.upcoming, inDays(2)),
-      ];
+    DateTime? momentOf(List<IntakeSlot> slots) {
+      return nextScheduledInjection(slots)?.takenDateTime;
+    }
 
-      expect(nextScheduledInjection(slots), inDays(2).toDateTime());
+    test('is the soonest injection still to come, at midday', () {
+      withClock(Clock.fixed(morning), () {
+        final slots = [
+          slot(ScheduleStatus.upcoming, inDays(5)),
+          slot(ScheduleStatus.upcoming, inDays(2)),
+        ];
+
+        expect(momentOf(slots), inDays(2).toDateTime().toUtc());
+      });
+    });
+
+    test('is the intake the schedule asks for, as if taken', () {
+      withClock(Clock.fixed(morning), () {
+        final slots = [slot(ScheduleStatus.upcoming, inDays(2))];
+        final next = nextScheduledInjection(slots)!;
+
+        expect(next.takenDose, Decimal.fromInt(4));
+        expect(next.ester, Ester.valerate);
+        expect(next.isTaken, isTrue);
+      });
     });
 
     test('ignores what is not injected', () {
-      const oral = AdministrationRoute.oral;
-      final slots = [
-        slot(ScheduleStatus.upcoming, inDays(1), route: oral),
-        slot(ScheduleStatus.upcoming, inDays(4)),
-      ];
+      withClock(Clock.fixed(morning), () {
+        const oral = AdministrationRoute.oral;
+        final slots = [
+          slot(ScheduleStatus.upcoming, inDays(1), route: oral),
+          slot(ScheduleStatus.upcoming, inDays(4)),
+        ];
 
-      expect(nextScheduledInjection(slots), inDays(4).toDateTime());
+        expect(momentOf(slots), inDays(4).toDateTime().toUtc());
+      });
+    });
+
+    test('ignores an injection whose level is not simulated', () {
+      withClock(Clock.fixed(morning), () {
+        final slots = [slot(ScheduleStatus.upcoming, inDays(1), ester: null)];
+
+        expect(nextScheduledInjection(slots), isNull);
+      });
     });
 
     test('is today for an injection that is late', () {
-      final slots = [slot(ScheduleStatus.overdue, inDays(-3))];
+      withClock(Clock.fixed(morning), () {
+        final slots = [slot(ScheduleStatus.overdue, inDays(-3))];
 
-      expect(nextScheduledInjection(slots), Date.today().toDateTime());
+        expect(momentOf(slots), Date.today().toDateTime().toUtc());
+      });
+    });
+
+    test('is now for an injection whose moment has passed', () {
+      final afternoon = DateTime(2026, 6, 15, 15);
+      withClock(Clock.fixed(afternoon), () {
+        final slots = [slot(ScheduleStatus.today, inDays(0))];
+
+        expect(momentOf(slots), afternoon.toUtc());
+      });
     });
 
     test('is nothing without a schedule that asks for one', () {
-      final slots = [slot(ScheduleStatus.asNeeded, inDays(0))];
+      withClock(Clock.fixed(morning), () {
+        final slots = [slot(ScheduleStatus.asNeeded, inDays(0))];
 
-      expect(nextScheduledInjection(slots), isNull);
-      expect(nextScheduledInjection([]), isNull);
+        expect(nextScheduledInjection(slots), isNull);
+        expect(nextScheduledInjection([]), isNull);
+      });
+    });
+  });
+
+  group('withNextInjection', () {
+    final taken = aMedicationIntake(takenDateTime: now);
+
+    test('adds the next injection to the intakes', () {
+      final next = aMedicationIntake(
+        takenDateTime: now.add(const Duration(days: 1)),
+      );
+
+      expect(withNextInjection([taken], next), [taken, next]);
+    });
+
+    test('is the intakes alone without one', () {
+      expect(withNextInjection([taken], null), [taken]);
     });
   });
 }

@@ -4,10 +4,13 @@
 
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
@@ -24,22 +27,54 @@ const Duration levelsWidgetFuture = Duration(days: 30);
 
 const Duration levelsWidgetStep = Duration(hours: 3);
 
-/// The moment of the next injection the schedules ask for, if one is still
-/// to come. A late one is due today; one without a time is due at midday.
-DateTime? nextScheduledInjection(List<IntakeSlot> slots) {
-  DateTime? next;
+/// The next injection the schedules ask for, as the intake it will be once
+/// taken, if its level can be simulated. One without a time is due at midday,
+/// and one whose moment has passed is due now.
+MedicationIntake? nextScheduledInjection(List<IntakeSlot> slots) {
+  final now = clock.now();
+  MedicationIntake? next;
   for (final slot in slots) {
-    final route = slot.schedule.administrationRoute;
-    if (route != AdministrationRoute.injection) continue;
-
     final day = _dayStillToCome(slot);
     if (day == null) continue;
 
     final time = slot.time;
-    final moment = time == null ? day.toDateTime() : day.toDateTimeAt(time);
-    if (next == null || moment.isBefore(next)) next = moment;
+    final due = time == null ? day.toDateTime() : day.toDateTimeAt(time);
+    final intake = _asTaken(slot.schedule, due.isBefore(now) ? now : due);
+    final route = intake.administrationRoute;
+    if (route != AdministrationRoute.injection) continue;
+    if (!isSimulated(intake)) continue;
+
+    final isSooner = next == null || _isTakenBefore(intake, next);
+    if (isSooner) next = intake;
   }
   return next;
+}
+
+/// [intakes] and the injection that comes next, if there is one: what the
+/// levels will be made of.
+List<MedicationIntake> withNextInjection(
+  List<MedicationIntake> intakes,
+  MedicationIntake? nextInjection,
+) {
+  return [...intakes, if (nextInjection != null) nextInjection];
+}
+
+MedicationIntake _asTaken(MedicationSchedule schedule, DateTime moment) {
+  return MedicationIntake(
+    id: -1,
+    takenDose: schedule.dose,
+    takenDateTime: moment.toUtc(),
+    takenTimeZone: 'UTC',
+    scheduleId: schedule.id,
+    molecule: schedule.molecule,
+    administrationRoute: schedule.administrationRoute,
+    ester: schedule.ester,
+    dosingBasis: schedule.dosingBasis,
+  );
+}
+
+bool _isTakenBefore(MedicationIntake intake, MedicationIntake other) {
+  return intake.takenDateTime!.isBefore(other.takenDateTime!);
 }
 
 Date? _dayStillToCome(IntakeSlot slot) {
@@ -75,8 +110,8 @@ Date? _dayAfterToday(IntakeSlot slot) {
 }
 
 /// The estradiol levels around [now], as the text the home screen widget
-/// reads to draw its chart. [nowLabel] has `{}` where the level goes, and
-/// [nextInjection] is marked on the curve.
+/// reads to draw its chart. [nowLabel] has `{}` where the level goes. With a
+/// [nextInjection], the levels it will lead to are given as a forecast.
 String levelsWidgetData({
   required DateTime now,
   required List<MedicationIntake> intakes,
@@ -85,32 +120,37 @@ String levelsWidgetData({
   required String unitName,
   required String nowLabel,
   required DecimalSeparator separator,
-  DateTime? nextInjection,
+  MedicationIntake? nextInjection,
 }) {
   final start = now.subtract(levelsWidgetPast);
   final end = now.add(levelsWidgetFuture);
   final steps = end.difference(start).inMinutes ~/ levelsWidgetStep.inMinutes;
-  final spots = GraphCalculator().generateLevelsSpots(
-    intakes,
-    unit,
-    factor: factor,
-    tMin: start,
-    tMax: end,
-    numPoints: steps,
-  );
-  final levels = [
-    for (final spot in spots) spot.y.isFinite ? spot.y : 0.0,
-  ];
+
+  List<double> levelsOf(List<MedicationIntake> simulated) {
+    final spots = GraphCalculator().generateLevelsSpots(
+      simulated,
+      unit,
+      factor: factor,
+      tMin: start,
+      tMax: end,
+      numPoints: steps,
+    );
+    return [for (final spot in spots) spot.y.isFinite ? spot.y : 0.0];
+  }
+
+  final nextMoment = nextInjection?.takenDateTime;
 
   return jsonEncode({
     'start': start.millisecondsSinceEpoch,
     'step': levelsWidgetStep.inMilliseconds,
-    'levels': levels,
+    'levels': levelsOf(intakes),
     'unit': unitName,
     'now': nowLabel,
     'decimals': unit.decimalsToDisplay,
     'mark': separator.mark,
-    if (nextInjection != null)
-      'nextInjection': nextInjection.millisecondsSinceEpoch,
+    if (nextMoment != null) ...{
+      'nextInjection': nextMoment.millisecondsSinceEpoch,
+      'forecast': levelsOf(withNextInjection(intakes, nextInjection)),
+    },
   });
 }

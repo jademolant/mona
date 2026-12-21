@@ -10,7 +10,8 @@ import org.json.JSONObject
 
 /**
  * The estradiol levels the app handed over: one every [stepMillis] from
- * [startMillis] on, and how a level is written.
+ * [startMillis] on, and how a level is written. With a next injection comes
+ * the [forecast]: the same levels, with that injection counted in.
  */
 class LevelCurve(
     val startMillis: Long,
@@ -21,12 +22,42 @@ class LevelCurve(
     val decimals: Int,
     val decimalMark: String,
     val nextInjectionMillis: Long?,
+    val forecast: List<Double>,
 ) {
     /**
      * The level at [millis]: in proportion between the two known levels around
      * it, and none outside of what the app handed over.
      */
-    fun levelAt(millis: Long): Double {
+    fun levelAt(millis: Long): Double = valueAt(levels, millis)
+
+    /**
+     * The level at [millis] once the next injection is taken: the one of
+     * [levelAt] when no forecast came with the levels.
+     */
+    fun forecastAt(millis: Long): Double {
+        return valueAt(if (forecast.size == levels.size) forecast else levels, millis)
+    }
+
+    /**
+     * Until when a chart goes on to show what the next injection leads to: its
+     * peak, where it adds the most to the levels, and some of the fall after
+     * it. Null without a next injection.
+     */
+    fun forecastShownUntilMillis(): Long? {
+        val next = nextInjectionMillis ?: return null
+        if (forecast.size != levels.size || stepMillis <= 0L) return next
+
+        var peak = 0
+        for (index in levels.indices) {
+            val added = forecast[index] - levels[index]
+            if (added > forecast[peak] - levels[peak]) peak = index
+        }
+        val peakMillis = startMillis + peak.toLong() * stepMillis
+        if (peakMillis <= next) return next
+        return peakMillis + (peakMillis - next) / 2L
+    }
+
+    private fun valueAt(levels: List<Double>, millis: Long): Double {
         if (levels.isEmpty() || stepMillis <= 0L) return 0.0
 
         val last = levels.size - 1
@@ -59,6 +90,8 @@ class LevelCurve(
                 val json = JSONObject(text)
                 val saved = json.getJSONArray("levels")
                 val levels = List(saved.length()) { index -> saved.getDouble(index) }
+                val ahead = json.optJSONArray("forecast")
+                val forecast = List(ahead?.length() ?: 0) { index -> ahead!!.getDouble(index) }
                 if (levels.isEmpty()) {
                     null
                 } else {
@@ -72,6 +105,7 @@ class LevelCurve(
                         decimalMark = json.getString("mark"),
                         nextInjectionMillis =
                             if (json.has("nextInjection")) json.getLong("nextInjection") else null,
+                        forecast = forecast,
                     )
                 }
             } catch (error: JSONException) {
@@ -100,21 +134,20 @@ fun niceAxisStep(roughStep: Double): Double {
 }
 
 private const val USUAL_NOW_SHARE = 0.8
-private const val LEAST_NOW_SHARE = 0.4
-private const val NEXT_INJECTION_MARGIN_SHARE = 0.06
+private const val LEAST_NOW_SHARE = 0.25
+private const val RIGHT_MARGIN_SHARE = 0.03
 
 /**
  * Where now sits along the width of a chart that spans [windowMillis]: at four
- * fifths, most of it being what the levels have been. When the next injection
- * would fall off the right edge, now moves left to leave room for it, unless
- * it is too far away to fit at all.
+ * fifths, most of it being what the levels have been. When there is something
+ * to show up to [shownUntilMillis], now moves left to leave room for it, down
+ * to a quarter of the width.
  */
-fun nowShare(nowMillis: Long, nextInjectionMillis: Long?, windowMillis: Long): Double {
-    if (nextInjectionMillis == null || nextInjectionMillis <= nowMillis) return USUAL_NOW_SHARE
+fun nowShare(nowMillis: Long, shownUntilMillis: Long?, windowMillis: Long): Double {
+    if (shownUntilMillis == null || shownUntilMillis <= nowMillis) return USUAL_NOW_SHARE
     if (windowMillis <= 0L) return USUAL_NOW_SHARE
 
-    val ahead = (nextInjectionMillis - nowMillis).toDouble() / windowMillis.toDouble()
-    val share = 1.0 - ahead - NEXT_INJECTION_MARGIN_SHARE
-    if (share < LEAST_NOW_SHARE) return USUAL_NOW_SHARE
-    return if (share < USUAL_NOW_SHARE) share else USUAL_NOW_SHARE
+    val ahead = (shownUntilMillis - nowMillis).toDouble() / windowMillis.toDouble()
+    val share = 1.0 - ahead - RIGHT_MARGIN_SHARE
+    return share.coerceIn(LEAST_NOW_SHARE, USUAL_NOW_SHARE)
 }
