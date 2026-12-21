@@ -26,16 +26,16 @@
 
         <!-- now -->
         <path
-            android:pathData="M78,0 V6 M78,10 V16 M78,20 V26 M78,30 V36 M78,40 V46 M78,50 V56 M78,60 V66 M78,70 V76 M78,80 V86"
+            android:pathData="M125,0 V6 M125,10 V16 M125,20 V26 M125,30 V36 M125,40 V46 M125,50 V56 M125,60 V66 M125,70 V76 M125,80 V86"
             android:strokeColor="#7D5260"
             android:strokeWidth="1.5" />
         <path
             android:fillColor="#7D5260"
-            android:pathData="M78,51.3 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+            android:pathData="M125,25.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
 
         <!-- the level now, as a text bar -->
         <path
             android:fillColor="#7D5260"
-            android:pathData="M86,3 L140,3 A2.5,2.5 0 0 1 140,8 L86,8 A2.5,2.5 0 0 1 86,3 Z" />
+            android:pathData="M63,3 L117,3 A2.5,2.5 0 0 1 117,8 L63,8 A2.5,2.5 0 0 1 63,3 Z" />
     </group>
 </vector>

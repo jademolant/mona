@@ -25,10 +25,10 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     <!-- now -->
     <path
-        android:pathData="M78,0 V6 M78,10 V16 M78,20 V26 M78,30 V36 M78,40 V46 M78,50 V56 M78,60 V66 M78,70 V76 M78,80 V86"
+        android:pathData="M125,0 V6 M125,10 V16 M125,20 V26 M125,30 V36 M125,40 V46 M125,50 V56 M125,60 V66 M125,70 V76 M125,80 V86"
         android:strokeColor="@color/hrt_widget_preview_now"
         android:strokeWidth="1.5" />
     <path
         android:fillColor="@color/hrt_widget_preview_now"
-        android:pathData="M78,51.3 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+        android:pathData="M125,25.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
 </vector>

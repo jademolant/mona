@@ -10,8 +10,9 @@ import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/util/decimal_separator.dart';
 
-/// How far back the levels handed to the home screen widget go.
-const Duration levelsWidgetPast = Duration(days: 8);
+/// How far back the levels handed to the home screen widget go: a little more
+/// than the days the widget draws before now.
+const Duration levelsWidgetPast = Duration(days: 12);
 
 /// How far ahead they go: the widget draws the days around the moment it is
 /// looked at, which may be long after the app was last opened.

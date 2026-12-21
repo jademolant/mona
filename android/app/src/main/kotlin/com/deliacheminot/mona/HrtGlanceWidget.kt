@@ -52,8 +52,10 @@ private const val WINDOW_DAYS = 14
 // What a tap on the widget opens: the app reads it to show the levels chart.
 private const val LEVELS_URI = "mona://levels"
 
-// The chart shows this long before and after now.
-private const val HALF_WINDOW_MILLIS = WINDOW_DAYS * 12L * 60L * 60L * 1000L
+// The chart shows this many days, with now at this share of its width: most
+// of it is what the levels have been, the rest what they are about to be.
+private const val WINDOW_MILLIS = WINDOW_DAYS * 24L * 60L * 60L * 1000L
+private const val NOW_SHARE = 0.8
 private const val SAMPLES = 160
 
 private fun GlanceModifier.appWidgetBackgroundRadius(): GlanceModifier =
@@ -79,6 +81,10 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val curve = LevelCurve.parse(prefs.getString("e2_levels", null))
         val localeTag = prefs.getString("app_locale", "en") ?: "en"
         val size = LocalSize.current
+        val nowMillis = System.currentTimeMillis()
+        // The address differs at every refresh: an address the app was already
+        // opened with would only bring it to the front, without telling it.
+        val levelsUri = Uri.parse("$LEVELS_URI?at=$nowMillis")
 
         GlanceTheme {
             val curveColor = GlanceTheme.colors.primary.getColor(context).toArgb()
@@ -95,7 +101,7 @@ class HrtGlanceWidget : GlanceAppWidget() {
                     .clickable(
                         onClick = actionStartActivity<MainActivity>(
                             context,
-                            Uri.parse(LEVELS_URI),
+                            levelsUri,
                         ),
                     ),
                 contentAlignment = Alignment.Center,
@@ -110,7 +116,6 @@ class HrtGlanceWidget : GlanceAppWidget() {
                         ),
                     )
                 } else {
-                    val nowMillis = System.currentTimeMillis()
                     val chart = drawChart(
                         context = context,
                         curve = curve,
@@ -165,8 +170,8 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        val from = nowMillis - HALF_WINDOW_MILLIS
-        val to = nowMillis + HALF_WINDOW_MILLIS
+        val from = nowMillis - (WINDOW_MILLIS * NOW_SHARE).toLong()
+        val to = from + WINDOW_MILLIS
         val samples = List(SAMPLES + 1) { index ->
             curve.levelAt(from + (to - from) * index.toLong() / SAMPLES.toLong())
         }
