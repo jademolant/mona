@@ -314,10 +314,13 @@ class _CalculatorPageState extends State<CalculatorPage> {
       if (other == unit) continue;
 
       final level = hormone.fromPgPerMl(pgPerMl, other);
+      VoidCallback? onTap;
+      if (level.isFinite) onTap = () => _useLevel(hormone, other, pgPerMl);
+
       final row = _LevelRow(
         value: formatLevel(level, locale),
         unit: other.label,
-        onTap: level.isFinite ? () => _useLevel(hormone, other, pgPerMl) : null,
+        onTap: onTap,
       );
       rows.add(row);
     }
@@ -468,6 +471,7 @@ class _NumberField extends StatelessWidget {
     final textStyle = isLarge
         ? theme.textTheme.headlineSmall
         : theme.textTheme.titleMedium;
+    final fill = isLarge ? colors.tertiaryContainer : colors.primaryContainer;
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(_tileRadius),
       borderSide: BorderSide(color: colors.outline, width: isLarge ? 2 : 1.5),
@@ -483,7 +487,7 @@ class _NumberField extends StatelessWidget {
         suffixText: unit,
         errorText: isInvalid ? t.mustBePositiveNumber : null,
         filled: true,
-        fillColor: isLarge ? colors.tertiaryContainer : colors.primaryContainer,
+        fillColor: fill,
         border: border,
         enabledBorder: border,
       ),
