@@ -353,21 +353,13 @@
   "mustBeAtMost": "Must be at most {{max}}",
   "invalidTotalAmount": "Invalid total amount",
   "cannotExceedTotalCapacity": "Cannot exceed total capacity",
-  "nav_calculator": "Calculator",
-  "calculatorDose": "Dose",
   "calculatorVialAndSyringe": "Your vial and your syringe",
   "calculatorTickValue": "Value of 1 tick",
-  "calculatorConvertMg": "Convert milligrams",
-  "calculatorConvertMl": "Convert millilitres",
-  "calculatorConvertTicks": "Convert ticks",
-  "calculatorEnterMg": "Enter your mg",
-  "calculatorEnterMl": "Enter your mL",
-  "calculatorEnterTicks": "Enter your ticks",
   "calculatorTicks": "ticks",
   "calculatorMolarMass": "Molar mass",
   "calculatorEnterEstradiol": "Enter your estradiol level",
   "calculatorEnterTestosterone": "Enter your testosterone level",
   "calculatorSavedOnDevice": "Your data is only saved on this device",
-  "themeViolet": "Violet theme",
-  "themeVioletDescription": "The colors of the dose calculator"
+  "levelCalculator": "Level calculator",
+  "vialConcentration": "Vial concentration"
 }

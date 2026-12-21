@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/custom_theme_schemes.dart';
 import 'package:mona/theme/default_color_schemes.dart';
-import 'package:mona/theme/violet_color_schemes.dart';
 
 class AppThemeProvider extends ChangeNotifier {
   AppThemeProvider(this._prefs) {
@@ -30,13 +29,6 @@ class AppThemeProvider extends ChangeNotifier {
     required ColorScheme? systemLight,
     required ColorScheme? systemDark,
   }) {
-    if (_prefs.violetThemeEnabled) {
-      return (
-        theme: _themeFor(VioletColorSchemes.light),
-        darkTheme: _themeFor(VioletColorSchemes.dark),
-      );
-    }
-
     if (_prefs.customThemeEnabled) {
       final schemes = CustomThemeSchemes.fromSettings(_prefs.customTheme);
       return (

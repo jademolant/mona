@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -8,6 +9,7 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
@@ -31,6 +33,8 @@ class EditItemPage extends StatefulWidget {
 class _EditItemPageState extends State<EditItemPage> {
   late TextEditingController _nameController;
   late TextEditingController _amountController;
+  late TextEditingController _tickController;
+  late PreferencesService _preferences;
   late SupplyItemProvider _supplyItemProvider;
   SyringeType? _syringeType;
   NeedleType? _needleType;
@@ -58,6 +62,9 @@ class _EditItemPageState extends State<EditItemPage> {
       final OtherSupplyItem item => item.copyWith(name: name, amount: amount),
     };
     _supplyItemProvider.updateItem(updatedItem);
+    if (updatedItem is Syringe) {
+      _preferences.setSyringeTick(updatedItem.id, _tickController.text);
+    }
 
     Navigator.of(context).pop();
   }
@@ -83,7 +90,10 @@ class _EditItemPageState extends State<EditItemPage> {
     _nameController = TextEditingController(text: widget.item.name);
     _supplyItemProvider =
         Provider.of<SupplyItemProvider>(context, listen: false);
+    _preferences = Provider.of<PreferencesService>(context, listen: false);
     final item = widget.item;
+    final tick = item is Syringe ? _preferences.syringeTick(item.id) : '';
+    _tickController = TextEditingController(text: tick);
     if (item is Syringe) _syringeType = item.syringeType;
     if (item is Needle) _needleType = item.needleType;
   }
@@ -91,6 +101,7 @@ class _EditItemPageState extends State<EditItemPage> {
   @override
   void dispose() {
     _amountController.dispose();
+    _tickController.dispose();
     _nameController.dispose();
     super.dispose();
   }
@@ -121,6 +132,15 @@ class _EditItemPageState extends State<EditItemPage> {
             items: syringeTypeDropdownMenuItems(),
             onChanged: (value) => setState(() => _syringeType = value),
             label: t.syringeType,
+          ),
+        if (widget.item is Syringe)
+          FormTextField(
+            controller: _tickController,
+            label: t.calculatorTickValue,
+            onChanged: _refresh,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            suffixText: 'mL',
+            regexFormatter: RegexPatterns.floatNumber,
           ),
         if (widget.item is Needle)
           FormDropdownField<NeedleType?>(

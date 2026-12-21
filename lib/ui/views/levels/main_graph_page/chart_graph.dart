@@ -78,6 +78,14 @@ class _MainGraphState extends State<MainGraph> {
   bool _zoomsX = false;
   bool _zoomsY = false;
 
+  // A finger put down on the curve follows the level instead of panning.
+  bool _isScrubbing = false;
+  Offset? _downPosition;
+
+  // What the chart last drew, for the fingers to be read against.
+  ChartProjection? _projection;
+  List<FlSpot> _levels = const [];
+
   bool get _isGesturing => _fingers.isNotEmpty;
 
   @override
@@ -256,6 +264,8 @@ class _MainGraphState extends State<MainGraph> {
                   minY: shown.min,
                   maxY: shown.max,
                 );
+                _projection = projection;
+                _levels = spots;
 
                 return Listener(
                   onPointerDown: _trackFinger,
@@ -345,14 +355,43 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   void _trackFinger(PointerEvent event) {
+    final position = event.localPosition;
     final isNewGesture = !_isGesturing;
-    _fingers[event.pointer] = event.localPosition;
-    if (isNewGesture) setState(() {});
+    _fingers[event.pointer] = position;
+
+    if (isNewGesture) {
+      _downPosition = position;
+      setState(() => _isScrubbing = _isOnCurve(position));
+    } else if (_fingers.length > 1) {
+      _isScrubbing = false;
+    } else if (_isScrubbing && _hasLeftTapSlop(position)) {
+      setState(() => _selection = _levelUnder(position));
+    }
   }
 
   void _releaseFinger(PointerEvent event) {
     _fingers.remove(event.pointer);
-    if (!_isGesturing) setState(() {});
+    if (_isGesturing) return;
+
+    setState(() => _isScrubbing = false);
+  }
+
+  bool _isOnCurve(Offset position) {
+    final projection = _projection;
+    if (projection == null) return false;
+    return isOnCurve(position, projection, _levels);
+  }
+
+  /// Whether the finger has moved too far for this to still be a tap.
+  bool _hasLeftTapSlop(Offset position) {
+    final down = _downPosition;
+    return down != null && (position - down).distance > kTouchSlop;
+  }
+
+  ChartSelection? _levelUnder(Offset position) {
+    final projection = _projection;
+    if (projection == null) return _selection;
+    return levelSelectionAt(position, projection, _levels);
   }
 
   /// How far apart two fingers are along each axis; null with fewer fingers.
@@ -383,6 +422,7 @@ class _MainGraphState extends State<MainGraph> {
     final lastSpans = _lastFingerSpans;
     _lastFocalPoint = focalPoint;
     _lastFingerSpans = spans;
+    if (_isScrubbing) return;
 
     final moved = focalPoint - lastFocalPoint;
     var scaleX = 1.0;

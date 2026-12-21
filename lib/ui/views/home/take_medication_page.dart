@@ -3,6 +3,7 @@
 // SPDX-FileContributor: Thomas "Seremptos"
 // SPDX-FileContributor: Frozzie "Frozzie89"
 // SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -29,7 +30,9 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/calculator/dose_conversion.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
+import 'package:mona/ui/widgets/dose_amount_box.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -38,6 +41,7 @@ import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
+import 'package:mona/ui/widgets/vial_and_syringe_dialog.dart';
 import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -171,6 +175,59 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   void _refresh() => setState(() {});
 
+  /// The syringe of the supplies this intake uses, if any.
+  Syringe? get _selectedSyringe {
+    return _selectedConsumables.whereType<Syringe>().firstOrNull;
+  }
+
+  /// Asks for the vial and the syringe. The concentration belongs to the
+  /// schedule and the tick volume to the syringe, so both are kept there.
+  Future<void> _editVialAndSyringe(PreferencesService preferences) async {
+    final scheduleId = widget.schedule.id;
+    final syringeId = _selectedSyringe?.id;
+    final VialAndSyringe current = (
+      concentration: preferences.vialConcentration(scheduleId),
+      tick: preferences.syringeTick(syringeId),
+    );
+
+    final typed = await showVialAndSyringeDialog(context, current);
+    if (typed == null) return;
+
+    await preferences.setVialConcentration(scheduleId, typed.concentration);
+    await preferences.setSyringeTick(syringeId, typed.tick);
+  }
+
+  /// An injection is drawn up by volume: its amount is shown in milligrams,
+  /// millilitres and syringe ticks at once.
+  Widget _buildDoseField(PreferencesService preferences) {
+    final schedule = widget.schedule;
+    if (schedule.administrationRoute != AdministrationRoute.injection) {
+      return FormTextField(
+        controller: _takenDoseController,
+        label: t.takenAmount,
+        onChanged: _onTakenDoseChanged,
+        inputType: TextInputType.numberWithOptions(decimal: true),
+        suffixText: schedule.molecule.localizedUnit(schedule.dosingBasis),
+        errorText: _takenDoseError,
+        regexFormatter: RegexPatterns.floatNumber,
+      );
+    }
+
+    final concentration = preferences.vialConcentration(schedule.id);
+    final tick = preferences.syringeTick(_selectedSyringe?.id);
+    final conversion = DoseConversion(
+      concentration: parseDecimal(concentration),
+      tick: parseDecimal(tick),
+    );
+    return DoseAmountBox(
+      mgController: _takenDoseController,
+      conversion: conversion,
+      onChanged: _onTakenDoseChanged,
+      onEditVialAndSyringe: () => _editVialAndSyringe(preferences),
+      errorText: _takenDoseError,
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -263,15 +320,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            FormTextField(
-                controller: _takenDoseController,
-                label: t.takenAmount,
-                onChanged: _onTakenDoseChanged,
-                inputType: TextInputType.numberWithOptions(decimal: true),
-                suffixText: widget.schedule.molecule
-                    .localizedUnit(widget.schedule.dosingBasis),
-                errorText: _takenDoseError,
-                regexFormatter: RegexPatterns.floatNumber),
+            _buildDoseField(preferencesService),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),

@@ -994,35 +994,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Cannot exceed total capacity'
   String get cannotExceedTotalCapacity => 'Cannot exceed total capacity';
 
-  /// en: 'Calculator'
-  String get nav_calculator => 'Calculator';
-
-  /// en: 'Dose'
-  String get calculatorDose => 'Dose';
-
   /// en: 'Your vial and your syringe'
   String get calculatorVialAndSyringe => 'Your vial and your syringe';
 
   /// en: 'Value of 1 tick'
   String get calculatorTickValue => 'Value of 1 tick';
-
-  /// en: 'Convert milligrams'
-  String get calculatorConvertMg => 'Convert milligrams';
-
-  /// en: 'Convert millilitres'
-  String get calculatorConvertMl => 'Convert millilitres';
-
-  /// en: 'Convert ticks'
-  String get calculatorConvertTicks => 'Convert ticks';
-
-  /// en: 'Enter your mg'
-  String get calculatorEnterMg => 'Enter your mg';
-
-  /// en: 'Enter your mL'
-  String get calculatorEnterMl => 'Enter your mL';
-
-  /// en: 'Enter your ticks'
-  String get calculatorEnterTicks => 'Enter your ticks';
 
   /// en: 'ticks'
   String get calculatorTicks => 'ticks';
@@ -1040,11 +1016,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get calculatorSavedOnDevice =>
       'Your data is only saved on this device';
 
-  /// en: 'Violet theme'
-  String get themeViolet => 'Violet theme';
+  /// en: 'Level calculator'
+  String get levelCalculator => 'Level calculator';
 
-  /// en: 'The colors of the dose calculator'
-  String get themeVioletDescription => 'The colors of the dose calculator';
+  /// en: 'Vial concentration'
+  String get vialConcentration => 'Vial concentration';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -1589,23 +1565,15 @@ extension on Translations {
       'mustBeAtMost' => ({required Object max}) => 'Must be at most ${max}',
       'invalidTotalAmount' => 'Invalid total amount',
       'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
-      'nav_calculator' => 'Calculator',
-      'calculatorDose' => 'Dose',
       'calculatorVialAndSyringe' => 'Your vial and your syringe',
       'calculatorTickValue' => 'Value of 1 tick',
-      'calculatorConvertMg' => 'Convert milligrams',
-      'calculatorConvertMl' => 'Convert millilitres',
-      'calculatorConvertTicks' => 'Convert ticks',
-      'calculatorEnterMg' => 'Enter your mg',
-      'calculatorEnterMl' => 'Enter your mL',
-      'calculatorEnterTicks' => 'Enter your ticks',
       'calculatorTicks' => 'ticks',
       'calculatorMolarMass' => 'Molar mass',
       'calculatorEnterEstradiol' => 'Enter your estradiol level',
       'calculatorEnterTestosterone' => 'Enter your testosterone level',
       'calculatorSavedOnDevice' => 'Your data is only saved on this device',
-      'themeViolet' => 'Violet theme',
-      'themeVioletDescription' => 'The colors of the dose calculator',
+      'levelCalculator' => 'Level calculator',
+      'vialConcentration' => 'Vial concentration',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

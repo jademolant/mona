@@ -444,5 +444,85 @@ void main() {
         expect(listenerNotified, isTrue);
       });
     });
+
+    group('vialConcentration', () {
+      test('is empty for a schedule that never had one', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act & Assert
+        expect(service.vialConcentration(1), '');
+      });
+
+      test('is kept for each schedule and notifies listeners', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+        var listenerNotified = false;
+        service.addListener(() {
+          listenerNotified = true;
+        });
+
+        // Act
+        await service.setVialConcentration(1, '40');
+
+        // Assert
+        expect(service.vialConcentration(1), '40');
+        expect(service.vialConcentration(2), '');
+        expect(listenerNotified, isTrue);
+      });
+    });
+
+    group('syringeTick', () {
+      test('is empty when no syringe ever had one', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act & Assert
+        expect(service.syringeTick(null), '');
+        expect(service.syringeTick(7), '');
+      });
+
+      test('is kept for each syringe of the supplies', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act
+        await service.setSyringeTick(7, '0.01');
+        await service.setSyringeTick(8, '0.02');
+
+        // Assert
+        expect(service.syringeTick(7), '0.01');
+        expect(service.syringeTick(8), '0.02');
+      });
+
+      test('falls back to the syringe that is not in the supplies', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act
+        await service.setSyringeTick(null, '0.05');
+        await service.setSyringeTick(7, '0.01');
+
+        // Assert
+        expect(service.syringeTick(null), '0.05');
+        expect(service.syringeTick(7), '0.01');
+        expect(service.syringeTick(8), '0.05');
+      });
+
+      test('notifies listeners', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+        var listenerNotified = false;
+        service.addListener(() {
+          listenerNotified = true;
+        });
+
+        // Act
+        await service.setSyringeTick(7, '0.01');
+
+        // Assert
+        expect(listenerNotified, isTrue);
+      });
+    });
   });
 }

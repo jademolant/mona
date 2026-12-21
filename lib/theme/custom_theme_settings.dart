@@ -10,6 +10,7 @@ class CustomThemeSettings {
     this.seedArgb = defaultSeedArgb,
     this.variant = DynamicSchemeVariant.tonalSpot,
     this.contrastLevel = 0.0,
+    this.isViolet = false,
   });
 
   static const int defaultSeedArgb = 0xFF673AB7;
@@ -17,6 +18,7 @@ class CustomThemeSettings {
   static const String jsonKeySeedArgb = 'seedArgb';
   static const String jsonKeyVariant = 'variant';
   static const String jsonKeyContrast = 'contrastLevel';
+  static const String jsonKeyViolet = 'violet';
 
   static const double contrastStandard = 0.0;
   static const double contrastMedium = 0.5;
@@ -25,6 +27,10 @@ class CustomThemeSettings {
   final int seedArgb;
   final DynamicSchemeVariant variant;
   final double contrastLevel;
+
+  /// The violet variant has fixed colors: while it is chosen, the seed, the
+  /// [variant] and the contrast are kept but not used.
+  final bool isViolet;
 
   factory CustomThemeSettings.fromJson(Map<String, dynamic> json) {
     final seedArgb = json[jsonKeySeedArgb] as int;
@@ -36,6 +42,7 @@ class CustomThemeSettings {
       seedArgb: seedArgb,
       variant: variant,
       contrastLevel: contrastLevel,
+      isViolet: json[jsonKeyViolet] == true,
     );
   }
 
@@ -43,17 +50,20 @@ class CustomThemeSettings {
         jsonKeySeedArgb: seedArgb,
         jsonKeyVariant: variant.name,
         jsonKeyContrast: contrastLevel,
+        jsonKeyViolet: isViolet,
       };
 
   CustomThemeSettings copyWith({
     int? seedArgb,
     DynamicSchemeVariant? variant,
     double? contrastLevel,
+    bool? isViolet,
   }) {
     return CustomThemeSettings(
       seedArgb: seedArgb ?? this.seedArgb,
       variant: variant ?? this.variant,
       contrastLevel: contrastLevel ?? this.contrastLevel,
+      isViolet: isViolet ?? this.isViolet,
     );
   }
 }

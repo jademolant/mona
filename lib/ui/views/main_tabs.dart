@@ -11,9 +11,9 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
+import 'package:mona/ui/views/levels/level_calculator_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
-import 'calculator/calculator_page.dart';
 import 'home/home_page.dart';
 import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
@@ -74,17 +74,35 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
           },
         ),
       ],
-      buildFab: (context) => FloatingActionButton(
-        tooltip: t.addBloodTest,
-        onPressed: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              fullscreenDialog: true,
-              builder: (context) => NewBloodTestPage(),
-            ),
-          );
-        },
-        child: const Icon(Symbols.add_rounded),
+      buildFab: (context) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FloatingActionButton(
+            heroTag: 'levelCalculator',
+            tooltip: t.levelCalculator,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) => const LevelCalculatorPage(),
+                ),
+              );
+            },
+            child: const Icon(Symbols.calculate_rounded),
+          ),
+          const SizedBox(width: 12),
+          FloatingActionButton(
+            tooltip: t.addBloodTest,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  fullscreenDialog: true,
+                  builder: (context) => NewBloodTestPage(),
+                ),
+              );
+            },
+            child: const Icon(Symbols.add_rounded),
+          ),
+        ],
       ),
     ),
     MainTabConfig(
@@ -104,13 +122,6 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
         },
         child: const Icon(Symbols.add_rounded),
       ),
-    ),
-    MainTabConfig(
-      title: t.nav_calculator,
-      page: const CalculatorPage(),
-      icon: Symbols.calculate_rounded,
-      navKey: const ValueKey('navTabCalculator'),
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
     ),
   ];
 }

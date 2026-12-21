@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import 'package:intl/intl.dart';
-
 final RegExp _whitespace = RegExp(r'\s');
 final RegExp _decimal = RegExp(r'^-?\d*\.?\d*$');
 
@@ -20,9 +18,11 @@ bool isInvalidDecimal(String text) {
   return text.trim().isNotEmpty && parseDecimal(text).isNaN;
 }
 
+/// One dose, in each of the amounts it can be measured in. An amount is NaN
+/// when it cannot be computed.
+typedef DoseAmounts = ({double mg, double ml, double ticks});
+
 /// Converts a dose between milligrams, millilitres and syringe ticks.
-///
-/// A result is NaN when it cannot be computed.
 class DoseConversion {
   /// Milligrams in each millilitre of the vial.
   final double concentration;
@@ -32,30 +32,30 @@ class DoseConversion {
 
   const DoseConversion({required this.concentration, required this.tick});
 
-  double mlFromMg(double mg) {
-    if (concentration > 0) return mg / concentration;
-    return double.nan;
+  DoseAmounts fromMg(double mg) {
+    final ml = concentration > 0 ? mg / concentration : double.nan;
+    return (mg: mg, ml: ml, ticks: _ticksIn(ml));
   }
 
-  double ticksFromMg(double mg) => ticksFromMl(mlFromMg(mg));
-
-  double mgFromMl(double ml) => ml * concentration;
-
-  double ticksFromMl(double ml) {
-    if (tick > 0) return ml / tick;
-    return double.nan;
+  DoseAmounts fromMl(double ml) {
+    final mg = concentration > 0 ? ml * concentration : double.nan;
+    return (mg: mg, ml: ml, ticks: _ticksIn(ml));
   }
 
-  double mlFromTicks(double ticks) => ticks * tick;
+  DoseAmounts fromTicks(double ticks) {
+    final ml = tick > 0 ? ticks * tick : double.nan;
+    final mg = concentration > 0 ? ml * concentration : double.nan;
+    return (mg: mg, ml: ml, ticks: ticks);
+  }
 
-  double mgFromTicks(double ticks) => mlFromTicks(ticks) * concentration;
+  double _ticksIn(double ml) => tick > 0 ? ml / tick : double.nan;
 }
 
-/// A dose as the calculator shows it: three decimals at most, and a dash when
-/// there is nothing to show.
-String formatDose(double dose, String locale) {
-  if (!dose.isFinite) return '—';
+final RegExp _trailingZeros = RegExp(r'\.?0+$');
 
-  final rounded = (dose * 1e6).round() / 1e6;
-  return NumberFormat('#,##0.###', locale).format(rounded);
+/// An amount to put in a field: four decimals at most, and nothing when there
+/// is no amount.
+String formatAmountInput(double amount) {
+  if (!amount.isFinite) return '';
+  return amount.toStringAsFixed(4).replaceFirst(_trailingZeros, '');
 }

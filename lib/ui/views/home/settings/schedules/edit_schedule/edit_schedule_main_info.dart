@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -45,6 +46,7 @@ class EditScheduleMainInfoPage extends StatefulWidget {
 class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
+  late TextEditingController _concentrationController;
   late Molecule _molecule;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
@@ -78,6 +80,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
+      _administrationRoute == AdministrationRoute.injection;
+
+  bool get _isInjection =>
       _administrationRoute == AdministrationRoute.injection;
 
   bool get _supportsReleaseRate =>
@@ -151,6 +156,10 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       dosingBasis: dosingBasis,
     );
     _medicationScheduleProvider.updateSchedule(updatedSchedule);
+    if (_isInjection) {
+      final typed = _concentrationController.text;
+      _preferencesService.setVialConcentration(updatedSchedule.id, typed);
+    }
 
     Navigator.pop(context, updatedSchedule);
   }
@@ -177,6 +186,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     _nameController = TextEditingController(text: widget.schedule.name);
     _doseController =
         TextEditingController(text: widget.schedule.dose.toString());
+    final concentration =
+        _preferencesService.vialConcentration(widget.schedule.id);
+    _concentrationController = TextEditingController(text: concentration);
     _molecule = widget.schedule.molecule;
     _administrationRoute = widget.schedule.administrationRoute;
     _ester = widget.schedule.ester;
@@ -188,6 +200,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   void dispose() {
     _nameController.dispose();
     _doseController.dispose();
+    _concentrationController.dispose();
     super.dispose();
   }
 
@@ -244,6 +257,15 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           errorText: _doseError,
           regexFormatter: RegexPatterns.floatNumber,
         ),
+        if (_isInjection)
+          FormTextField(
+            controller: _concentrationController,
+            label: t.vialConcentration,
+            onChanged: _refresh,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            suffixText: 'mg/mL',
+            regexFormatter: RegexPatterns.floatNumber,
+          ),
         DosingBasisField(
           molecule: _molecule,
           route: _administrationRoute,

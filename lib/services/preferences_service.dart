@@ -32,8 +32,10 @@ class PreferencesService extends ChangeNotifier {
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
   static const _uncertaintyBandKey = 'uncertainty_band_enabled';
-  static const _violetThemeKey = 'violet_theme_enabled';
   static const _calculatorPrefix = 'calculator_';
+  static const _vialConcentrationPrefix = 'vial_concentration_';
+  static const _syringeTickPrefix = 'syringe_tick_';
+  static const _looseSyringeTickKey = 'calculator_tick';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -45,7 +47,6 @@ class PreferencesService extends ChangeNotifier {
   static const int defaultLogicalDayStartMinutes = 240;
   static const bool defaultSlimeModeEnabled = false;
   static const bool defaultUncertaintyBand = true;
-  static const bool defaultVioletTheme = false;
   static const List<Placement> defaultPlacementsList = [
     PresetPlacement(PlacementPreset.left),
     PresetPlacement(PlacementPreset.right),
@@ -68,14 +69,6 @@ class PreferencesService extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get violetThemeEnabled =>
-      _prefs.getBool(_violetThemeKey) ?? defaultVioletTheme;
-
-  Future<void> setVioletThemeEnabled(bool isEnabled) async {
-    await _prefs.setBool(_violetThemeKey, isEnabled);
-    notifyListeners();
-  }
-
   /// What the user last typed in the [field] of the calculator.
   String? calculatorField(String field) {
     return _prefs.getString('$_calculatorPrefix$field');
@@ -83,6 +76,38 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setCalculatorField(String field, String value) async {
     await _prefs.setString('$_calculatorPrefix$field', value);
+  }
+
+  /// The concentration of the vial used for a schedule, in mg/mL, as typed.
+  /// Empty when it was never given.
+  String vialConcentration(int scheduleId) {
+    return _prefs.getString('$_vialConcentrationPrefix$scheduleId') ?? '';
+  }
+
+  Future<void> setVialConcentration(int scheduleId, String value) async {
+    await _prefs.setString('$_vialConcentrationPrefix$scheduleId', value);
+    notifyListeners();
+  }
+
+  /// The volume between two ticks of a syringe of the supplies, in mL, as
+  /// typed. Without a syringe, or when the syringe has none, the volume last
+  /// given for a syringe that is not in the supplies.
+  String syringeTick(int? syringeId) {
+    if (syringeId != null) {
+      final own = _prefs.getString('$_syringeTickPrefix$syringeId') ?? '';
+      if (own.isNotEmpty) return own;
+    }
+    return _prefs.getString(_looseSyringeTickKey) ?? '';
+  }
+
+  /// Sets the tick volume of a syringe of the supplies, or of the syringe that
+  /// is not in the supplies when [syringeId] is null.
+  Future<void> setSyringeTick(int? syringeId, String value) async {
+    var key = _looseSyringeTickKey;
+    if (syringeId != null) key = '$_syringeTickPrefix$syringeId';
+
+    await _prefs.setString(key, value);
+    notifyListeners();
   }
 
   CustomThemeSettings get customTheme {

@@ -201,6 +201,23 @@ ChartSelection? selectionAt(
   return levelSelectionAt(tap, projection, levels);
 }
 
+/// A finger put down this close to the level curve takes hold of it.
+const double curveReach = 32;
+
+/// Whether a finger put down at [position] is on the level curve: dragging it
+/// then follows the level along the curve instead of moving the chart.
+bool isOnCurve(
+  Offset position,
+  ChartProjection projection,
+  List<FlSpot> levels,
+) {
+  for (final spot in levels) {
+    final distance = (projection.toPixel(spot) - position).distance;
+    if (distance <= curveReach) return true;
+  }
+  return false;
+}
+
 /// The level at the time under a finger at [position], wherever the finger is
 /// vertically.
 ChartSelection? levelSelectionAt(

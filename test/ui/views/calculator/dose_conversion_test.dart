@@ -36,55 +36,75 @@ void main() {
   group('DoseConversion', () {
     const conversion = DoseConversion(concentration: 40, tick: 0.01);
 
-    test('converts milligrams to millilitres and ticks', () {
-      expect(conversion.mlFromMg(4), closeTo(0.1, 1e-12));
-      expect(conversion.ticksFromMg(4), closeTo(10, 1e-9));
+    test('finds the millilitres and ticks of a dose in milligrams', () {
+      final amounts = conversion.fromMg(4);
+
+      expect(amounts.mg, 4);
+      expect(amounts.ml, closeTo(0.1, 1e-12));
+      expect(amounts.ticks, closeTo(10, 1e-9));
     });
 
-    test('converts millilitres to milligrams and ticks', () {
-      expect(conversion.mgFromMl(0.25), closeTo(10, 1e-12));
-      expect(conversion.ticksFromMl(0.25), closeTo(25, 1e-9));
+    test('finds the milligrams and ticks of a dose in millilitres', () {
+      final amounts = conversion.fromMl(0.25);
+
+      expect(amounts.mg, closeTo(10, 1e-12));
+      expect(amounts.ml, 0.25);
+      expect(amounts.ticks, closeTo(25, 1e-9));
     });
 
-    test('converts ticks to millilitres and milligrams', () {
-      expect(conversion.mlFromTicks(15), closeTo(0.15, 1e-12));
-      expect(conversion.mgFromTicks(15), closeTo(6, 1e-9));
+    test('finds the milligrams and millilitres of a dose in ticks', () {
+      final amounts = conversion.fromTicks(15);
+
+      expect(amounts.mg, closeTo(6, 1e-9));
+      expect(amounts.ml, closeTo(0.15, 1e-12));
+      expect(amounts.ticks, 15);
     });
 
-    test('has no result without an amount', () {
-      expect(conversion.mlFromMg(double.nan), isNaN);
-      expect(conversion.mgFromTicks(double.nan), isNaN);
+    test('finds nothing without an amount', () {
+      final amounts = conversion.fromMg(double.nan);
+
+      expect(amounts.ml, isNaN);
+      expect(amounts.ticks, isNaN);
     });
 
-    test('has no millilitres without a concentration', () {
-      const noVial = DoseConversion(concentration: 0, tick: 0.01);
+    test('knows the ticks but not the milligrams without a vial', () {
+      const noVial = DoseConversion(concentration: double.nan, tick: 0.01);
 
-      expect(noVial.mlFromMg(4), isNaN);
-      expect(noVial.ticksFromMg(4), isNaN);
+      expect(noVial.fromMg(4).ml, isNaN);
+      expect(noVial.fromMg(4).ticks, isNaN);
+      expect(noVial.fromMl(0.25).mg, isNaN);
+      expect(noVial.fromMl(0.25).ticks, closeTo(25, 1e-9));
     });
 
-    test('has no ticks without a tick value', () {
+    test('knows the millilitres but not the ticks without a syringe', () {
       const noSyringe = DoseConversion(concentration: 40, tick: double.nan);
 
-      expect(noSyringe.ticksFromMl(0.25), isNaN);
-      expect(noSyringe.ticksFromMg(4), isNaN);
+      expect(noSyringe.fromMg(4).ml, closeTo(0.1, 1e-12));
+      expect(noSyringe.fromMg(4).ticks, isNaN);
+      expect(noSyringe.fromTicks(15).ml, isNaN);
+      expect(noSyringe.fromTicks(15).mg, isNaN);
+    });
+
+    test('does not divide by an empty vial or syringe', () {
+      const empty = DoseConversion(concentration: 0, tick: 0);
+
+      expect(empty.fromMg(4).ml, isNaN);
+      expect(empty.fromMl(0.25).ticks, isNaN);
     });
   });
 
-  group('formatDose', () {
-    test('keeps three decimals at most', () {
-      expect(formatDose(0.1, 'en'), '0.1');
-      expect(formatDose(0.123456, 'en'), '0.123');
-      expect(formatDose(10, 'en'), '10');
+  group('formatAmountInput', () {
+    test('keeps four decimals at most and no trailing zeros', () {
+      expect(formatAmountInput(0.1), '0.1');
+      expect(formatAmountInput(0.123456), '0.1235');
+      expect(formatAmountInput(10), '10');
+      expect(formatAmountInput(100), '100');
+      expect(formatAmountInput(0), '0');
     });
 
-    test('uses the decimal mark of the language', () {
-      expect(formatDose(0.25, 'es'), '0,25');
-    });
-
-    test('shows a dash when there is no result', () {
-      expect(formatDose(double.nan, 'en'), '—');
-      expect(formatDose(double.infinity, 'en'), '—');
+    test('is empty when there is no amount', () {
+      expect(formatAmountInput(double.nan), '');
+      expect(formatAmountInput(double.infinity), '');
     });
   });
 }

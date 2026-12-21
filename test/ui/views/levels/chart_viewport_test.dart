@@ -259,6 +259,30 @@ void main() {
     });
   });
 
+  group('isOnCurve', () {
+    const projection = ChartProjection(
+      plot: Rect.fromLTWH(0, 0, 100, 100),
+      minX: 0,
+      maxX: 10,
+      minY: 0,
+      maxY: 100,
+    );
+    // pixels: (0,100) (50,50) (100,0)
+    const levels = [FlSpot(0, 0), FlSpot(5, 50), FlSpot(10, 100)];
+
+    test('holds the curve when the finger is put down close to it', () {
+      expect(isOnCurve(const Offset(60, 70), projection, levels), isTrue);
+    });
+
+    test('lets go of the curve when the finger is put down far from it', () {
+      expect(isOnCurve(const Offset(50, 90), projection, levels), isFalse);
+    });
+
+    test('never holds a chart without a curve', () {
+      expect(isOnCurve(const Offset(50, 50), projection, []), isFalse);
+    });
+  });
+
   group('levelSelectionAt', () {
     const projection = ChartProjection(
       plot: Rect.fromLTWH(0, 0, 100, 100),
