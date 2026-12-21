@@ -5,4 +5,5 @@
     <string name="hrt_home_widget_placeholder">Abre Mona para registrar tu primera toma</string>
     <string name="hrt_widget_preview_sample">En TH desde hace 8 meses</string>
     <string name="hrt_widget_preview_intake_sample">16 tomas registradas</string>
+    <string name="hrt_widget_preview_level_sample">Ahora 182 pg/mL</string>
 </resources>
