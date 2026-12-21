@@ -350,5 +350,6 @@
   "decimalComma": "ویرگول (0,5)",
   "levelsWidgetTitle": "سطح استرادیول",
   "levelsWidgetDescription": "سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد",
-  "levelsWidgetPreviewSample": "اکنون 182 pg/mL"
+  "levelsWidgetPreviewSample": "اکنون 182 pg/mL",
+  "chartFutureIntake": "(نوبت آینده)"
 }

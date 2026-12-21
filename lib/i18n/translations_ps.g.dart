@@ -689,6 +689,8 @@ class TranslationsPs extends Translations
   @override
   String get levelsWidgetPreviewSample => 'اوس 182 pg/mL';
   @override
+  String get chartFutureIntake => '(راتلونکی دوز)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ps'))(
         count,
@@ -1201,6 +1203,7 @@ extension on TranslationsPs {
       'levelsWidgetDescription' =>
         'د اوس شاوخوا ستاسو د استرادیول اټکلي کچه ښیي',
       'levelsWidgetPreviewSample' => 'اوس 182 pg/mL',
+      'chartFutureIntake' => '(راتلونکی دوز)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ps'))(
             count,

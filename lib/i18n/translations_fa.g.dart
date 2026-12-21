@@ -728,6 +728,8 @@ class TranslationsFa extends Translations
   @override
   String get levelsWidgetPreviewSample => 'اکنون 182 pg/mL';
   @override
+  String get chartFutureIntake => '(نوبت آینده)';
+  @override
   String administrationRouteUnitImplant({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(
         count,
@@ -1266,6 +1268,7 @@ extension on TranslationsFa {
       'levelsWidgetDescription' =>
         'سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد',
       'levelsWidgetPreviewSample' => 'اکنون 182 pg/mL',
+      'chartFutureIntake' => '(نوبت آینده)',
       'administrationRouteUnitImplant' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(
             count,

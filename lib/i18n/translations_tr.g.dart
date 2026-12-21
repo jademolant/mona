@@ -722,6 +722,8 @@ class TranslationsTr extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Şimdi 182 pg/mL';
   @override
+  String get chartFutureIntake => '(gelecek doz)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
         count,
@@ -1257,6 +1259,7 @@ extension on TranslationsTr {
       'levelsWidgetDescription' =>
         'Şu an civarındaki tahmini estradiol seviyeni gösterir',
       'levelsWidgetPreviewSample' => 'Şimdi 182 pg/mL',
+      'chartFutureIntake' => '(gelecek doz)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
             count,

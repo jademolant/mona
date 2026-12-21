@@ -718,6 +718,8 @@ class TranslationsHe extends Translations
   @override
   String get levelsWidgetPreviewSample => 'עכשיו 182 pg/mL';
   @override
+  String get chartFutureIntake => '(נטילה עתידית)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
         count,
@@ -1268,6 +1270,7 @@ extension on TranslationsHe {
       'levelsWidgetDescription' =>
         'הצגת רמת האסטרדיול המשוערת שלך סביב הרגע הנוכחי',
       'levelsWidgetPreviewSample' => 'עכשיו 182 pg/mL',
+      'chartFutureIntake' => '(נטילה עתידית)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
             count,

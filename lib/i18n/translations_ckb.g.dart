@@ -695,6 +695,8 @@ class TranslationsCkb extends Translations
   @override
   String get levelsWidgetPreviewSample => 'ئێستا 182 pg/mL';
   @override
+  String get chartFutureIntake => '(ژەمی داهاتوو)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ckb'))(
         count,
@@ -1208,6 +1210,7 @@ extension on TranslationsCkb {
       'levelsWidgetDescription' =>
         'ئاستی خەمڵێنراوی ئێسترادیۆلت لە دەوروبەری ئێستادا پیشان دەدات',
       'levelsWidgetPreviewSample' => 'ئێستا 182 pg/mL',
+      'chartFutureIntake' => '(ژەمی داهاتوو)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ckb'))(
             count,

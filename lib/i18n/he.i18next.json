@@ -390,5 +390,6 @@
   "decimalComma": "פסיק (0,5)",
   "levelsWidgetTitle": "רמות אסטרדיול",
   "levelsWidgetDescription": "הצגת רמת האסטרדיול המשוערת שלך סביב הרגע הנוכחי",
-  "levelsWidgetPreviewSample": "עכשיו 182 pg/mL"
+  "levelsWidgetPreviewSample": "עכשיו 182 pg/mL",
+  "chartFutureIntake": "(נטילה עתידית)"
 }

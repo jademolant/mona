@@ -732,6 +732,8 @@ class TranslationsDe extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Jetzt 182 pg/mL';
   @override
+  String get chartFutureIntake => '(künftige Einnahme)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1272,6 +1274,7 @@ extension on TranslationsDe {
       'levelsWidgetDescription' =>
         'Zeigt deinen geschätzten Östradiolspiegel rund um den jetzigen Zeitpunkt',
       'levelsWidgetPreviewSample' => 'Jetzt 182 pg/mL',
+      'chartFutureIntake' => '(künftige Einnahme)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,

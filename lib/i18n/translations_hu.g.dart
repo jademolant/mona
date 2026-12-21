@@ -721,6 +721,8 @@ class TranslationsHu extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Most 182 pg/mL';
   @override
+  String get chartFutureIntake => '(jövőbeli bevétel)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
         count,
@@ -1255,6 +1257,7 @@ extension on TranslationsHu {
       'levelsWidgetDescription' =>
         'Megmutatja a becsült ösztradiol szintedet a jelenlegi időpont körül',
       'levelsWidgetPreviewSample' => 'Most 182 pg/mL',
+      'chartFutureIntake' => '(jövőbeli bevétel)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
             count,

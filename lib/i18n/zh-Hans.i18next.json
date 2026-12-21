@@ -337,5 +337,6 @@
   "decimalComma": "逗号 (0,5)",
   "levelsWidgetTitle": "雌二醇数值",
   "levelsWidgetDescription": "显示你当前时间前后的预估雌二醇数值",
-  "levelsWidgetPreviewSample": "现在 182 pg/mL"
+  "levelsWidgetPreviewSample": "现在 182 pg/mL",
+  "chartFutureIntake": "(未来用药)"
 }

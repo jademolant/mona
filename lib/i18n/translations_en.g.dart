@@ -1034,6 +1034,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Now 182 pg/mL'
   String get levelsWidgetPreviewSample => 'Now 182 pg/mL';
 
+  /// en: '(future intake)'
+  String get chartFutureIntake => '(future intake)';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1591,6 +1594,7 @@ extension on Translations {
       'levelsWidgetDescription' =>
         'Show your estimated estradiol level around now',
       'levelsWidgetPreviewSample' => 'Now 182 pg/mL',
+      'chartFutureIntake' => '(future intake)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

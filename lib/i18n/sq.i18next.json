@@ -362,5 +362,6 @@
   "decimalComma": "Presje (0,5)",
   "levelsWidgetTitle": "Nivelet e estradiolit",
   "levelsWidgetDescription": "Shfaq nivelin tuaj të vlerësuar të estradiolit rreth këtij çasti",
-  "levelsWidgetPreviewSample": "Tani 182 pg/mL"
+  "levelsWidgetPreviewSample": "Tani 182 pg/mL",
+  "chartFutureIntake": "(marrje e ardhshme)"
 }

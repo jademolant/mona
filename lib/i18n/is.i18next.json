@@ -362,5 +362,6 @@
   "decimalComma": "Komma (0,5)",
   "levelsWidgetTitle": "Estradíólstig",
   "levelsWidgetDescription": "Sýnir áætlað estradíólstig þitt í kringum núverandi tíma",
-  "levelsWidgetPreviewSample": "Núna 182 pg/mL"
+  "levelsWidgetPreviewSample": "Núna 182 pg/mL",
+  "chartFutureIntake": "(væntanleg inntaka)"
 }

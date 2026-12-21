@@ -324,5 +324,6 @@
   "decimalComma": "Koma (0,5)",
   "levelsWidgetTitle": "Kadar estradiol",
   "levelsWidgetDescription": "Tampilkan perkiraan kadar estradiol Anda di sekitar saat ini",
-  "levelsWidgetPreviewSample": "Sekarang 182 pg/mL"
+  "levelsWidgetPreviewSample": "Sekarang 182 pg/mL",
+  "chartFutureIntake": "(asupan mendatang)"
 }

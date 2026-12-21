@@ -365,5 +365,6 @@
   "decimalComma": "کاما (0,5)",
   "levelsWidgetTitle": "ایسٹراڈیول کی سطحیں",
   "levelsWidgetDescription": "اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے",
-  "levelsWidgetPreviewSample": "ابھی 182 pg/mL"
+  "levelsWidgetPreviewSample": "ابھی 182 pg/mL",
+  "chartFutureIntake": "(آئندہ خوراک)"
 }

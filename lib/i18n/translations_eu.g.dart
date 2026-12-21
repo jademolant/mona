@@ -693,6 +693,8 @@ class TranslationsEu extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Orain 182 pg/mL';
   @override
+  String get chartFutureIntake => '(etorkizuneko hartzea)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('eu'))(
         count,
@@ -1206,6 +1208,7 @@ extension on TranslationsEu {
       'levelsWidgetDescription' =>
         'Erakutsi zure estradiol-maila estimatua une honen inguruan',
       'levelsWidgetPreviewSample' => 'Orain 182 pg/mL',
+      'chartFutureIntake' => '(etorkizuneko hartzea)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('eu'))(
             count,

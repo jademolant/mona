@@ -390,5 +390,6 @@
   "decimalComma": "Virgule (0,5)",
   "levelsWidgetTitle": "Taux d'estradiol",
   "levelsWidgetDescription": "Affiche votre taux d'estradiol estimé autour de maintenant",
-  "levelsWidgetPreviewSample": "Maintenant 182 pg/mL"
+  "levelsWidgetPreviewSample": "Maintenant 182 pg/mL",
+  "chartFutureIntake": "(prise à venir)"
 }

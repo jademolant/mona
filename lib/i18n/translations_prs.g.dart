@@ -699,6 +699,8 @@ class TranslationsPrs extends Translations
   @override
   String get levelsWidgetPreviewSample => 'اکنون 182 pg/mL';
   @override
+  String get chartFutureIntake => '(نوبت آینده)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('prs'))(
         count,
@@ -1215,6 +1217,7 @@ extension on TranslationsPrs {
       'levelsWidgetDescription' =>
         'سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد',
       'levelsWidgetPreviewSample' => 'اکنون 182 pg/mL',
+      'chartFutureIntake' => '(نوبت آینده)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('prs'))(
             count,

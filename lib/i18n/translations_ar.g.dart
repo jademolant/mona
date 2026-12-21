@@ -719,6 +719,8 @@ class TranslationsAr extends Translations
   @override
   String get levelsWidgetPreviewSample => 'الآن 182 pg/mL';
   @override
+  String get chartFutureIntake => '(جرعة قادمة)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
         count,
@@ -1348,6 +1350,7 @@ extension on TranslationsAr {
       'levelsWidgetDescription' =>
         'يعرض مستوى الإستراديول التقديري لديك حول الوقت الحالي',
       'levelsWidgetPreviewSample' => 'الآن 182 pg/mL',
+      'chartFutureIntake' => '(جرعة قادمة)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
             count,

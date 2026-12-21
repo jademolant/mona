@@ -342,5 +342,6 @@
   "decimalComma": "จุลภาค (0,5)",
   "levelsWidgetTitle": "ระดับเอสตราไดออล",
   "levelsWidgetDescription": "แสดงระดับเอสตราไดออลโดยประมาณของคุณในช่วงเวลาปัจจุบัน",
-  "levelsWidgetPreviewSample": "ตอนนี้ 182 pg/mL"
+  "levelsWidgetPreviewSample": "ตอนนี้ 182 pg/mL",
+  "chartFutureIntake": "(การใช้ยาครั้งถัดไป)"
 }

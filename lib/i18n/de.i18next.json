@@ -365,5 +365,6 @@
   "decimalComma": "Komma (0,5)",
   "levelsWidgetTitle": "Östradiolspiegel",
   "levelsWidgetDescription": "Zeigt deinen geschätzten Östradiolspiegel rund um den jetzigen Zeitpunkt",
-  "levelsWidgetPreviewSample": "Jetzt 182 pg/mL"
+  "levelsWidgetPreviewSample": "Jetzt 182 pg/mL",
+  "chartFutureIntake": "(künftige Einnahme)"
 }

@@ -692,6 +692,8 @@ class TranslationsZhHans extends Translations
   @override
   String get levelsWidgetPreviewSample => '现在 182 pg/mL';
   @override
+  String get chartFutureIntake => '(未来用药)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
         count,
@@ -1177,6 +1179,7 @@ extension on TranslationsZhHans {
       'levelsWidgetTitle' => '雌二醇数值',
       'levelsWidgetDescription' => '显示你当前时间前后的预估雌二醇数值',
       'levelsWidgetPreviewSample' => '现在 182 pg/mL',
+      'chartFutureIntake' => '(未来用药)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
             count,

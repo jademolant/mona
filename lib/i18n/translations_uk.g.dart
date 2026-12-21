@@ -714,6 +714,8 @@ class TranslationsUk extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Зараз 182 pg/mL';
   @override
+  String get chartFutureIntake => '(майбутній прийом)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
         count,
@@ -1293,6 +1295,7 @@ extension on TranslationsUk {
       'levelsWidgetDescription' =>
         'Показує ваш розрахунковий рівень естрадіолу близько поточного моменту',
       'levelsWidgetPreviewSample' => 'Зараз 182 pg/mL',
+      'chartFutureIntake' => '(майбутній прийом)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
             count,

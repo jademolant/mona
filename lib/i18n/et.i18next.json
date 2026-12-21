@@ -350,5 +350,6 @@
   "decimalComma": "Koma (0,5)",
   "levelsWidgetTitle": "Östradiooli tasemed",
   "levelsWidgetDescription": "Näitab sinu hinnangulist östradiooli taset praeguse hetke ümber",
-  "levelsWidgetPreviewSample": "Praegu 182 pg/mL"
+  "levelsWidgetPreviewSample": "Praegu 182 pg/mL",
+  "chartFutureIntake": "(tulevane manustamine)"
 }

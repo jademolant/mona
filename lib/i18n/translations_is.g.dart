@@ -719,6 +719,8 @@ class TranslationsIs extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Núna 182 pg/mL';
   @override
+  String get chartFutureIntake => '(væntanleg inntaka)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
         count,
@@ -1252,6 +1254,7 @@ extension on TranslationsIs {
       'levelsWidgetDescription' =>
         'Sýnir áætlað estradíólstig þitt í kringum núverandi tíma',
       'levelsWidgetPreviewSample' => 'Núna 182 pg/mL',
+      'chartFutureIntake' => '(væntanleg inntaka)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
             count,

@@ -719,6 +719,8 @@ class TranslationsLrc extends Translations
   @override
   String get levelsWidgetPreviewSample => 'ایسه 182 pg/mL';
   @override
+  String get chartFutureIntake => '(نوبت آینده)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('lrc'))(
         count,
@@ -1251,6 +1253,7 @@ extension on TranslationsLrc {
       'levelsWidgetDescription' =>
         'سطح تخمینی استرادیول شما نه دور و ور ایسه نشو می‌ده',
       'levelsWidgetPreviewSample' => 'ایسه 182 pg/mL',
+      'chartFutureIntake' => '(نوبت آینده)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('lrc'))(
             count,

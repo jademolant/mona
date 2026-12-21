@@ -689,6 +689,8 @@ class TranslationsVi extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Hiện tại 182 pg/mL';
   @override
+  String get chartFutureIntake => '(liều sắp tới)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
         count,
@@ -1175,6 +1177,7 @@ extension on TranslationsVi {
       'levelsWidgetDescription' =>
         'Hiển thị nồng độ estradiol ước tính của bạn quanh thời điểm hiện tại',
       'levelsWidgetPreviewSample' => 'Hiện tại 182 pg/mL',
+      'chartFutureIntake' => '(liều sắp tới)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
             count,

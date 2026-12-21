@@ -690,6 +690,8 @@ class TranslationsId extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Sekarang 182 pg/mL';
   @override
+  String get chartFutureIntake => '(asupan mendatang)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(
         count,
@@ -1174,6 +1176,7 @@ extension on TranslationsId {
       'levelsWidgetDescription' =>
         'Tampilkan perkiraan kadar estradiol Anda di sekitar saat ini',
       'levelsWidgetPreviewSample' => 'Sekarang 182 pg/mL',
+      'chartFutureIntake' => '(asupan mendatang)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(
             count,

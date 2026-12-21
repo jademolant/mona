@@ -719,6 +719,8 @@ class TranslationsSv extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Nu 182 pg/mL';
   @override
+  String get chartFutureIntake => '(kommande intag)';
+  @override
   String administrationRouteUnitMl({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
         count,
@@ -1251,6 +1253,7 @@ extension on TranslationsSv {
       'levelsWidgetDescription' =>
         'Visar din uppskattade östradiolnivå kring nuvarande tidpunkt',
       'levelsWidgetPreviewSample' => 'Nu 182 pg/mL',
+      'chartFutureIntake' => '(kommande intag)',
       'administrationRouteUnitMl' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
             count,

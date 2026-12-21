@@ -386,5 +386,6 @@
   "decimalComma": "Przecinek (0,5)",
   "levelsWidgetTitle": "Poziomy estradiolu",
   "levelsWidgetDescription": "Pokazuje twój szacowany poziom estradiolu w okolicach obecnej chwili",
-  "levelsWidgetPreviewSample": "Teraz 182 pg/mL"
+  "levelsWidgetPreviewSample": "Teraz 182 pg/mL",
+  "chartFutureIntake": "(przyszła dawka)"
 }

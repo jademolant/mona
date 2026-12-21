@@ -348,5 +348,6 @@
   "decimalComma": "کامه (0,5)",
   "levelsWidgetTitle": "د استرادیول کچې",
   "levelsWidgetDescription": "د اوس شاوخوا ستاسو د استرادیول اټکلي کچه ښیي",
-  "levelsWidgetPreviewSample": "اوس 182 pg/mL"
+  "levelsWidgetPreviewSample": "اوس 182 pg/mL",
+  "chartFutureIntake": "(راتلونکی دوز)"
 }

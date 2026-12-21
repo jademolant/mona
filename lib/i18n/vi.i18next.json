@@ -326,5 +326,6 @@
   "decimalComma": "Dấu phẩy (0,5)",
   "levelsWidgetTitle": "Nồng độ estradiol",
   "levelsWidgetDescription": "Hiển thị nồng độ estradiol ước tính của bạn quanh thời điểm hiện tại",
-  "levelsWidgetPreviewSample": "Hiện tại 182 pg/mL"
+  "levelsWidgetPreviewSample": "Hiện tại 182 pg/mL",
+  "chartFutureIntake": "(liều sắp tới)"
 }

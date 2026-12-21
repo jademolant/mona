@@ -719,6 +719,8 @@ class TranslationsSk extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Teraz 182 pg/mL';
   @override
+  String get chartFutureIntake => '(budúca dávka)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
         count,
@@ -1276,6 +1278,7 @@ extension on TranslationsSk {
       'levelsWidgetDescription' =>
         'Zobrazí tvoju odhadovanú hodnotu estradiolu okolo aktuálneho času',
       'levelsWidgetPreviewSample' => 'Teraz 182 pg/mL',
+      'chartFutureIntake' => '(budúca dávka)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
             count,

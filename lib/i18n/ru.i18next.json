@@ -388,5 +388,6 @@
   "decimalComma": "Запятая (0,5)",
   "levelsWidgetTitle": "Уровни эстрадиола",
   "levelsWidgetDescription": "Показывает ваш расчётный уровень эстрадиола около текущего момента",
-  "levelsWidgetPreviewSample": "Сейчас 182 pg/mL"
+  "levelsWidgetPreviewSample": "Сейчас 182 pg/mL",
+  "chartFutureIntake": "(будущий приём)"
 }

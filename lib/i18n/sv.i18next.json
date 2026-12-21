@@ -361,5 +361,6 @@
   "decimalComma": "Komma (0,5)",
   "levelsWidgetTitle": "Östradiolnivåer",
   "levelsWidgetDescription": "Visar din uppskattade östradiolnivå kring nuvarande tidpunkt",
-  "levelsWidgetPreviewSample": "Nu 182 pg/mL"
+  "levelsWidgetPreviewSample": "Nu 182 pg/mL",
+  "chartFutureIntake": "(kommande intag)"
 }

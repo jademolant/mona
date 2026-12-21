@@ -167,6 +167,8 @@ void main() {
         expect(next.takenDose, Decimal.fromInt(4));
         expect(next.ester, Ester.valerate);
         expect(next.isTaken, isTrue);
+        expect(isStillToCome(next), isTrue);
+        expect(isStillToCome(aMedicationIntake()), isFalse);
       });
     });
 

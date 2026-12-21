@@ -386,5 +386,6 @@
   "decimalComma": "Кома (0,5)",
   "levelsWidgetTitle": "Рівні естрадіолу",
   "levelsWidgetDescription": "Показує ваш розрахунковий рівень естрадіолу близько поточного моменту",
-  "levelsWidgetPreviewSample": "Зараз 182 pg/mL"
+  "levelsWidgetPreviewSample": "Зараз 182 pg/mL",
+  "chartFutureIntake": "(майбутній прийом)"
 }

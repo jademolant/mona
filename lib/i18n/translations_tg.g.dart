@@ -692,6 +692,8 @@ class TranslationsTg extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Ҳозир 182 pg/mL';
   @override
+  String get chartFutureIntake => '(қабули оянда)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tg'))(
         count,
@@ -1207,6 +1209,7 @@ extension on TranslationsTg {
       'levelsWidgetDescription' =>
         'Сатҳи тахминии эстрадиоли шуморо дар атрофи ҳозир нишон медиҳад',
       'levelsWidgetPreviewSample' => 'Ҳозир 182 pg/mL',
+      'chartFutureIntake' => '(қабули оянда)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tg'))(
             count,

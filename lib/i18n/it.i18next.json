@@ -374,5 +374,6 @@
   "decimalComma": "Virgola (0,5)",
   "levelsWidgetTitle": "Livelli di estradiolo",
   "levelsWidgetDescription": "Mostra il tuo livello stimato di estradiolo intorno ad adesso",
-  "levelsWidgetPreviewSample": "Ora 182 pg/mL"
+  "levelsWidgetPreviewSample": "Ora 182 pg/mL",
+  "chartFutureIntake": "(assunzione futura)"
 }

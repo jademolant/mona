@@ -363,5 +363,6 @@
   "decimalComma": "Vessző (0,5)",
   "levelsWidgetTitle": "Ösztradiol szintek",
   "levelsWidgetDescription": "Megmutatja a becsült ösztradiol szintedet a jelenlegi időpont körül",
-  "levelsWidgetPreviewSample": "Most 182 pg/mL"
+  "levelsWidgetPreviewSample": "Most 182 pg/mL",
+  "chartFutureIntake": "(jövőbeli bevétel)"
 }

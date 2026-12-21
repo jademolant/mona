@@ -143,11 +143,20 @@ private const val RIGHT_MARGIN_SHARE = 0.03
  * to show up to [shownUntilMillis], now moves left to leave room for it, down
  * to a quarter of the width.
  */
-fun nowShare(nowMillis: Long, shownUntilMillis: Long?, windowMillis: Long): Double {
-    if (shownUntilMillis == null || shownUntilMillis <= nowMillis) return USUAL_NOW_SHARE
-    if (windowMillis <= 0L) return USUAL_NOW_SHARE
+fun nowShare(
+    nowMillis: Long,
+    nextMillis: Long?,
+    shownUntilMillis: Long?,
+    windowMillis: Long,
+): Double {
+    if (nextMillis == null || shownUntilMillis == null) return USUAL_NOW_SHARE
+    if (shownUntilMillis <= nowMillis || windowMillis <= 0L) return USUAL_NOW_SHARE
 
-    val ahead = (shownUntilMillis - nowMillis).toDouble() / windowMillis.toDouble()
-    val share = 1.0 - ahead - RIGHT_MARGIN_SHARE
+    // An injection too far ahead to be shown moves nothing.
+    val room = 1.0 - RIGHT_MARGIN_SHARE
+    val window = windowMillis.toDouble()
+    if ((nextMillis - nowMillis).toDouble() / window > room - LEAST_NOW_SHARE) return USUAL_NOW_SHARE
+
+    val share = room - (shownUntilMillis - nowMillis).toDouble() / window
     return share.coerceIn(LEAST_NOW_SHARE, USUAL_NOW_SHARE)
 }

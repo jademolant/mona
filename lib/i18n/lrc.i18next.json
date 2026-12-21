@@ -365,5 +365,6 @@
   "decimalComma": "ویرگول (0,5)",
   "levelsWidgetTitle": "سطح استرادیول",
   "levelsWidgetDescription": "سطح تخمینی استرادیول شما نه دور و ور ایسه نشو می‌ده",
-  "levelsWidgetPreviewSample": "ایسه 182 pg/mL"
+  "levelsWidgetPreviewSample": "ایسه 182 pg/mL",
+  "chartFutureIntake": "(نوبت آینده)"
 }

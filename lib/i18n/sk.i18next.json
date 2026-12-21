@@ -387,5 +387,6 @@
   "decimalComma": "Čiarka (0,5)",
   "levelsWidgetTitle": "Hodnoty estradiolu",
   "levelsWidgetDescription": "Zobrazí tvoju odhadovanú hodnotu estradiolu okolo aktuálneho času",
-  "levelsWidgetPreviewSample": "Teraz 182 pg/mL"
+  "levelsWidgetPreviewSample": "Teraz 182 pg/mL",
+  "chartFutureIntake": "(budúca dávka)"
 }

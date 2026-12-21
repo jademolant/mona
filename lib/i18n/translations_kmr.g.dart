@@ -697,6 +697,8 @@ class TranslationsKmr extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Niha 182 pg/mL';
   @override
+  String get chartFutureIntake => '(wergirtina pêşerojê)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kmr'))(
         count,
@@ -1213,6 +1215,7 @@ extension on TranslationsKmr {
       'levelsWidgetDescription' =>
         'Asta estradiola te ya texmînkirî li dora niha nîşan dide',
       'levelsWidgetPreviewSample' => 'Niha 182 pg/mL',
+      'chartFutureIntake' => '(wergirtina pêşerojê)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kmr'))(
             count,

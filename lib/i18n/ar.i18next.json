@@ -465,5 +465,6 @@
   "decimalComma": "فاصلة (0,5)",
   "levelsWidgetTitle": "مستويات الإستراديول",
   "levelsWidgetDescription": "يعرض مستوى الإستراديول التقديري لديك حول الوقت الحالي",
-  "levelsWidgetPreviewSample": "الآن 182 pg/mL"
+  "levelsWidgetPreviewSample": "الآن 182 pg/mL",
+  "chartFutureIntake": "(جرعة قادمة)"
 }

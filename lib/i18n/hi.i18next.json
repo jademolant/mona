@@ -363,5 +363,6 @@
   "decimalComma": "अल्पविराम (0,5)",
   "levelsWidgetTitle": "एस्ट्राडियोल स्तर",
   "levelsWidgetDescription": "इस समय के आसपास आपका अनुमानित एस्ट्राडियोल स्तर दिखाता है",
-  "levelsWidgetPreviewSample": "अभी 182 pg/mL"
+  "levelsWidgetPreviewSample": "अभी 182 pg/mL",
+  "chartFutureIntake": "(आगामी खुराक)"
 }

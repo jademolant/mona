@@ -730,6 +730,8 @@ class TranslationsNl extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Nu 182 pg/mL';
   @override
+  String get chartFutureIntake => '(toekomstige inname)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
@@ -1268,6 +1270,7 @@ extension on TranslationsNl {
       'levelsWidgetDescription' =>
         'Toont je geschatte oestradiol niveau rond dit moment',
       'levelsWidgetPreviewSample' => 'Nu 182 pg/mL',
+      'chartFutureIntake' => '(toekomstige inname)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
             count,

@@ -365,5 +365,6 @@
   "decimalComma": "Comma (0,5)",
   "levelsWidgetTitle": "Oestradiol levels",
   "levelsWidgetDescription": "Show your estimated oestradiol level around now",
-  "levelsWidgetPreviewSample": "Now 182 pg/mL"
+  "levelsWidgetPreviewSample": "Now 182 pg/mL",
+  "chartFutureIntake": "(future intake)"
 }

@@ -440,5 +440,6 @@
   "decimalComma": "Camóg (0,5)",
   "levelsWidgetTitle": "Leibhéil éastraidé-óil",
   "levelsWidgetDescription": "Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair",
-  "levelsWidgetPreviewSample": "Anois 182 pg/mL"
+  "levelsWidgetPreviewSample": "Anois 182 pg/mL",
+  "chartFutureIntake": "(dáileog le teacht)"
 }

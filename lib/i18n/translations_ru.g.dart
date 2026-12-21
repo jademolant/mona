@@ -721,6 +721,8 @@ class TranslationsRu extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Сейчас 182 pg/mL';
   @override
+  String get chartFutureIntake => '(будущий приём)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(
         count,
@@ -1303,6 +1305,7 @@ extension on TranslationsRu {
       'levelsWidgetDescription' =>
         'Показывает ваш расчётный уровень эстрадиола около текущего момента',
       'levelsWidgetPreviewSample' => 'Сейчас 182 pg/mL',
+      'chartFutureIntake' => '(будущий приём)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(
             count,

@@ -715,6 +715,8 @@ class TranslationsTh extends Translations
   @override
   String get levelsWidgetPreviewSample => 'ตอนนี้ 182 pg/mL';
   @override
+  String get chartFutureIntake => '(การใช้ยาครั้งถัดไป)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
         count,
@@ -1218,6 +1220,7 @@ extension on TranslationsTh {
       'levelsWidgetDescription' =>
         'แสดงระดับเอสตราไดออลโดยประมาณของคุณในช่วงเวลาปัจจุบัน',
       'levelsWidgetPreviewSample' => 'ตอนนี้ 182 pg/mL',
+      'chartFutureIntake' => '(การใช้ยาครั้งถัดไป)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
             count,

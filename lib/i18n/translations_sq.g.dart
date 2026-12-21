@@ -722,6 +722,8 @@ class TranslationsSq extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Tani 182 pg/mL';
   @override
+  String get chartFutureIntake => '(marrje e ardhshme)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
         count,
@@ -1257,6 +1259,7 @@ extension on TranslationsSq {
       'levelsWidgetDescription' =>
         'Shfaq nivelin tuaj të vlerësuar të estradiolit rreth këtij çasti',
       'levelsWidgetPreviewSample' => 'Tani 182 pg/mL',
+      'chartFutureIntake' => '(marrje e ardhshme)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
             count,

@@ -32,6 +32,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/forecast_style.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_viewport.dart';
@@ -153,7 +154,7 @@ class _MainGraphState extends State<MainGraph> {
       tMax: endDate,
     );
     final intakeMarkers = GraphCalculator().generateIntakeMarkers(
-      intakes,
+      simulated,
       unit,
       factor: factor,
       tMin: startDate,
@@ -211,10 +212,11 @@ class _MainGraphState extends State<MainGraph> {
     }
 
     final forecast = forecastShare(nextX, tMin, tMax);
+    final intakeDots = showing(ChartSeries.intakes);
     final lineBarsData = [
       _buildLineBarData(spots, theme, showing(ChartSeries.levels), forecast),
       _buildBloodTestData(bloodSpots, theme, showing(ChartSeries.bloodTests)),
-      _buildIntakeData(intakeSpots, theme, showing(ChartSeries.intakes)),
+      _buildIntakeData(intakeSpots, theme, intakeDots, nextX),
     ];
     // The band lies between two more bars, after those of [ChartSeries].
     final betweenBarsData = <BetweenBarsData>[];
@@ -229,16 +231,13 @@ class _MainGraphState extends State<MainGraph> {
       );
       betweenBarsData.add(betweenBars);
     }
-    // The next injection has its dot where the forecast begins, drawn last.
-    if (nextX != null && nextX >= tMin && nextX <= tMax) {
-      final nextLevel = GraphCalculator().totalConcentrationAtTime(
-        chartDate(nextX),
-        simulated,
-        unit,
-        factor: factor,
-      );
-      final nextSpot = FlSpot(nextX, nextLevel);
-      lineBarsData.add(_buildNextInjectionData(nextSpot, theme));
+    // The next injection is one of the intakes, with a dot inside its ring
+    // that is drawn last.
+    final nextMarker = intakeMarkers.where((m) => isStillToCome(m.intake));
+    final nextSpot = nextMarker.firstOrNull?.spot;
+    if (nextSpot != null) {
+      final toCome = theme.colorScheme.tertiary;
+      lineBarsData.add(futureIntakeDotBar(nextSpot, toCome));
     }
 
     final tooltipIndicators = <ShowingTooltipIndicators>[];
@@ -589,41 +588,13 @@ class _MainGraphState extends State<MainGraph> {
       showingIndicators: showingIndicators,
       isCurved: true,
       color: hasForecast ? null : taken,
-      gradient: _colourChange(taken, toCome, forecast),
+      gradient: forecastGradient(taken, toCome, forecast),
       barWidth: _ChartConstants.lineBarWidth,
       dotData: FlDotData(show: false),
       belowBarData: BarAreaData(
         show: true,
         color: hasForecast ? null : takenArea,
-        gradient: _colourChange(takenArea, toComeArea, forecast),
-      ),
-    );
-  }
-
-  /// One colour up to [share] of the width and the other after it, with no
-  /// blend between them.
-  LinearGradient? _colourChange(Color before, Color after, double? share) {
-    if (share == null) return null;
-
-    return LinearGradient(
-      colors: [before, before, after, after],
-      stops: [0, share, share, 1],
-    );
-  }
-
-  LineChartBarData _buildNextInjectionData(FlSpot spot, ThemeData theme) {
-    return LineChartBarData(
-      spots: [spot],
-      color: theme.colorScheme.tertiary,
-      barWidth: 0,
-      dotData: FlDotData(
-        show: true,
-        getDotPainter: (spot, percent, bar, index) => FlDotCirclePainter(
-          radius: _ChartConstants.intakeDotRadius,
-          color: theme.colorScheme.surface,
-          strokeWidth: _ChartConstants.intakeDotStrokeWidth,
-          strokeColor: theme.colorScheme.tertiary,
-        ),
+        gradient: forecastGradient(takenArea, toComeArea, forecast),
       ),
     );
   }
@@ -643,11 +614,22 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
+  /// The dots of the intakes. The one at [nextX] is still to come: it has a
+  /// ring in the colour of the forecast.
   LineChartBarData _buildIntakeData(
     List<FlSpot> intakeSpots,
     ThemeData theme,
     List<int> showingIndicators,
+    double? nextX,
   ) {
+    final taken = FlDotCirclePainter(
+      radius: _ChartConstants.intakeDotRadius,
+      color: theme.colorScheme.surface,
+      strokeWidth: _ChartConstants.intakeDotStrokeWidth,
+      strokeColor: theme.colorScheme.primary,
+    );
+    final toCome = futureIntakeRing(theme.colorScheme.tertiary);
+
     return LineChartBarData(
       spots: intakeSpots,
       showingIndicators: showingIndicators,
@@ -656,12 +638,9 @@ class _MainGraphState extends State<MainGraph> {
       barWidth: 0,
       dotData: FlDotData(
         show: true,
-        getDotPainter: (spot, percent, bar, index) => FlDotCirclePainter(
-          radius: _ChartConstants.intakeDotRadius,
-          color: theme.colorScheme.surface,
-          strokeWidth: _ChartConstants.intakeDotStrokeWidth,
-          strokeColor: theme.colorScheme.primary,
-        ),
+        getDotPainter: (spot, percent, bar, index) {
+          return spot.x == nextX ? toCome : taken;
+        },
       ),
     );
   }
@@ -842,6 +821,10 @@ class _MainGraphState extends State<MainGraph> {
     final unit = intake.molecule.localizedUnit(intake.dosingBasis);
     final name = intake.molecule.localizedNameWithEster(intake.ester);
     final dose = '${intake.takenDose} $unit • $name';
+    // An intake still to come has no placement yet: it says what it is.
+    if (isStillToCome(intake)) {
+      return [taken, dose, t.chartFutureIntake].join('\n');
+    }
     final placements = intake.placements.map((p) => p.localizedName).join(', ');
 
     return [taken, dose, if (placements.isNotEmpty) placements].join('\n');

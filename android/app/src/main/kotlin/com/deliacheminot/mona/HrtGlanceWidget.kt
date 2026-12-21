@@ -174,7 +174,7 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val hasForecast = nextInjection != null && nextInjection > nowMillis
         val forecastFrom = if (hasForecast) nextInjection!! else Long.MAX_VALUE
         val shownUntil = if (hasForecast) curve.forecastShownUntilMillis() else null
-        val share = nowShare(nowMillis, shownUntil, WINDOW_MILLIS)
+        val share = nowShare(nowMillis, nextInjection, shownUntil, WINDOW_MILLIS)
         val from = nowMillis - (WINDOW_MILLIS * share).toLong()
         val to = from + WINDOW_MILLIS
         val samples = List(SAMPLES + 1) { index ->

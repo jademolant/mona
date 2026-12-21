@@ -348,5 +348,6 @@
   "decimalComma": "Koma (0,5)",
   "levelsWidgetTitle": "Estradiol-mailak",
   "levelsWidgetDescription": "Erakutsi zure estradiol-maila estimatua une honen inguruan",
-  "levelsWidgetPreviewSample": "Orain 182 pg/mL"
+  "levelsWidgetPreviewSample": "Orain 182 pg/mL",
+  "chartFutureIntake": "(etorkizuneko hartzea)"
 }

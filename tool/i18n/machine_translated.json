@@ -51,7 +51,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "ckb": [
       "nav_intakes",
@@ -403,7 +404,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "de": [
       "LevelsCalibration",
@@ -441,7 +443,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "en-GB": [
       "calculatorTickValue",
@@ -456,7 +459,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "es": [
       "asNeeded",
@@ -520,7 +524,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "et": [
       "nav_intakes",
@@ -835,7 +840,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "eu": [
       "nav_intakes",
@@ -1187,7 +1193,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "fa": [
       "LevelsCalibration",
@@ -1225,7 +1232,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "fr": [
       "calculatorTickValue",
@@ -1240,7 +1248,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "ga": [
       "calculatorTickValue",
@@ -1255,7 +1264,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "gl": [
       "asNeeded",
@@ -1435,7 +1445,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "he": [
       "LevelsCalibration",
@@ -1473,7 +1484,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "hi": [
       "getInvolved",
@@ -1525,7 +1537,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "hu": [
       "LevelsCalibration",
@@ -1566,7 +1579,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "id": [
       "nav_intakes",
@@ -1894,7 +1908,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "is": [
       "LevelsCalibration",
@@ -1937,7 +1952,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "it": [
       "scheduleFrequencyAsNeeded",
@@ -2278,7 +2294,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "kmr": [
       "nav_intakes",
@@ -2630,7 +2647,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "ko": [
       "notificationMedicationReminderBodyWeekday",
@@ -2681,7 +2699,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "lrc": [
       "LevelsCalibration",
@@ -2719,7 +2738,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "nl": [
       "LevelsCalibration",
@@ -2762,7 +2782,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "pl": [
       "asNeeded",
@@ -2845,7 +2866,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "prs": [
       "nav_intakes",
@@ -3197,7 +3219,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "ps": [
       "nav_intakes",
@@ -3549,7 +3572,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "pt-BR": [
       "LevelsCalibration",
@@ -3591,7 +3615,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "pt": [
       "asNeeded",
@@ -3674,7 +3699,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "ru": [
       "getInvolved",
@@ -3721,7 +3747,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "sk": [
       "translateAppDescription",
@@ -3788,7 +3815,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "sq": [
       "getInvolved",
@@ -3840,7 +3868,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "sv": [
       "asNeeded",
@@ -3921,7 +3950,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "tg": [
       "nav_intakes",
@@ -4273,7 +4303,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "th": [
       "LevelsCalibration",
@@ -4311,7 +4342,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "tok": [
       "scheduleFrequencyIntervalDescription",
@@ -4501,7 +4533,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "tr": [
       "calculatorTickValue",
@@ -4516,7 +4549,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "uk": [
       "asNeeded",
@@ -4599,7 +4633,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "ur": [
       "hrtStartDate",
@@ -4616,7 +4651,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "vi": [
       "nav_intakes",
@@ -4944,7 +4980,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ],
     "zh-Hans": [
       "getInvolved",
@@ -4996,7 +5033,8 @@
       "decimalComma",
       "levelsWidgetTitle",
       "levelsWidgetDescription",
-      "levelsWidgetPreviewSample"
+      "levelsWidgetPreviewSample",
+      "chartFutureIntake"
     ]
   }
 }

@@ -28,6 +28,7 @@ import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/injection_dose_field.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -46,7 +47,6 @@ class EditScheduleMainInfoPage extends StatefulWidget {
 class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
-  late TextEditingController _concentrationController;
   late Molecule _molecule;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
@@ -156,10 +156,6 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       dosingBasis: dosingBasis,
     );
     _medicationScheduleProvider.updateSchedule(updatedSchedule);
-    if (_isInjection) {
-      final typed = _concentrationController.text;
-      _preferencesService.setVialConcentration(updatedSchedule.id, typed);
-    }
 
     Navigator.pop(context, updatedSchedule);
   }
@@ -186,11 +182,6 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     _nameController = TextEditingController(text: widget.schedule.name);
     _doseController =
         TextEditingController(text: widget.schedule.dose.toString());
-    final concentration =
-        _preferencesService.vialConcentration(widget.schedule.id);
-    _concentrationController = TextEditingController(
-      text: _preferencesService.decimalSeparator.write(concentration),
-    );
     _molecule = widget.schedule.molecule;
     _administrationRoute = widget.schedule.administrationRoute;
     _ester = widget.schedule.ester;
@@ -202,7 +193,6 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   void dispose() {
     _nameController.dispose();
     _doseController.dispose();
-    _concentrationController.dispose();
     super.dispose();
   }
 
@@ -250,22 +240,23 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
-        FormTextField(
-          controller: _doseController,
-          label: t.amount,
-          onChanged: _refresh,
-          inputType: TextInputType.numberWithOptions(decimal: true),
-          suffixText: _molecule.localizedUnit(_dosingBasis),
-          errorText: _doseError,
-          regexFormatter: RegexPatterns.floatNumber,
-        ),
+        // An injection is dosed in mg, mL or syringe ticks, with its vial.
         if (_isInjection)
+          InjectionDoseField(
+            mgController: _doseController,
+            scheduleId: widget.schedule.id,
+            syringeId: null,
+            onChanged: _refresh,
+            errorText: _doseError,
+          )
+        else
           FormTextField(
-            controller: _concentrationController,
-            label: t.doseConcentration,
+            controller: _doseController,
+            label: t.amount,
             onChanged: _refresh,
             inputType: TextInputType.numberWithOptions(decimal: true),
-            suffixText: 'mg/mL',
+            suffixText: _molecule.localizedUnit(_dosingBasis),
+            errorText: _doseError,
             regexFormatter: RegexPatterns.floatNumber,
           ),
         DosingBasisField(

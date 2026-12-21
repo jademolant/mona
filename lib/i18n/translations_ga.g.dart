@@ -727,6 +727,8 @@ class TranslationsGa extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Anois 182 pg/mL';
   @override
+  String get chartFutureIntake => '(dáileog le teacht)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
@@ -1341,6 +1343,7 @@ extension on TranslationsGa {
       'levelsWidgetDescription' =>
         'Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair',
       'levelsWidgetPreviewSample' => 'Anois 182 pg/mL',
+      'chartFutureIntake' => '(dáileog le teacht)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,

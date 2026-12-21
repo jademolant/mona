@@ -649,6 +649,8 @@ class TranslationsTok extends Translations
   @override
   String get levelsWidgetPreviewSample => 'tenpo ni la 182 pg/mL';
   @override
+  String get chartFutureIntake => '(pali pi tenpo kama)';
+  @override
   String scheduleFrequencyEveryNDays({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
         count,
@@ -1118,6 +1120,7 @@ extension on TranslationsTok {
       'levelsWidgetDescription' =>
         'o pana lukin e nanpa pi misikeke Estradiol sina lon poka pi tenpo ni',
       'levelsWidgetPreviewSample' => 'tenpo ni la 182 pg/mL',
+      'chartFutureIntake' => '(pali pi tenpo kama)',
       'scheduleFrequencyEveryNDays' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
             count,

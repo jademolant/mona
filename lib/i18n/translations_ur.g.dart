@@ -730,6 +730,8 @@ class TranslationsUr extends Translations
   @override
   String get levelsWidgetPreviewSample => 'ابھی 182 pg/mL';
   @override
+  String get chartFutureIntake => '(آئندہ خوراک)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
         count,
@@ -1268,6 +1270,7 @@ extension on TranslationsUr {
       'levelsWidgetDescription' =>
         'اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے',
       'levelsWidgetPreviewSample' => 'ابھی 182 pg/mL',
+      'chartFutureIntake' => '(آئندہ خوراک)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
             count,

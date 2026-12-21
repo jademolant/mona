@@ -702,6 +702,8 @@ class TranslationsKo extends Translations
   @override
   String get levelsWidgetPreviewSample => '지금 182 pg/mL';
   @override
+  String get chartFutureIntake => '(예정된 투여)';
+  @override
   String schedulesCreated({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
         count,
@@ -1194,6 +1196,7 @@ extension on TranslationsKo {
       'levelsWidgetTitle' => '에스트라디올 수치',
       'levelsWidgetDescription' => '현재 시점 전후의 예상 에스트라디올 수치를 보여 줍니다',
       'levelsWidgetPreviewSample' => '지금 182 pg/mL',
+      'chartFutureIntake' => '(예정된 투여)',
       'schedulesCreated' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
             count,

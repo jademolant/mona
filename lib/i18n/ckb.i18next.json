@@ -350,5 +350,6 @@
   "decimalComma": "فاریزە (0,5)",
   "levelsWidgetTitle": "ئاستەکانی ئێسترادیۆل",
   "levelsWidgetDescription": "ئاستی خەمڵێنراوی ئێسترادیۆلت لە دەوروبەری ئێستادا پیشان دەدات",
-  "levelsWidgetPreviewSample": "ئێستا 182 pg/mL"
+  "levelsWidgetPreviewSample": "ئێستا 182 pg/mL",
+  "chartFutureIntake": "(ژەمی داهاتوو)"
 }

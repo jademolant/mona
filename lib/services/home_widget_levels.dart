@@ -59,9 +59,14 @@ List<MedicationIntake> withNextInjection(
   return [...intakes, if (nextInjection != null) nextInjection];
 }
 
+/// Whether [intake] is the injection that comes next and not one taken.
+bool isStillToCome(MedicationIntake intake) => intake.id == _nextInjectionId;
+
+const int _nextInjectionId = -1;
+
 MedicationIntake _asTaken(MedicationSchedule schedule, DateTime moment) {
   return MedicationIntake(
-    id: -1,
+    id: _nextInjectionId,
     takenDose: schedule.dose,
     takenDateTime: moment.toUtc(),
     takenTimeZone: 'UTC',

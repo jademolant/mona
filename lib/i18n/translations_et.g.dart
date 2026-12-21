@@ -694,6 +694,8 @@ class TranslationsEt extends Translations
   @override
   String get levelsWidgetPreviewSample => 'Praegu 182 pg/mL';
   @override
+  String get chartFutureIntake => '(tulevane manustamine)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('et'))(
         count,
@@ -1207,6 +1209,7 @@ extension on TranslationsEt {
       'levelsWidgetDescription' =>
         'Näitab sinu hinnangulist östradiooli taset praeguse hetke ümber',
       'levelsWidgetPreviewSample' => 'Praegu 182 pg/mL',
+      'chartFutureIntake' => '(tulevane manustamine)',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('et'))(
             count,
