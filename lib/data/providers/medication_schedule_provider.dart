@@ -36,6 +36,7 @@ class MedicationScheduleProvider extends ChangeNotifier {
     await preferences.setScheduleEnabled(schedule.id, isEnabled);
     notifyListeners();
   }
+
   bool get isLoading => _isLoading;
 
   MedicationSchedule? getScheduleById(int id) {
