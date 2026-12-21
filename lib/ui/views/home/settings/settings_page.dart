@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Hexyliae
 // SPDX-FileContributor: minipps
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -27,6 +28,7 @@ import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/util/decimal_separator.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
@@ -104,6 +106,30 @@ class _SettingsPageState extends State<SettingsPage>
     setState(() {
       _autoCheckUpdatesEnabled = value;
     });
+  }
+
+  String _decimalSeparatorName(DecimalSeparator separator) {
+    return switch (separator) {
+      DecimalSeparator.point => t.decimalPoint,
+      DecimalSeparator.comma => t.decimalComma,
+    };
+  }
+
+  Future<void> _chooseDecimalSeparator(PreferencesService preferences) async {
+    final chosen = await showDialog<DecimalSeparator>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(t.decimalSeparator),
+        children: [
+          for (final separator in DecimalSeparator.values)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, separator),
+              child: Text(_decimalSeparatorName(separator)),
+            ),
+        ],
+      ),
+    );
+    if (chosen != null) await preferences.setDecimalSeparator(chosen);
   }
 
   Future<void> _exportData() async {
@@ -284,6 +310,14 @@ class _SettingsPageState extends State<SettingsPage>
                   Navigator.of(context).push(MaterialPageRoute<void>(
                       builder: (context) => UnitsPage()));
                 },
+              ),
+              TappableListTile(
+                title: t.decimalSeparator,
+                subtitle: _decimalSeparatorName(
+                  preferencesService.decimalSeparator,
+                ),
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () => _chooseDecimalSeparator(preferencesService),
               ),
               TappableListTile(
                 key: const ValueKey('settingsStartOfDayTile'),
