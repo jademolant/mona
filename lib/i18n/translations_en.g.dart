@@ -1003,11 +1003,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Molar mass'
   String get calculatorMolarMass => 'Molar mass';
 
-  /// en: 'Enter your estradiol level'
-  String get calculatorEnterEstradiol => 'Enter your estradiol level';
+  /// en: 'Your estradiol level'
+  String get calculatorEnterEstradiol => 'Your estradiol level';
 
-  /// en: 'Enter your testosterone level'
-  String get calculatorEnterTestosterone => 'Enter your testosterone level';
+  /// en: 'Your testosterone level'
+  String get calculatorEnterTestosterone => 'Your testosterone level';
 
   /// en: 'Level calculator'
   String get levelCalculator => 'Level calculator';
@@ -1570,8 +1570,8 @@ extension on Translations {
       'calculatorTickValue' => 'Value of 1 tick',
       'calculatorTicks' => 'ticks',
       'calculatorMolarMass' => 'Molar mass',
-      'calculatorEnterEstradiol' => 'Enter your estradiol level',
-      'calculatorEnterTestosterone' => 'Enter your testosterone level',
+      'calculatorEnterEstradiol' => 'Your estradiol level',
+      'calculatorEnterTestosterone' => 'Your testosterone level',
       'levelCalculator' => 'Level calculator',
       'doseConcentration' => 'Concentration',
       'decimalSeparator' => 'Decimal separator',

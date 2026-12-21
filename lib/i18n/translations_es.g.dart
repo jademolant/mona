@@ -703,9 +703,9 @@ class TranslationsEs extends Translations
   @override
   String get calculatorMolarMass => 'Masa molar';
   @override
-  String get calculatorEnterEstradiol => 'Escribe tu nivel de estradiol';
+  String get calculatorEnterEstradiol => 'Tu nivel de estradiol';
   @override
-  String get calculatorEnterTestosterone => 'Escribe tu nivel de testosterona';
+  String get calculatorEnterTestosterone => 'Tu nivel de testosterona';
   @override
   String get levelCalculator => 'Calculadora de niveles';
   @override
@@ -1267,8 +1267,8 @@ extension on TranslationsEs {
       'calculatorTickValue' => 'Valor de una rayita',
       'calculatorTicks' => 'rayitas',
       'calculatorMolarMass' => 'Masa molar',
-      'calculatorEnterEstradiol' => 'Escribe tu nivel de estradiol',
-      'calculatorEnterTestosterone' => 'Escribe tu nivel de testosterona',
+      'calculatorEnterEstradiol' => 'Tu nivel de estradiol',
+      'calculatorEnterTestosterone' => 'Tu nivel de testosterona',
       'levelCalculator' => 'Calculadora de niveles',
       'doseConcentration' => 'Concentración',
       'decimalSeparator' => 'Separador decimal',
