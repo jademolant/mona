@@ -13,17 +13,22 @@ import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/fallback_localizations.dart';
+import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/locale_provider.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/home_widget_levels.dart';
 import 'package:mona/services/home_widget_service.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:provider/provider.dart';
 import 'ui/views/main_page.dart';
 
@@ -116,6 +121,29 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _medicationIntakeProvider,
       _localeProvider,
       hrtStartDate: _preferencesService.hrtStartDate,
+      levels: _levelsForHomeWidget(),
+    );
+  }
+
+  String _levelsForHomeWidget() {
+    final preferences = _preferencesService;
+    final intakes = _medicationIntakeProvider.intakes;
+    final bloodTests = context.read<BloodTestProvider>();
+    final unit = preferences.estradiolUnit;
+    final factor = calculateFactor(
+      bloodTests.estradiolTestsSortedDesc,
+      intakes,
+      preferences.calibrationEnabled,
+    );
+
+    return levelsWidgetData(
+      now: clock.now(),
+      intakes: intakes,
+      unit: unit,
+      factor: factor,
+      unitName: unit.localizedName,
+      nowLabel: t.chartNowConcentration(value: '{}'),
+      separator: preferences.decimalSeparator,
     );
   }
 

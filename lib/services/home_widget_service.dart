@@ -37,12 +37,14 @@ class HomeWidgetService {
     MedicationIntakeProvider medicationIntakeProvider,
     LocaleProvider localeProvider, {
     Date? hrtStartDate,
+    String? levels,
   }) async {
     if (medicationIntakeProvider.isLoading) return;
     await syncHrtTimeWidget(
       firstDate: hrtStartDate ?? medicationIntakeProvider.firstTakenLocalDate,
       locale: localeProvider.locale,
       intakeCount: medicationIntakeProvider.takenIntakes.length,
+      levels: levels,
     );
   }
 
@@ -50,6 +52,7 @@ class HomeWidgetService {
     required Date? firstDate,
     required Locale locale,
     required int intakeCount,
+    String? levels,
   }) async {
     final supported = isPlatformSupported?.call() ?? isAndroid;
     if (!supported) return;
@@ -62,6 +65,7 @@ class HomeWidgetService {
     await _saveWidgetData('hrt_first_date', firstDateIso);
     await _saveWidgetData('app_locale', locale.languageCode);
     await _saveWidgetData('hrt_intake_count', intakeCount.toString());
+    await _saveWidgetData('e2_levels', levels);
     await _updateWidget(qualifiedAndroidName: _qualifiedAndroidName);
   }
 }

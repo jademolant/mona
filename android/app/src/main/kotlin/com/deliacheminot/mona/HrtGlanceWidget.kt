@@ -1,14 +1,17 @@
 package com.deliacheminot.mona
 
 import android.content.Context
-import android.graphics.Typeface
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.graphics.Path
 import android.os.Build
-import android.text.TextPaint
 import android.util.TypedValue
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -24,26 +27,22 @@ import androidx.glance.background
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
-import androidx.glance.layout.Column
-import androidx.glance.layout.Row
-import androidx.glance.layout.Spacer
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
-import androidx.glance.layout.size
-import androidx.glance.layout.width
-import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import es.antonborri.home_widget.HomeWidgetGlanceState
 import es.antonborri.home_widget.HomeWidgetGlanceStateDefinition
 import es.antonborri.home_widget.actionStartActivity
-import java.time.LocalDate
 import java.util.Locale
 
-private const val TITLE_TEXT_SP = 18f
-private const val ROW_PADDING_DP = 16f
-private const val ICON_BOX_DP = 48f
-private const val ICON_SPACER_DP = 12f
+private const val PADDING_DP = 12f
+private const val LABEL_TEXT_SP = 12f
+
+// The chart shows this long before and after now.
+private const val HALF_WINDOW_MILLIS = 7L * 24L * 60L * 60L * 1000L
+private const val SAMPLES = 160
 
 private fun GlanceModifier.appWidgetBackgroundRadius(): GlanceModifier =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -65,103 +64,137 @@ class HrtGlanceWidget : GlanceAppWidget() {
     @Composable
     private fun Content(context: Context, state: HomeWidgetGlanceState) {
         val prefs = state.preferences
-        val firstDate = prefs.getString("hrt_first_date", null)
+        val curve = LevelCurve.parse(prefs.getString("e2_levels", null))
         val localeTag = prefs.getString("app_locale", "en") ?: "en"
-        val intakeCount = prefs.getString("hrt_intake_count", null)?.toIntOrNull()
-
-        val hasData = !firstDate.isNullOrEmpty()
-        val text = if (hasData) {
-            durationText(context, firstDate!!, localeTag)
-        } else {
-            localizedContext(context, localeTag)
-                .getString(R.string.hrt_home_widget_placeholder)
-        }
-        val widthDp = LocalSize.current.width.value
-        val subtitle = if (hasData && intakeCount != null && titleFitsOneLine(context, text, widthDp)) {
-            intakeCountText(context, intakeCount, localeTag)
-        } else {
-            null
-        }
+        val size = LocalSize.current
 
         GlanceTheme {
-            Row(
+            val curveColor = GlanceTheme.colors.primary.getColor(context).toArgb()
+            val nowColor = GlanceTheme.colors.tertiary.getColor(context).toArgb()
+
+            Box(
                 modifier = GlanceModifier
                     .fillMaxSize()
                     .background(GlanceTheme.colors.widgetBackground)
                     .appWidgetBackgroundRadius()
-                    .padding(16.dp)
+                    .padding(PADDING_DP.dp)
                     .clickable(onClick = actionStartActivity<MainActivity>(context)),
-                verticalAlignment = Alignment.CenterVertically,
+                contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = GlanceModifier.size(48.dp),
-                ) {
-                    Image(
-                        provider = ImageProvider(R.drawable.widget_icon_circle),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(GlanceTheme.colors.tertiaryContainer),
-                        modifier = GlanceModifier.fillMaxSize(),
-                    )
-                    Image(
-                        provider = ImageProvider(R.drawable.ic_hrt_calendar),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(GlanceTheme.colors.onTertiaryContainer),
-                        modifier = GlanceModifier.size(24.dp),
-                    )
-                }
-                Spacer(modifier = GlanceModifier.width(12.dp))
-                Column {
+                if (curve == null) {
                     Text(
-                        text = text,
+                        text = localizedContext(context, localeTag)
+                            .getString(R.string.hrt_home_widget_placeholder),
                         style = TextStyle(
                             color = GlanceTheme.colors.primary,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontSize = 14.sp,
                         ),
                     )
-                    if (subtitle != null) {
-                        Text(
-                            text = subtitle,
-                            style = TextStyle(
-                                color = GlanceTheme.colors.primary,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Normal,
-                            ),
-                        )
-                    }
+                } else {
+                    val nowMillis = System.currentTimeMillis()
+                    val chart = drawChart(
+                        context = context,
+                        curve = curve,
+                        widthDp = size.width.value - PADDING_DP * 2f,
+                        heightDp = size.height.value - PADDING_DP * 2f,
+                        curveColor = curveColor,
+                        nowColor = nowColor,
+                        nowMillis = nowMillis,
+                    )
+                    Image(
+                        provider = ImageProvider(chart),
+                        contentDescription = curve.label(curve.levelAt(nowMillis)),
+                        contentScale = ContentScale.FillBounds,
+                        modifier = GlanceModifier.fillMaxSize(),
+                    )
                 }
             }
         }
     }
 
-    private fun durationText(context: Context, startIso: String, localeTag: String): String {
-        val duration = hrtDurationSince(startIso, LocalDate.now())
-        val pluralRes = when (duration.unit) {
-            HrtDurationUnit.DAYS -> R.plurals.on_hrt_for_days
-            HrtDurationUnit.WEEKS -> R.plurals.on_hrt_for_weeks
-            HrtDurationUnit.MONTHS -> R.plurals.on_hrt_for_months
-            HrtDurationUnit.YEARS -> R.plurals.on_hrt_for_years
-        }
-        val localized = localizedContext(context, localeTag)
-        return localized.resources.getQuantityString(pluralRes, duration.value, duration.value)
-    }
-
-    private fun intakeCountText(context: Context, count: Int, localeTag: String): String {
-        val localized = localizedContext(context, localeTag)
-        return localized.resources.getQuantityString(R.plurals.intakes_logged_count, count, count)
-    }
-
-    private fun titleFitsOneLine(context: Context, title: String, widthDp: Float): Boolean {
+    /**
+     * The levels of the days around now, with now in the middle: a dashed line,
+     * a dot on the curve and the level written next to them.
+     */
+    private fun drawChart(
+        context: Context,
+        curve: LevelCurve,
+        widthDp: Float,
+        heightDp: Float,
+        curveColor: Int,
+        nowColor: Int,
+        nowMillis: Long,
+    ): Bitmap {
         val metrics = context.resources.displayMetrics
-        val availableDp = widthDp - (ROW_PADDING_DP * 2) - ICON_BOX_DP - ICON_SPACER_DP
-        if (availableDp <= 0f) return false
-        val availablePx = availableDp * metrics.density
-        val paint = TextPaint().apply {
-            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, TITLE_TEXT_SP, metrics)
-            typeface = Typeface.DEFAULT_BOLD
+        val density = metrics.density
+        val widthPx = (widthDp * density).toInt().coerceAtLeast(1)
+        val heightPx = (heightDp * density).toInt().coerceAtLeast(1)
+        val width = widthPx.toFloat()
+        val height = heightPx.toFloat()
+        val labelSize =
+            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SP, metrics)
+
+        val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+
+        val from = nowMillis - HALF_WINDOW_MILLIS
+        val samples = List(SAMPLES + 1) { index ->
+            curve.levelAt(from + 2L * HALF_WINDOW_MILLIS * index.toLong() / SAMPLES.toLong())
         }
-        return paint.measureText(title) <= availablePx
+        val highest = (samples.maxOrNull() ?: 0.0).coerceAtLeast(1.0)
+
+        // The label is written above the highest level.
+        val top = labelSize * 1.6f
+        val stroke = 2f * density
+        val bottom = height - stroke
+        fun x(index: Int): Float = width * index.toFloat() / SAMPLES.toFloat()
+        fun y(level: Double): Float = bottom - (level / highest).toFloat() * (bottom - top)
+
+        val line = Path()
+        line.moveTo(x(0), y(samples[0]))
+        for (index in 1..SAMPLES) {
+            line.lineTo(x(index), y(samples[index]))
+        }
+        val area = Path(line)
+        area.lineTo(width, height)
+        area.lineTo(0f, height)
+        area.close()
+
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.style = Paint.Style.FILL
+        paint.color = curveColor
+        paint.alpha = 77
+        canvas.drawPath(area, paint)
+
+        paint.style = Paint.Style.STROKE
+        paint.alpha = 255
+        paint.strokeWidth = stroke
+        canvas.drawPath(line, paint)
+
+        val centre = width / 2f
+        val nowLine = Path()
+        nowLine.moveTo(centre, 0f)
+        nowLine.lineTo(centre, height)
+        paint.color = nowColor
+        paint.strokeWidth = 1.5f * density
+        paint.pathEffect = DashPathEffect(floatArrayOf(6f * density, 4f * density), 0f)
+        canvas.drawPath(nowLine, paint)
+        paint.pathEffect = null
+
+        val nowLevel = curve.levelAt(nowMillis)
+        paint.style = Paint.Style.FILL
+        canvas.drawCircle(centre, y(nowLevel), 4f * density, paint)
+
+        val label = curve.label(nowLevel)
+        val gap = 6f * density
+        paint.textSize = labelSize
+        paint.isFakeBoldText = true
+        val labelWidth = paint.measureText(label)
+        val fitsOnTheRight = centre + gap + labelWidth <= width
+        val labelX = if (fitsOnTheRight) centre + gap else centre - gap - labelWidth
+        canvas.drawText(label, labelX.coerceAtLeast(0f), labelSize, paint)
+
+        return bitmap
     }
 
     private fun localizedContext(context: Context, localeTag: String): Context {
