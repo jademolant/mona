@@ -38,6 +38,7 @@ class PreferencesService extends ChangeNotifier {
   static const _syringeTickPrefix = 'syringe_tick_';
   static const _looseSyringeTickKey = 'calculator_tick';
   static const _decimalSeparatorKey = 'decimal_separator';
+  static const _looseVialConcentrationKey = 'calculator_concentration';
 
   /// What a backup leaves out: the language belongs to the device.
   static const Set<String> keysKeptOutOfBackups = {_languageTagKey};
@@ -101,15 +102,21 @@ class PreferencesService extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _vialConcentrationKey(int? scheduleId) {
+    if (scheduleId == null) return _looseVialConcentrationKey;
+    return '$_vialConcentrationPrefix$scheduleId';
+  }
+
   /// The concentration of the vial used for a schedule, in mg/mL, as typed.
-  /// The most usual one until it is given.
-  String vialConcentration(int scheduleId) {
-    final saved = _prefs.getString('$_vialConcentrationPrefix$scheduleId');
+  /// The most usual one until it is given. Intakes that belong to no schedule
+  /// share one, asked for with a null [scheduleId].
+  String vialConcentration(int? scheduleId) {
+    final saved = _prefs.getString(_vialConcentrationKey(scheduleId));
     return saved ?? defaultVialConcentration;
   }
 
-  Future<void> setVialConcentration(int scheduleId, String value) async {
-    await _prefs.setString('$_vialConcentrationPrefix$scheduleId', value);
+  Future<void> setVialConcentration(int? scheduleId, String value) async {
+    await _prefs.setString(_vialConcentrationKey(scheduleId), value);
     notifyListeners();
   }
 

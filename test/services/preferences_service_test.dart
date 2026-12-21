@@ -455,6 +455,18 @@ void main() {
         expect(service.vialConcentration(1), '40');
       });
 
+      test('is shared by the intakes that have no schedule', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act
+        await service.setVialConcentration(null, '10');
+
+        // Assert
+        expect(service.vialConcentration(null), '10');
+        expect(service.vialConcentration(1), '40');
+      });
+
       test('stays empty once it was emptied', () async {
         // Arrange
         final service = await PreferencesService.init();

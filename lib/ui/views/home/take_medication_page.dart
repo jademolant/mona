@@ -31,12 +31,12 @@ import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
-import 'package:mona/ui/widgets/dose_amount_box.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/injection_dose_field.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
@@ -180,7 +180,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   /// An injection is drawn up by volume: its amount is shown in milligrams,
   /// millilitres and syringe ticks at once.
-  Widget _buildDoseField(PreferencesService preferences) {
+  Widget _buildDoseField() {
     final schedule = widget.schedule;
     if (schedule.administrationRoute != AdministrationRoute.injection) {
       return FormTextField(
@@ -194,17 +194,11 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       );
     }
 
-    final syringeId = _selectedSyringe?.id;
-    return DoseAmountBox(
+    return InjectionDoseField(
       mgController: _takenDoseController,
-      concentration: preferences.vialConcentration(schedule.id),
-      tick: preferences.syringeTick(syringeId),
-      separator: preferences.decimalSeparator,
+      scheduleId: schedule.id,
+      syringeId: _selectedSyringe?.id,
       onChanged: _onTakenDoseChanged,
-      onConcentrationChanged: (typed) {
-        preferences.setVialConcentration(schedule.id, typed);
-      },
-      onTickChanged: (typed) => preferences.setSyringeTick(syringeId, typed),
       errorText: _takenDoseError,
     );
   }
@@ -301,7 +295,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            _buildDoseField(preferencesService),
+            _buildDoseField(),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),
