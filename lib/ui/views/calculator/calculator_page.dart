@@ -468,9 +468,8 @@ class _NumberField extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final isInvalid = isInvalidDecimal(controller.text);
-    final textStyle = isLarge
-        ? theme.textTheme.headlineSmall
-        : theme.textTheme.titleMedium;
+    final textStyle =
+        isLarge ? theme.textTheme.headlineSmall : theme.textTheme.titleMedium;
     final fill = isLarge ? colors.tertiaryContainer : colors.primaryContainer;
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(_tileRadius),
