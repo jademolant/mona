@@ -223,6 +223,7 @@ class _SettingsPageState extends State<SettingsPage>
   Widget build(BuildContext context) {
     final medicationScheduleProvider =
         context.watch<MedicationScheduleProvider>();
+    final scheduleCount = medicationScheduleProvider.allSchedules.length;
     final preferencesService = context.watch<PreferencesService>();
 
     if (medicationScheduleProvider.isLoading) {
@@ -245,10 +246,9 @@ class _SettingsPageState extends State<SettingsPage>
               TappableListTile(
                 key: const ValueKey('settingsSchedulesTile'),
                 title: t.schedules,
-                subtitle: medicationScheduleProvider.schedules.isEmpty
+                subtitle: scheduleCount == 0
                     ? t.noSchedules
-                    : t.schedulesCreated(
-                        count: medicationScheduleProvider.schedules.length),
+                    : t.schedulesCreated(count: scheduleCount),
                 trailing: const Icon(Symbols.chevron_right_rounded),
                 onTap: () {
                   Navigator.of(context).push(MaterialPageRoute<void>(

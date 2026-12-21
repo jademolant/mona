@@ -38,7 +38,7 @@ class HomePage extends StatelessWidget {
 
     return MainPageWrapper(
       isLoading: (scheduleProvider.isLoading || intakeProvider.isLoading),
-      isEmpty: scheduleProvider.schedules.isEmpty,
+      isEmpty: scheduleProvider.allSchedules.isEmpty,
       emptyMessage: t.empty_home,
       child: SingleChildScrollView(
         child: Padding(

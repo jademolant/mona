@@ -13,7 +13,29 @@ class MedicationScheduleProvider extends ChangeNotifier {
   final Repository<MedicationSchedule> repository;
   final PreferencesService preferences;
 
-  List<MedicationSchedule> get schedules => _schedules;
+  /// The schedules in use: those that were not switched off.
+  List<MedicationSchedule> get schedules {
+    final disabled = preferences.disabledScheduleIds;
+    if (disabled.isEmpty) return _schedules;
+
+    return [
+      for (final schedule in _schedules)
+        if (!disabled.contains(schedule.id)) schedule,
+    ];
+  }
+
+  /// Every schedule, switched off or not, in the order they are listed in.
+  List<MedicationSchedule> get allSchedules => _schedules;
+
+  bool isEnabled(MedicationSchedule schedule) {
+    return !preferences.disabledScheduleIds.contains(schedule.id);
+  }
+
+  /// Switches a schedule on or off without deleting it.
+  Future<void> setEnabled(MedicationSchedule schedule, bool isEnabled) async {
+    await preferences.setScheduleEnabled(schedule.id, isEnabled);
+    notifyListeners();
+  }
   bool get isLoading => _isLoading;
 
   MedicationSchedule? getScheduleById(int id) {

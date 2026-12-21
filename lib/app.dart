@@ -14,6 +14,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
+import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
@@ -87,6 +88,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _regenerateNotifications();
 
       _medicationIntakeProvider.addListener(_regenerateHomeWidget);
+      _medicationScheduleProvider.addListener(_regenerateHomeWidget);
       _localeProvider.addListener(_regenerateHomeWidget);
       _preferencesService.addListener(_regenerateHomeWidget);
       _regenerateHomeWidget();
@@ -111,6 +113,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _medicationIntakeProvider.removeListener(_regenerateNotifications);
       _preferencesService.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
+      _medicationScheduleProvider.removeListener(_regenerateHomeWidget);
       _localeProvider.removeListener(_regenerateHomeWidget);
       _preferencesService.removeListener(_regenerateHomeWidget);
       _medicationScheduleProvider.removeListener(_routeLaunchTap);
@@ -142,6 +145,10 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     final intakes = _medicationIntakeProvider.intakes;
     final bloodTests = context.read<BloodTestProvider>();
     final unit = preferences.estradiolUnit;
+    final slots = SlotsBuilder(
+      _medicationIntakeProvider,
+      _medicationScheduleProvider,
+    ).intakeSlots();
     final factor = calculateFactor(
       bloodTests.estradiolTestsSortedDesc,
       intakes,
@@ -156,6 +163,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       unitName: unit.localizedName,
       nowLabel: t.chartNowConcentration(value: '{}'),
       separator: preferences.decimalSeparator,
+      nextInjection: nextScheduledInjection(slots),
     );
   }
 

@@ -25,6 +25,7 @@ class PreferencesService extends ChangeNotifier {
   static const _autoCheckUpdatesKey = 'auto_check_updates';
   static const _placementsListKey = 'placements_list';
   static const _scheduleOrderKey = 'schedule_order';
+  static const _disabledSchedulesKey = 'disabled_schedules';
   static const _placementSuggestionPerScheduleKey =
       'placement_suggestion_per_schedule';
   static const _hrtCounterEnabledKey = 'intake_counter_enabled';
@@ -288,6 +289,25 @@ class PreferencesService extends ChangeNotifier {
     final write = _prefs.setString(_scheduleOrderKey, jsonString);
     notifyListeners(); // before await to avoid ui showing old state
     await write;
+  }
+
+  /// The schedules that are kept but switched off: they ask for no intake
+  /// and send no reminder.
+  Set<int> get disabledScheduleIds {
+    final saved = _prefs.getStringList(_disabledSchedulesKey) ?? const [];
+    return saved.map(int.tryParse).whereType<int>().toSet();
+  }
+
+  Future<void> setScheduleEnabled(int scheduleId, bool isEnabled) async {
+    final disabled = disabledScheduleIds;
+    if (isEnabled) {
+      disabled.remove(scheduleId);
+    } else {
+      disabled.add(scheduleId);
+    }
+    final saved = [for (final id in disabled) id.toString()];
+    await _prefs.setStringList(_disabledSchedulesKey, saved);
+    notifyListeners();
   }
 
   bool get placementSuggestionPerSchedule =>

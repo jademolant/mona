@@ -52,10 +52,8 @@ private const val WINDOW_DAYS = 14
 // What a tap on the widget opens: the app reads it to show the levels chart.
 private const val LEVELS_URI = "mona://levels"
 
-// The chart shows this many days, with now at this share of its width: most
-// of it is what the levels have been, the rest what they are about to be.
+// The chart shows this many days around now.
 private const val WINDOW_MILLIS = WINDOW_DAYS * 24L * 60L * 60L * 1000L
-private const val NOW_SHARE = 0.8
 private const val SAMPLES = 160
 
 private fun GlanceModifier.appWidgetBackgroundRadius(): GlanceModifier =
@@ -170,7 +168,8 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        val from = nowMillis - (WINDOW_MILLIS * NOW_SHARE).toLong()
+        val share = nowShare(nowMillis, curve.nextInjectionMillis, WINDOW_MILLIS)
+        val from = nowMillis - (WINDOW_MILLIS * share).toLong()
         val to = from + WINDOW_MILLIS
         val samples = List(SAMPLES + 1) { index ->
             curve.levelAt(from + (to - from) * index.toLong() / SAMPLES.toLong())
@@ -291,6 +290,20 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val nowLevel = curve.levelAt(nowMillis)
         paint.style = Paint.Style.FILL
         canvas.drawCircle(centre, yOf(nowLevel), 4f * density, paint)
+
+        // The next injection the schedules ask for: a ringed dot on the curve.
+        val nextInjection = curve.nextInjectionMillis
+        if (nextInjection != null && nextInjection > nowMillis && nextInjection <= to) {
+            val nextX = xOf(nextInjection)
+            val nextY = yOf(curve.levelAt(nextInjection))
+            paint.color = curveColor
+            canvas.drawCircle(nextX, nextY, 3.5f * density, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 1.5f * density
+            canvas.drawCircle(nextX, nextY, 7f * density, paint)
+            paint.style = Paint.Style.FILL
+            paint.color = nowColor
+        }
 
         val label = curve.label(nowLevel)
         val labelGap = 6f * density

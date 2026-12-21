@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -21,6 +23,11 @@ class SchedulesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final medicationScheduleProvider =
         context.watch<MedicationScheduleProvider>();
+    final schedules = medicationScheduleProvider.allSchedules;
+
+    void setEnabled(MedicationSchedule schedule, bool isEnabled) {
+      medicationScheduleProvider.setEnabled(schedule, isEnabled);
+    }
 
     if (medicationScheduleProvider.isLoading) {
       return Scaffold(
@@ -37,7 +44,7 @@ class SchedulesPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(t.schedules),
       ),
-      body: medicationScheduleProvider.schedules.isEmpty
+      body: schedules.isEmpty
           ? SafeArea(
               child: Center(
                 child: Text(t.addScheduleToGetStarted),
@@ -48,12 +55,11 @@ class SchedulesPage extends StatelessWidget {
               padding: EdgeInsets.zero,
               listPadding: pagePadding +
                   EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
-              keyBuilder: (index) =>
-                  ValueKey(medicationScheduleProvider.schedules[index].id),
+              keyBuilder: (index) => ValueKey(schedules[index].id),
               onReorder: (oldIndex, newIndex) =>
                   medicationScheduleProvider.reorder(oldIndex, newIndex),
               children: [
-                for (final schedule in medicationScheduleProvider.schedules)
+                for (final schedule in schedules)
                   TappableListTile(
                     title: schedule.name,
                     subtitle: schedule.localizedSummaryWithFrequency,
@@ -62,7 +68,10 @@ class SchedulesPage extends StatelessWidget {
                         schedule.administrationRoute.icon,
                       ),
                     ),
-                    trailing: Icon(Symbols.chevron_right_rounded),
+                    trailing: Switch(
+                      value: medicationScheduleProvider.isEnabled(schedule),
+                      onChanged: (isEnabled) => setEnabled(schedule, isEnabled),
+                    ),
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(

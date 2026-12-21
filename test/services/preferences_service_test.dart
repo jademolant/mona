@@ -496,6 +496,34 @@ void main() {
       });
     });
 
+    group('disabledScheduleIds', () {
+      test('is empty until a schedule is switched off', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act & Assert
+        expect(service.disabledScheduleIds, isEmpty);
+      });
+
+      test('keeps the schedules switched off and notifies', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+        var listenerNotified = false;
+        service.addListener(() {
+          listenerNotified = true;
+        });
+
+        // Act
+        await service.setScheduleEnabled(3, false);
+        await service.setScheduleEnabled(5, false);
+        await service.setScheduleEnabled(3, true);
+
+        // Assert
+        expect(service.disabledScheduleIds, {5});
+        expect(listenerNotified, isTrue);
+      });
+    });
+
     group('decimalSeparator', () {
       test('is the point until one is chosen', () async {
         // Arrange

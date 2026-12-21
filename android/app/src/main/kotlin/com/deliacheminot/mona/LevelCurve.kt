@@ -20,6 +20,7 @@ class LevelCurve(
     val nowLabel: String,
     val decimals: Int,
     val decimalMark: String,
+    val nextInjectionMillis: Long?,
 ) {
     /**
      * The level at [millis]: in proportion between the two known levels around
@@ -69,6 +70,8 @@ class LevelCurve(
                         nowLabel = json.getString("now"),
                         decimals = json.getInt("decimals"),
                         decimalMark = json.getString("mark"),
+                        nextInjectionMillis =
+                            if (json.has("nextInjection")) json.getLong("nextInjection") else null,
                     )
                 }
             } catch (error: JSONException) {
@@ -94,4 +97,24 @@ fun niceAxisStep(roughStep: Double): Double {
         else -> 10.0
     }
     return nice * magnitude
+}
+
+private const val USUAL_NOW_SHARE = 0.8
+private const val LEAST_NOW_SHARE = 0.4
+private const val NEXT_INJECTION_MARGIN_SHARE = 0.06
+
+/**
+ * Where now sits along the width of a chart that spans [windowMillis]: at four
+ * fifths, most of it being what the levels have been. When the next injection
+ * would fall off the right edge, now moves left to leave room for it, unless
+ * it is too far away to fit at all.
+ */
+fun nowShare(nowMillis: Long, nextInjectionMillis: Long?, windowMillis: Long): Double {
+    if (nextInjectionMillis == null || nextInjectionMillis <= nowMillis) return USUAL_NOW_SHARE
+    if (windowMillis <= 0L) return USUAL_NOW_SHARE
+
+    val ahead = (nextInjectionMillis - nowMillis).toDouble() / windowMillis.toDouble()
+    val share = 1.0 - ahead - NEXT_INJECTION_MARGIN_SHARE
+    if (share < LEAST_NOW_SHARE) return USUAL_NOW_SHARE
+    return if (share < USUAL_NOW_SHARE) share else USUAL_NOW_SHARE
 }
