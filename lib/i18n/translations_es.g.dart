@@ -697,7 +697,7 @@ class TranslationsEs extends Translations
   @override
   String get year => 'A';
   @override
-  String get calculatorTickValue => 'Valor de una rayita';
+  String get calculatorTickValue => 'Valor de 1 rayita';
   @override
   String get calculatorTicks => 'rayitas';
   @override
@@ -1264,7 +1264,7 @@ extension on TranslationsEs {
       'sixMonths' => '6 M',
       'month' => 'M',
       'year' => 'A',
-      'calculatorTickValue' => 'Valor de una rayita',
+      'calculatorTickValue' => 'Valor de 1 rayita',
       'calculatorTicks' => 'rayitas',
       'calculatorMolarMass' => 'Masa molar',
       'calculatorEnterEstradiol' => 'Tu nivel de estradiol',
