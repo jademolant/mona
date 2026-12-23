@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# A newer build replaces the one under way.
+concurrency:
+  group: jade-release
+  cancel-in-progress: true
+
 env:
   SOURCE_BRANCH: feat/jade-improvements
   VERSION: 1.29.0
