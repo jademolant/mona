@@ -1,11 +1,15 @@
 name: Jade - release builds
 
-# Builds of this fork, the same files the original project publishes. They use
-# the original package name and are signed with the public test key of
-# android/app/debug.keystore: for personal use, never for distribution.
+# Builds of "Mona (Jade)", the fork of Mona at jademolant/mona. It has its own
+# package name and key, so it is installed next to the original app.
+#
+# The key is kept in two secrets of the repository, JADE_KEYSTORE_BASE64 and
+# JADE_KEYSTORE_PASSWORD. Without them nothing is published: the build is only
+# tried out with a key that is thrown away.
 #
 # To build again: open the last run and choose "Re-run all jobs". It always
-# takes the latest code of SOURCE_BRANCH. Change the version below first.
+# takes the latest code of SOURCE_BRANCH. Raise VERSION and BUILD first if the
+# last version was already published.
 
 on:
   push:
@@ -23,7 +27,10 @@ env:
   SOURCE_BRANCH: feat/jade-improvements
   VERSION: 2.0.0
   BUILD: 40
-  PACKAGE: com.deliacheminot.mona
+  PACKAGE: io.github.jademolant.mona
+  APP_NAME: Mona (Jade)
+  # Not a secret: the SHA-256 of the certificate every build must have.
+  CERTIFICATE: dff9a6d5a3bfe3f4445ae6fb9d098ae4cbb5704be8ee463b3d4601e97f3cf15b
 
 jobs:
   android:
@@ -35,6 +42,33 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ env.SOURCE_BRANCH }}
+
+      - name: Set up signing key
+        id: key
+        env:
+          KEYSTORE: ${{ secrets.JADE_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.JADE_KEYSTORE_PASSWORD }}
+        run: |
+          umask 077
+          if [ -n "$KEYSTORE" ] && [ -n "$PASSWORD" ]; then
+            printf %s "$KEYSTORE" | tr -d '[:space:]' | base64 --decode > android/app/jade.p12
+            PASSWORD="$(printf %s "$PASSWORD" | tr -d '[:space:]')"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            PASSWORD="$(openssl rand -hex 24)"
+            echo "::add-mask::$PASSWORD"
+            keytool -genkeypair -storetype PKCS12 -keystore android/app/jade.p12 \
+              -alias jade -keyalg RSA -keysize 2048 -dname "CN=Trial" \
+              -storepass "$PASSWORD" -keypass "$PASSWORD"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+          keytool -list -keystore android/app/jade.p12 -storepass "$PASSWORD" -alias jade > /dev/null
+          {
+            echo "storeFile=jade.p12"
+            echo "storePassword=$PASSWORD"
+            echo "keyAlias=jade"
+            echo "keyPassword=$PASSWORD"
+          } > android/key.properties
 
       - name: Set up Java 17
         uses: actions/setup-java@v5
@@ -53,20 +87,28 @@ jobs:
         run: flutter pub get
 
       - name: Build
+        env:
+          ORG_GRADLE_PROJECT_monaApplicationId: ${{ env.PACKAGE }}
+          ORG_GRADLE_PROJECT_monaAppName: ${{ env.APP_NAME }}
         run: |
-          VERSION_ARGS="--build-name=$VERSION --build-number=$BUILD"
+          ARGS="--release --build-name=$VERSION --build-number=$BUILD"
+          ARGS="$ARGS --dart-define=UPDATE_REPOSITORY=$GITHUB_REPOSITORY"
           OUT=build/app/outputs
           mkdir -p dist
-          flutter build apk --release --flavor standalone $VERSION_ARGS
-          cp $OUT/flutter-apk/app-standalone-release.apk "dist/mona-$VERSION.apk"
-          flutter build apk --release --flavor store --split-per-abi $VERSION_ARGS
+          flutter build apk --flavor standalone $ARGS
+          cp $OUT/flutter-apk/app-standalone-release.apk "dist/mona-jade-$VERSION.apk"
+          flutter build apk --flavor store --split-per-abi $ARGS
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "$OUT/flutter-apk/app-$abi-store-release.apk" "dist/mona-store-$abi.apk"
+            cp "$OUT/flutter-apk/app-$abi-store-release.apk" "dist/mona-jade-store-$abi.apk"
           done
-          flutter build appbundle --release --flavor store $VERSION_ARGS
-          cp $OUT/bundle/storeRelease/app-store-release.aab "dist/mona-$VERSION.aab"
+          flutter build appbundle --flavor store $ARGS
+          cp $OUT/bundle/storeRelease/app-store-release.aab "dist/mona-jade-$VERSION.aab"
 
-      - name: Check name, version and signature
+      - name: Remove signing key
+        if: always()
+        run: rm -f android/app/jade.p12 android/key.properties
+
+      - name: Check name, version and package
         run: |
           TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           for apk in dist/*.apk; do
@@ -74,44 +116,82 @@ jobs:
             echo "$apk"; grep -m1 '^package:' <<< "$badging"
             grep -q "^package: name='$PACKAGE' " <<< "$badging"
             grep -q "versionName='$VERSION'" <<< "$badging"
-            grep -q "application-label:'Mona'" <<< "$badging"
+            grep -qF "application-label:'$APP_NAME'" <<< "$badging"
             if grep -q 'application-debuggable' <<< "$badging"; then exit 1; fi
             "$TOOLS/apksigner" verify "$apk"
           done
 
-      - name: Upload universal APK
+      - name: Stop here without the key
+        if: steps.key.outputs.ready != 'true'
+        run: |
+          echo "::error::The build works. Add the secrets JADE_KEYSTORE_BASE64 and JADE_KEYSTORE_PASSWORD, then re-run all jobs."
+          exit 1
+
+      - name: Check signature
+        run: |
+          TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          for apk in dist/*.apk; do
+            "$TOOLS/apksigner" verify --print-certs "$apk" | grep -q "SHA-256 digest: $CERTIFICATE"
+          done
+
+      - name: Upload builds
         uses: actions/upload-artifact@v6
         with:
-          name: mona-universal-apk
-          path: dist/mona-${{ env.VERSION }}.apk
+          name: mona-jade-android
+          path: dist/*
 
       - name: Upload arm64 APK
         uses: actions/upload-artifact@v6
         with:
-          name: mona-store-arm64-v8a
-          path: dist/mona-store-arm64-v8a.apk
+          name: mona-jade-arm64-v8a
+          path: dist/mona-jade-store-arm64-v8a.apk
 
-      - name: Upload armv7 APK
-        uses: actions/upload-artifact@v6
+  # A draft: only the owner sees it, until she publishes it from GitHub.
+  release:
+    name: Draft release
+    runs-on: ubuntu-latest
+    needs: android
+    permissions:
+      contents: write
+      pull-requests: read
+
+    steps:
+      - name: Download builds
+        uses: actions/download-artifact@v6
         with:
-          name: mona-store-armeabi-v7a
-          path: dist/mona-store-armeabi-v7a.apk
+          name: mona-jade-android
+          path: dist
 
-      - name: Upload x86_64 APK
-        uses: actions/upload-artifact@v6
-        with:
-          name: mona-store-x86_64
-          path: dist/mona-store-x86_64.apk
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="v$VERSION"
+          gh pr view "$SOURCE_BRANCH" --json body --jq .body > notes.md
+          cat >> notes.md <<'EOF'
 
-      - name: Upload App Bundle
-        uses: actions/upload-artifact@v6
-        with:
-          name: mona-store-aab
-          path: dist/mona-${{ env.VERSION }}.aab
+          ## About these builds
+          - Mona (Jade) is an unofficial fork of [Mona](https://github.com/mona-hrt/mona), not published or supported by its authors.
+          - It is a separate app: it is installed next to Mona and has its own data. To bring yours over, make a backup in Mona and restore it here.
+          - The IPA, when there is one, is unsigned and has to be signed before it can be installed.
+          EOF
+          DRAFT="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)"
+          if [ "$DRAFT" = "false" ]; then
+            echo "::error::$TAG is already published: raise VERSION and BUILD"; exit 1
+          fi
+          if [ "$DRAFT" = "true" ]; then gh release delete "$TAG" --yes; fi
+          gh release create "$TAG" dist/* --draft --target "$SOURCE_BRANCH" \
+            --title "$APP_NAME $VERSION" --notes-file notes.md
 
+  # Last, and added to the draft when it is ready: GitHub is often short of
+  # macOS runners.
   ios:
     name: iOS (unsigned IPA)
     runs-on: macos-latest
+    needs: release
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout source branch
@@ -133,60 +213,18 @@ jobs:
         run: |
           flutter build ios --release --no-codesign --build-name=$VERSION --build-number=$BUILD
 
-      - name: Check name and version
-        run: |
-          PLIST=build/ios/iphoneos/Runner.app/Info.plist
-          test "$(plutil -extract CFBundleIdentifier raw $PLIST)" = "$PACKAGE"
-          test "$(plutil -extract CFBundleShortVersionString raw $PLIST)" = "$VERSION"
-
       - name: Package IPA
         run: |
+          APP=build/ios/iphoneos/Runner.app
+          plutil -replace CFBundleIdentifier -string "$PACKAGE" $APP/Info.plist
+          plutil -replace CFBundleDisplayName -string "$APP_NAME" $APP/Info.plist
+          test "$(plutil -extract CFBundleShortVersionString raw $APP/Info.plist)" = "$VERSION"
           mkdir -p dist/Payload
-          cp -R build/ios/iphoneos/Runner.app dist/Payload/
-          cd dist && zip -qry "mona-$VERSION.ipa" Payload
+          cp -R $APP dist/Payload/
+          cd dist && zip -qry "mona-jade-$VERSION.ipa" Payload
 
-      - name: Upload IPA
-        uses: actions/upload-artifact@v6
-        with:
-          name: mona-ios-unsigned-ipa
-          path: dist/mona-${{ env.VERSION }}.ipa
-
-  # A draft: only the owner sees it, until she publishes it from GitHub.
-  release:
-    name: Draft release
-    runs-on: ubuntu-latest
-    needs: [android, ios]
-    if: ${{ !cancelled() && needs.android.result == 'success' }}
-    permissions:
-      contents: write
-      pull-requests: read
-
-    steps:
-      - name: Download builds
-        uses: actions/download-artifact@v6
-        with:
-          path: dist
-          merge-multiple: true
-
-      - name: Create draft release
+      - name: Add to draft release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: |
-          TAG="v$VERSION"
-          gh pr view "$SOURCE_BRANCH" --json body --jq .body > notes.md
-          cat >> notes.md <<'EOF'
-
-          ## About these builds
-          - Unofficial build of a fork of [Mona](https://github.com/mona-hrt/mona), not published or supported by its authors.
-          - Signed with a public test key. It cannot be installed over the official app: back up your data and uninstall that one first.
-          - The IPA is unsigned and has to be signed before it can be installed.
-          EOF
-          DRAFT="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)"
-          if [ "$DRAFT" = "false" ]; then
-            echo "::error::$TAG is already published"; exit 1
-          fi
-          if [ "$DRAFT" = "true" ]; then gh release delete "$TAG" --yes; fi
-          ls -l dist
-          gh release create "$TAG" dist/* --draft --target "$SOURCE_BRANCH" \
-            --title "Mona $VERSION (Jade improvements)" --notes-file notes.md
+        run: gh release upload "v$VERSION" "dist/mona-jade-$VERSION.ipa" --clobber
