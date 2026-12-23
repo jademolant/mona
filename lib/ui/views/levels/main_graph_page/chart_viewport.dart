@@ -184,9 +184,10 @@ const double tapRadius = 24;
 
 /// What a tap at [tap] picks.
 ///
-/// A marker (intake first, then blood test) close to the tap wins. Tapping the
-/// picked marker again, or anywhere else while something is picked, dismisses
-/// it. Otherwise the tap picks the level at that time.
+/// A marker (intake first, then blood test) close to the tap wins. Tapping a
+/// picked intake again picks the level at its time, and once more dismisses
+/// it. Tapping a picked blood test again, or anywhere else while something is
+/// picked, dismisses it. Otherwise the tap picks the level at that time.
 ChartSelection? selectionAt(
   Offset tap,
   ChartProjection projection, {
@@ -202,7 +203,12 @@ ChartSelection? selectionAt(
   }
 
   final intake = marker(ChartSeries.intakes, intakes);
-  final picked = intake ?? marker(ChartSeries.bloodTests, bloodTests);
+  if (intake != null) {
+    final level = (series: ChartSeries.levels, x: intake.x);
+    if (current == intake) return level;
+    return current == level ? null : intake;
+  }
+  final picked = marker(ChartSeries.bloodTests, bloodTests);
   if (picked != null) return picked == current ? null : picked;
   if (current != null || !projection.plot.contains(tap)) return null;
 

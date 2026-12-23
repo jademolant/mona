@@ -233,10 +233,31 @@ void main() {
       expect(tap(const Offset(55, 5)), (series: ChartSeries.levels, x: 5.0));
     });
 
-    test('dismisses the picked marker when it is tapped again', () {
-      const current = (series: ChartSeries.intakes, x: 2.0);
+    test('goes from an intake to its level, to nothing, and back', () {
+      const at = Offset(20, 80);
 
-      expect(tap(const Offset(20, 80), current: current), isNull);
+      final first = tap(at);
+      final second = tap(at, current: first);
+      final third = tap(at, current: second);
+
+      expect(first, (series: ChartSeries.intakes, x: 2.0));
+      expect(second, (series: ChartSeries.levels, x: 2.0));
+      expect(third, isNull);
+    });
+
+    test('picks an intake while the level of another time is shown', () {
+      const current = (series: ChartSeries.levels, x: 5.0);
+
+      expect(
+        tap(const Offset(20, 80), current: current),
+        (series: ChartSeries.intakes, x: 2.0),
+      );
+    });
+
+    test('dismisses the picked blood test when it is tapped again', () {
+      const current = (series: ChartSeries.bloodTests, x: 8.0);
+
+      expect(tap(const Offset(80, 40), current: current), isNull);
     });
 
     test('switches from one marker to another', () {
