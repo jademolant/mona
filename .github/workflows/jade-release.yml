@@ -1,0 +1,147 @@
+name: Jade - release builds
+
+# Builds of this fork, the same files the original project publishes. They use
+# the original package name and are signed with the public test key of
+# android/app/debug.keystore: for personal use, never for distribution.
+#
+# To build again: open the last run and choose "Re-run all jobs". It always
+# takes the latest code of SOURCE_BRANCH. Change the version below first.
+
+on:
+  push:
+    branches: [build/jade-release]
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_BRANCH: feat/jade-improvements
+  VERSION: 1.29.0
+  BUILD: 40
+  PACKAGE: com.deliacheminot.mona
+
+jobs:
+  android:
+    name: Android (APKs and AAB)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SOURCE_BRANCH }}
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build
+        run: |
+          VERSION_ARGS="--build-name=$VERSION --build-number=$BUILD"
+          OUT=build/app/outputs
+          mkdir -p dist
+          flutter build apk --release --flavor standalone $VERSION_ARGS
+          cp $OUT/flutter-apk/app-standalone-release.apk "dist/mona-$VERSION.apk"
+          flutter build apk --release --flavor store --split-per-abi $VERSION_ARGS
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp "$OUT/flutter-apk/app-$abi-store-release.apk" "dist/mona-store-$abi.apk"
+          done
+          flutter build appbundle --release --flavor store $VERSION_ARGS
+          cp $OUT/bundle/storeRelease/app-store-release.aab "dist/mona-$VERSION.aab"
+
+      - name: Check name, version and signature
+        run: |
+          TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          for apk in dist/*.apk; do
+            badging="$("$TOOLS/aapt" dump badging "$apk")"
+            echo "$apk"; grep -m1 '^package:' <<< "$badging"
+            grep -q "^package: name='$PACKAGE' " <<< "$badging"
+            grep -q "versionName='$VERSION'" <<< "$badging"
+            grep -q "application-label:'Mona'" <<< "$badging"
+            if grep -q 'application-debuggable' <<< "$badging"; then exit 1; fi
+            "$TOOLS/apksigner" verify "$apk"
+          done
+
+      - name: Upload universal APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: mona-universal-apk
+          path: dist/mona-${{ env.VERSION }}.apk
+
+      - name: Upload arm64 APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: mona-store-arm64-v8a
+          path: dist/mona-store-arm64-v8a.apk
+
+      - name: Upload armv7 APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: mona-store-armeabi-v7a
+          path: dist/mona-store-armeabi-v7a.apk
+
+      - name: Upload x86_64 APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: mona-store-x86_64
+          path: dist/mona-store-x86_64.apk
+
+      - name: Upload App Bundle
+        uses: actions/upload-artifact@v6
+        with:
+          name: mona-store-aab
+          path: dist/mona-${{ env.VERSION }}.aab
+
+  ios:
+    name: iOS (unsigned IPA)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SOURCE_BRANCH }}
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build
+        run: |
+          flutter build ios --release --no-codesign --build-name=$VERSION --build-number=$BUILD
+
+      - name: Check name and version
+        run: |
+          PLIST=build/ios/iphoneos/Runner.app/Info.plist
+          test "$(plutil -extract CFBundleIdentifier raw $PLIST)" = "$PACKAGE"
+          test "$(plutil -extract CFBundleShortVersionString raw $PLIST)" = "$VERSION"
+
+      - name: Package IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/ios/iphoneos/Runner.app dist/Payload/
+          cd dist && zip -qry "mona-$VERSION.ipa" Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: mona-ios-unsigned-ipa
+          path: dist/mona-${{ env.VERSION }}.ipa
