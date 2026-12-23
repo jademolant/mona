@@ -21,7 +21,7 @@ concurrency:
 
 env:
   SOURCE_BRANCH: feat/jade-improvements
-  VERSION: 1.29.0
+  VERSION: 2.0.0
   BUILD: 40
   PACKAGE: com.deliacheminot.mona
 
@@ -150,3 +150,43 @@ jobs:
         with:
           name: mona-ios-unsigned-ipa
           path: dist/mona-${{ env.VERSION }}.ipa
+
+  # A draft: only the owner sees it, until she publishes it from GitHub.
+  release:
+    name: Draft release
+    runs-on: ubuntu-latest
+    needs: [android, ios]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
+    permissions:
+      contents: write
+      pull-requests: read
+
+    steps:
+      - name: Download builds
+        uses: actions/download-artifact@v6
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="v$VERSION"
+          gh pr view "$SOURCE_BRANCH" --json body --jq .body > notes.md
+          cat >> notes.md <<'EOF'
+
+          ## About these builds
+          - Unofficial build of a fork of [Mona](https://github.com/mona-hrt/mona), not published or supported by its authors.
+          - Signed with a public test key. It cannot be installed over the official app: back up your data and uninstall that one first.
+          - The IPA is unsigned and has to be signed before it can be installed.
+          EOF
+          DRAFT="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)"
+          if [ "$DRAFT" = "false" ]; then
+            echo "::error::$TAG is already published"; exit 1
+          fi
+          if [ "$DRAFT" = "true" ]; then gh release delete "$TAG" --yes; fi
+          ls -l dist
+          gh release create "$TAG" dist/* --draft --target "$SOURCE_BRANCH" \
+            --title "Mona $VERSION (Jade improvements)" --notes-file notes.md
