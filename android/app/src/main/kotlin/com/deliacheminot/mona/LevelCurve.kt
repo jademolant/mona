@@ -39,6 +39,34 @@ class LevelCurve(
     }
 
     /**
+     * The curve as it is at [nowMillis]. The app may have handed it over long
+     * ago: an injection that was still to come then and has not been taken
+     * since is overdue, so it is due now, and what it adds to the levels
+     * starts now.
+     */
+    fun asOf(nowMillis: Long): LevelCurve {
+        val next = nextInjectionMillis ?: return this
+        if (next >= nowMillis) return this
+
+        val delay = nowMillis - next
+        val delayed = levels.mapIndexed { index, level ->
+            val planned = startMillis + index.toLong() * stepMillis - delay
+            level + forecastAt(planned) - levelAt(planned)
+        }
+        return LevelCurve(
+            startMillis = startMillis,
+            stepMillis = stepMillis,
+            levels = levels,
+            unit = unit,
+            nowLabel = nowLabel,
+            decimals = decimals,
+            decimalMark = decimalMark,
+            nextInjectionMillis = nowMillis,
+            forecast = delayed,
+        )
+    }
+
+    /**
      * Until when a chart goes on to show what the next injection leads to: its
      * peak, where it adds the most to the levels, and some of the fall after
      * it. Null without a next injection.

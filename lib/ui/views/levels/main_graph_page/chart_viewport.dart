@@ -244,6 +244,19 @@ ChartSelection? levelSelectionAt(
   return level == null ? null : (series: ChartSeries.levels, x: level.x);
 }
 
+/// What is picked once the next injection has moved from [from] to [to].
+///
+/// An overdue injection is due now, so it moves on every time the chart is
+/// drawn: what was picked at it goes with it.
+ChartSelection? followNextInjection(
+  ChartSelection? selection, {
+  required double? from,
+  required double? to,
+}) {
+  if (selection == null || to == null || selection.x != from) return selection;
+  return (series: selection.series, x: to);
+}
+
 /// The index of the picked spot in the [spots] of its series, or null when it
 /// is not shown.
 ///

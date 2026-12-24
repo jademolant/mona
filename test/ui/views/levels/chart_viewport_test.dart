@@ -370,6 +370,34 @@ void main() {
     });
   });
 
+  group('followNextInjection', () {
+    const next = (series: ChartSeries.intakes, x: 5.0);
+
+    test('keeps an overdue injection picked while its moment moves on', () {
+      const movedOn = [FlSpot(2, 1), FlSpot(5.001, 2)];
+
+      final picked = followNextInjection(next, from: 5, to: 5.001);
+
+      expect(selectedSpotIndex(picked!, movedOn), 1);
+    });
+
+    test('keeps the level picked at it too', () {
+      const level = (series: ChartSeries.levels, x: 5.0);
+
+      expect(
+        followNextInjection(level, from: 5, to: 6),
+        (series: ChartSeries.levels, x: 6.0),
+      );
+    });
+
+    test('leaves anything else picked where it is', () {
+      expect(followNextInjection(next, from: 8, to: 9), next);
+      expect(followNextInjection(next, from: null, to: 9), next);
+      expect(followNextInjection(next, from: 5, to: null), next);
+      expect(followNextInjection(null, from: 5, to: 6), isNull);
+    });
+  });
+
   group('forecastShare', () {
     test('is where the next injection sits along the chart', () {
       expect(forecastShare(15, 10, 20), 0.5);

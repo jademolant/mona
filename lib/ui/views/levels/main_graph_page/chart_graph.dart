@@ -81,6 +81,9 @@ class _MainGraphState extends State<MainGraph> {
   YRange? _lastFit;
   ChartSelection? _selection;
 
+  // Where the chart last drew the next injection.
+  double? _nextX;
+
   // Where each finger on the chart is.
   final Map<int, Offset> _fingers = {};
   Offset? _lastFocalPoint;
@@ -144,6 +147,8 @@ class _MainGraphState extends State<MainGraph> {
     final nextInjection = nextScheduledInjection(slots);
     final nextMoment = nextInjection?.takenDateTime;
     final nextX = nextMoment == null ? null : chartX(nextMoment);
+    _selection = followNextInjection(_selection, from: _nextX, to: nextX);
+    _nextX = nextX;
     final simulated = withNextInjection(intakes, nextInjection);
     final List<FlSpot> spots = GraphCalculator().generateLevelsSpots(
       simulated,

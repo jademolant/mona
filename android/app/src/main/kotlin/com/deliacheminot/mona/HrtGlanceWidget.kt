@@ -76,10 +76,10 @@ class HrtGlanceWidget : GlanceAppWidget() {
     @Composable
     private fun Content(context: Context, state: HomeWidgetGlanceState) {
         val prefs = state.preferences
-        val curve = LevelCurve.parse(prefs.getString("e2_levels", null))
         val localeTag = prefs.getString("app_locale", "en") ?: "en"
         val size = LocalSize.current
         val nowMillis = System.currentTimeMillis()
+        val curve = LevelCurve.parse(prefs.getString("e2_levels", null))?.asOf(nowMillis)
         // The address differs at every refresh: an address the app was already
         // opened with would only bring it to the front, without telling it.
         val levelsUri = Uri.parse("$LEVELS_URI?at=$nowMillis")
@@ -171,9 +171,8 @@ class HrtGlanceWidget : GlanceAppWidget() {
         // What comes after the next injection is a forecast that counts it in:
         // the chart leaves room for its peak.
         val nextInjection = curve.nextInjectionMillis
-        val hasForecast = nextInjection != null && nextInjection > nowMillis
-        val forecastFrom = if (hasForecast) nextInjection!! else Long.MAX_VALUE
-        val shownUntil = if (hasForecast) curve.forecastShownUntilMillis() else null
+        val forecastFrom = nextInjection ?: Long.MAX_VALUE
+        val shownUntil = curve.forecastShownUntilMillis()
         val share = nowShare(nowMillis, nextInjection, shownUntil, WINDOW_MILLIS)
         val from = nowMillis - (WINDOW_MILLIS * share).toLong()
         val to = from + WINDOW_MILLIS
