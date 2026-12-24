@@ -14,9 +14,11 @@ import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -27,7 +29,9 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
+import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
+import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -64,6 +68,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   bool _hasInitializedSupplyItem = false;
   late TextEditingController _notesController;
   InjectionType? _injectionType;
+  Ester? _ester;
 
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
@@ -72,6 +77,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
 
   bool get _isInjection =>
       widget.intake.administrationRoute == AdministrationRoute.injection;
+
+  bool get _hasEster =>
+      _isInjection && widget.intake.molecule == KnownMolecules.estradiol;
 
   bool get _usesPlacements => widget.intake.administrationRoute.usesPlacements;
 
@@ -138,6 +146,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
           : null,
       consumableItems: _selectedConsumables,
       injectionType: _injectionType,
+      ester: _ester,
       notes: notes,
     );
 
@@ -210,6 +219,19 @@ class _EditIntakePageState extends State<EditIntakePage> {
     });
   }
 
+  void _onEsterChanged(Ester? ester) {
+    if (ester == null) return;
+
+    setState(() {
+      _ester = ester;
+      // A vial of another ester is not what this intake was drawn from.
+      final item = _selectedSupplyItem;
+      if (item is MedicationSupplyItem && item.ester != ester) {
+        _selectedSupplyItem = null;
+      }
+    });
+  }
+
   void _refresh() => setState(() {});
 
   Future<bool?> confirmDeleteIntake(BuildContext context) {
@@ -224,6 +246,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
     _deadSpace = widget.intake.deadSpace;
     _injectionType = widget.intake.injectionType;
+    _ester = widget.intake.ester;
     _takenDoseController = TextEditingController(text: _takenDose.toString());
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
   }
@@ -262,7 +285,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
         final supplyItemOptions = supplyItemProvider.getItemsForMedication(
           widget.intake.molecule,
           widget.intake.administrationRoute,
-          widget.intake.ester,
+          _ester,
         );
 
         return ModelForm(
@@ -296,6 +319,13 @@ class _EditIntakePageState extends State<EditIntakePage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
+            if (_hasEster)
+              FormDropdownField<Ester>(
+                value: _ester,
+                items: esterDropdownMenuItems(),
+                onChanged: _onEsterChanged,
+                label: t.ester,
+              ),
             _buildDoseField(),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
               FormInfoText(

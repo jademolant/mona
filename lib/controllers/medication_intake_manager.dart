@@ -2,6 +2,7 @@
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Thomas "Seremptos"
 // SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -14,6 +15,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -115,6 +117,7 @@ class MedicationIntakeManager {
     }
   }
 
+  /// Saves what was changed of [intake]. Without an [ester], it keeps its own.
   Future<void> editIntake(
     MedicationIntake intake, {
     required Decimal takenDose,
@@ -127,6 +130,7 @@ class MedicationIntakeManager {
     String? notes,
     List<Placement> placements = const [],
     InjectionType? injectionType,
+    Ester? ester,
   }) async {
     if (!takenDateTime.isUtc) {
       throw ArgumentError('takenDateTime must be in UTC');
@@ -192,6 +196,7 @@ class MedicationIntakeManager {
       notes: notes,
       placements: placements,
       injectionType: injectionType,
+      ester: ester ?? intake.ester,
     ));
   }
 
