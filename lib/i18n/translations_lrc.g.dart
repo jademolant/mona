@@ -721,6 +721,13 @@ class TranslationsLrc extends Translations
   @override
   String get chartFutureIntake => '(نوبت آینده)';
   @override
+  String get bloodTestSimulated => 'شبیه‌سازی بیه';
+  @override
+  String get bloodTestMissingIntakes =>
+      'سی کالیبراسیون و کار نمیره: نوبتیا دماتر ثبت نبینه';
+  @override
+  String get bloodTestNotExact => 'سی کالیبراسیون و کار نمیره: مقدار دقیق نی';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('lrc'))(
         count,
@@ -1254,6 +1261,10 @@ extension on TranslationsLrc {
         'سطح تخمینی استرادیول شما نه دور و ور ایسه نشو می‌ده',
       'levelsWidgetPreviewSample' => 'ایسه 182 pg/mL',
       'chartFutureIntake' => '(نوبت آینده)',
+      'bloodTestSimulated' => 'شبیه‌سازی بیه',
+      'bloodTestMissingIntakes' =>
+        'سی کالیبراسیون و کار نمیره: نوبتیا دماتر ثبت نبینه',
+      'bloodTestNotExact' => 'سی کالیبراسیون و کار نمیره: مقدار دقیق نی',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('lrc'))(
             count,

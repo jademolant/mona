@@ -349,5 +349,8 @@
   "levelsWidgetTitle": "Astên estradiolê",
   "levelsWidgetDescription": "Asta estradiola te ya texmînkirî li dora niha nîşan dide",
   "levelsWidgetPreviewSample": "Niha 182 pg/mL",
-  "chartFutureIntake": "(wergirtina pêşerojê)"
+  "chartFutureIntake": "(wergirtina pêşerojê)",
+  "bloodTestSimulated": "Simulekirî",
+  "bloodTestMissingIntakes": "Ji bo kalîbrasyonê nayê bikaranîn: wergirtinên berê kêm in",
+  "bloodTestNotExact": "Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e"
 }

@@ -723,6 +723,14 @@ class TranslationsRu extends Translations
   @override
   String get chartFutureIntake => '(будущий приём)';
   @override
+  String get bloodTestSimulated => 'Расчётный';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Не учитывается в калибровке: нет предыдущих приёмов';
+  @override
+  String get bloodTestNotExact =>
+      'Не учитывается в калибровке: значение неточное';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(
         count,
@@ -1306,6 +1314,10 @@ extension on TranslationsRu {
         'Показывает ваш расчётный уровень эстрадиола около текущего момента',
       'levelsWidgetPreviewSample' => 'Сейчас 182 pg/mL',
       'chartFutureIntake' => '(будущий приём)',
+      'bloodTestSimulated' => 'Расчётный',
+      'bloodTestMissingIntakes' =>
+        'Не учитывается в калибровке: нет предыдущих приёмов',
+      'bloodTestNotExact' => 'Не учитывается в калибровке: значение неточное',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(
             count,

@@ -351,5 +351,8 @@
   "levelsWidgetTitle": "Östradiooli tasemed",
   "levelsWidgetDescription": "Näitab sinu hinnangulist östradiooli taset praeguse hetke ümber",
   "levelsWidgetPreviewSample": "Praegu 182 pg/mL",
-  "chartFutureIntake": "(tulevane manustamine)"
+  "chartFutureIntake": "(tulevane manustamine)",
+  "bloodTestSimulated": "Simuleeritud",
+  "bloodTestMissingIntakes": "Ei kasutata kalibreerimiseks: varasemad manustamised puuduvad",
+  "bloodTestNotExact": "Ei kasutata kalibreerimiseks: tase ei ole täpne"
 }

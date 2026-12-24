@@ -694,6 +694,12 @@ class TranslationsZhHans extends Translations
   @override
   String get chartFutureIntake => '(未来用药)';
   @override
+  String get bloodTestSimulated => '模拟值';
+  @override
+  String get bloodTestMissingIntakes => '未用于校准：缺少之前的用药记录';
+  @override
+  String get bloodTestNotExact => '未用于校准：数值不精确';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
         count,
@@ -1180,6 +1186,9 @@ extension on TranslationsZhHans {
       'levelsWidgetDescription' => '显示你当前时间前后的预估雌二醇数值',
       'levelsWidgetPreviewSample' => '现在 182 pg/mL',
       'chartFutureIntake' => '(未来用药)',
+      'bloodTestSimulated' => '模拟值',
+      'bloodTestMissingIntakes' => '未用于校准：缺少之前的用药记录',
+      'bloodTestNotExact' => '未用于校准：数值不精确',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
             count,

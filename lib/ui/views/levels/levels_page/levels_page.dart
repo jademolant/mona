@@ -154,7 +154,12 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final intakes = intakeProvider.intakes;
     final bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
     final now = clock.now();
-    final factor = calculateFactor(bloodTests, intakes, doCalibration);
+    final factor = calculateFactor(
+      bloodTests,
+      intakes,
+      doCalibration,
+      switchedOff: preferencesProvider.disabledBloodTestIds,
+    );
     final calculator = GraphCalculator();
     // After the next injection, the levels are a forecast that counts it in.
     final slots = SlotsBuilder(intakeProvider, scheduleProvider).intakeSlots();

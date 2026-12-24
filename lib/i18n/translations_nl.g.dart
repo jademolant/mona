@@ -732,6 +732,14 @@ class TranslationsNl extends Translations
   @override
   String get chartFutureIntake => '(toekomstige inname)';
   @override
+  String get bloodTestSimulated => 'Gesimuleerd';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Niet gebruikt voor kalibratie: eerdere innames ontbreken';
+  @override
+  String get bloodTestNotExact =>
+      'Niet gebruikt voor kalibratie: de waarde is niet exact';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
@@ -1271,6 +1279,11 @@ extension on TranslationsNl {
         'Toont je geschatte oestradiol niveau rond dit moment',
       'levelsWidgetPreviewSample' => 'Nu 182 pg/mL',
       'chartFutureIntake' => '(toekomstige inname)',
+      'bloodTestSimulated' => 'Gesimuleerd',
+      'bloodTestMissingIntakes' =>
+        'Niet gebruikt voor kalibratie: eerdere innames ontbreken',
+      'bloodTestNotExact' =>
+        'Niet gebruikt voor kalibratie: de waarde is niet exact',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
             count,

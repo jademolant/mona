@@ -366,5 +366,8 @@
   "levelsWidgetTitle": "Östradiolspiegel",
   "levelsWidgetDescription": "Zeigt deinen geschätzten Östradiolspiegel rund um den jetzigen Zeitpunkt",
   "levelsWidgetPreviewSample": "Jetzt 182 pg/mL",
-  "chartFutureIntake": "(künftige Einnahme)"
+  "chartFutureIntake": "(künftige Einnahme)",
+  "bloodTestSimulated": "Simuliert",
+  "bloodTestMissingIntakes": "Nicht zur Kalibrierung genutzt: frühere Einnahmen fehlen",
+  "bloodTestNotExact": "Nicht zur Kalibrierung genutzt: Der Wert ist nicht exakt"
 }

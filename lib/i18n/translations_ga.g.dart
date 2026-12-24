@@ -729,6 +729,14 @@ class TranslationsGa extends Translations
   @override
   String get chartFutureIntake => '(dáileog le teacht)';
   @override
+  String get bloodTestSimulated => 'Insamhlaithe';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh';
+  @override
+  String get bloodTestNotExact =>
+      'Ní úsáidtear le calabrú: níl an leibhéal beacht';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
@@ -1344,6 +1352,10 @@ extension on TranslationsGa {
         'Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair',
       'levelsWidgetPreviewSample' => 'Anois 182 pg/mL',
       'chartFutureIntake' => '(dáileog le teacht)',
+      'bloodTestSimulated' => 'Insamhlaithe',
+      'bloodTestMissingIntakes' =>
+        'Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh',
+      'bloodTestNotExact' => 'Ní úsáidtear le calabrú: níl an leibhéal beacht',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,

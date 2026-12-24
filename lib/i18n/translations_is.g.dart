@@ -721,6 +721,14 @@ class TranslationsIs extends Translations
   @override
   String get chartFutureIntake => '(væntanleg inntaka)';
   @override
+  String get bloodTestSimulated => 'Hermt';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Ekki notað við kvörðun: fyrri inntökur vantar';
+  @override
+  String get bloodTestNotExact =>
+      'Ekki notað við kvörðun: gildið er ekki nákvæmt';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
         count,
@@ -1255,6 +1263,10 @@ extension on TranslationsIs {
         'Sýnir áætlað estradíólstig þitt í kringum núverandi tíma',
       'levelsWidgetPreviewSample' => 'Núna 182 pg/mL',
       'chartFutureIntake' => '(væntanleg inntaka)',
+      'bloodTestSimulated' => 'Hermt',
+      'bloodTestMissingIntakes' =>
+        'Ekki notað við kvörðun: fyrri inntökur vantar',
+      'bloodTestNotExact' => 'Ekki notað við kvörðun: gildið er ekki nákvæmt',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
             count,

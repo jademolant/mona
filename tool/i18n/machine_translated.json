@@ -52,7 +52,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "ckb": [
       "nav_intakes",
@@ -405,7 +408,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "de": [
       "LevelsCalibration",
@@ -444,7 +450,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "en-GB": [
       "calculatorTickValue",
@@ -460,7 +469,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "es": [
       "asNeeded",
@@ -525,7 +537,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "et": [
       "nav_intakes",
@@ -841,7 +856,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "eu": [
       "nav_intakes",
@@ -1194,7 +1212,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "fa": [
       "LevelsCalibration",
@@ -1233,7 +1254,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "fr": [
       "calculatorTickValue",
@@ -1249,7 +1273,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "ga": [
       "calculatorTickValue",
@@ -1265,7 +1292,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "gl": [
       "asNeeded",
@@ -1446,7 +1476,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "he": [
       "LevelsCalibration",
@@ -1485,7 +1518,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "hi": [
       "getInvolved",
@@ -1538,7 +1574,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "hu": [
       "LevelsCalibration",
@@ -1580,7 +1619,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "id": [
       "nav_intakes",
@@ -1909,7 +1951,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "is": [
       "LevelsCalibration",
@@ -1953,7 +1998,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "it": [
       "scheduleFrequencyAsNeeded",
@@ -2295,7 +2343,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "kmr": [
       "nav_intakes",
@@ -2648,7 +2699,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "ko": [
       "notificationMedicationReminderBodyWeekday",
@@ -2700,7 +2754,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "lrc": [
       "LevelsCalibration",
@@ -2739,7 +2796,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "nl": [
       "LevelsCalibration",
@@ -2783,7 +2843,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "pl": [
       "asNeeded",
@@ -2867,7 +2930,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "prs": [
       "nav_intakes",
@@ -3220,7 +3286,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "ps": [
       "nav_intakes",
@@ -3573,7 +3642,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "pt-BR": [
       "LevelsCalibration",
@@ -3616,7 +3688,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "pt": [
       "asNeeded",
@@ -3700,7 +3775,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "ru": [
       "getInvolved",
@@ -3748,7 +3826,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "sk": [
       "translateAppDescription",
@@ -3816,7 +3897,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "sq": [
       "getInvolved",
@@ -3869,7 +3953,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "sv": [
       "asNeeded",
@@ -3951,7 +4038,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "tg": [
       "nav_intakes",
@@ -4304,7 +4394,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "th": [
       "LevelsCalibration",
@@ -4343,7 +4436,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "tok": [
       "scheduleFrequencyIntervalDescription",
@@ -4534,7 +4630,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "tr": [
       "calculatorTickValue",
@@ -4550,7 +4649,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "uk": [
       "asNeeded",
@@ -4634,7 +4736,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "ur": [
       "hrtStartDate",
@@ -4652,7 +4757,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "vi": [
       "nav_intakes",
@@ -4981,7 +5089,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ],
     "zh-Hans": [
       "getInvolved",
@@ -5034,7 +5145,10 @@
       "levelsWidgetTitle",
       "levelsWidgetDescription",
       "levelsWidgetPreviewSample",
-      "chartFutureIntake"
+      "chartFutureIntake",
+      "bloodTestSimulated",
+      "bloodTestMissingIntakes",
+      "bloodTestNotExact"
     ]
   }
 }

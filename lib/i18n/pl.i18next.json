@@ -387,5 +387,8 @@
   "levelsWidgetTitle": "Poziomy estradiolu",
   "levelsWidgetDescription": "Pokazuje twój szacowany poziom estradiolu w okolicach obecnej chwili",
   "levelsWidgetPreviewSample": "Teraz 182 pg/mL",
-  "chartFutureIntake": "(przyszła dawka)"
+  "chartFutureIntake": "(przyszła dawka)",
+  "bloodTestSimulated": "Symulowany",
+  "bloodTestMissingIntakes": "Nieużywane do kalibracji: brakuje wcześniejszych dawek",
+  "bloodTestNotExact": "Nieużywane do kalibracji: poziom nie jest dokładny"
 }

@@ -524,6 +524,22 @@ void main() {
       });
     });
 
+    group('disabledBloodTestIds', () {
+      test('keeps the tests switched off, apart from the schedules', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+
+        // Act
+        await service.setBloodTestEnabled(3, false);
+        await service.setBloodTestEnabled(5, false);
+        await service.setBloodTestEnabled(3, true);
+
+        // Assert
+        expect(service.disabledBloodTestIds, {5});
+        expect(service.disabledScheduleIds, isEmpty);
+      });
+    });
+
     group('decimalSeparator', () {
       test('is the point until one is chosen', () async {
         // Arrange

@@ -718,6 +718,14 @@ class TranslationsPt extends Translations
   @override
   String get chartFutureIntake => '(toma futura)';
   @override
+  String get bloodTestSimulated => 'Simulado';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Não usado para calibrar: faltam tomas anteriores';
+  @override
+  String get bloodTestNotExact =>
+      'Não usado para calibrar: o nível não é exato';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
         count,
@@ -1278,6 +1286,10 @@ extension on TranslationsPt {
         'Mostra o teu nível estimado de estradiol em torno de agora',
       'levelsWidgetPreviewSample' => 'Agora 182 pg/mL',
       'chartFutureIntake' => '(toma futura)',
+      'bloodTestSimulated' => 'Simulado',
+      'bloodTestMissingIntakes' =>
+        'Não usado para calibrar: faltam tomas anteriores',
+      'bloodTestNotExact' => 'Não usado para calibrar: o nível não é exato',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
             count,

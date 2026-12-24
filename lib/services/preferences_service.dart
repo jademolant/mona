@@ -26,6 +26,7 @@ class PreferencesService extends ChangeNotifier {
   static const _placementsListKey = 'placements_list';
   static const _scheduleOrderKey = 'schedule_order';
   static const _disabledSchedulesKey = 'disabled_schedules';
+  static const _disabledBloodTestsKey = 'disabled_blood_tests';
   static const _placementSuggestionPerScheduleKey =
       'placement_suggestion_per_schedule';
   static const _hrtCounterEnabledKey = 'intake_counter_enabled';
@@ -293,20 +294,34 @@ class PreferencesService extends ChangeNotifier {
 
   /// The schedules that are kept but switched off: they ask for no intake
   /// and send no reminder.
-  Set<int> get disabledScheduleIds {
-    final saved = _prefs.getStringList(_disabledSchedulesKey) ?? const [];
+  Set<int> get disabledScheduleIds => _savedIds(_disabledSchedulesKey);
+
+  Future<void> setScheduleEnabled(int scheduleId, bool isEnabled) {
+    return _saveId(_disabledSchedulesKey, scheduleId, isSaved: !isEnabled);
+  }
+
+  /// The blood tests that are kept but switched off: they do not calibrate
+  /// the simulated levels.
+  Set<int> get disabledBloodTestIds => _savedIds(_disabledBloodTestsKey);
+
+  Future<void> setBloodTestEnabled(int bloodTestId, bool isEnabled) {
+    return _saveId(_disabledBloodTestsKey, bloodTestId, isSaved: !isEnabled);
+  }
+
+  Set<int> _savedIds(String key) {
+    final saved = _prefs.getStringList(key) ?? const [];
     return saved.map(int.tryParse).whereType<int>().toSet();
   }
 
-  Future<void> setScheduleEnabled(int scheduleId, bool isEnabled) async {
-    final disabled = disabledScheduleIds;
-    if (isEnabled) {
-      disabled.remove(scheduleId);
+  Future<void> _saveId(String key, int id, {required bool isSaved}) async {
+    final ids = _savedIds(key);
+    if (isSaved) {
+      ids.add(id);
     } else {
-      disabled.add(scheduleId);
+      ids.remove(id);
     }
-    final saved = [for (final id in disabled) id.toString()];
-    await _prefs.setStringList(_disabledSchedulesKey, saved);
+    final saved = [for (final id in ids) id.toString()];
+    await _prefs.setStringList(key, saved);
     notifyListeners();
   }
 

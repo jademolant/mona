@@ -366,5 +366,8 @@
   "levelsWidgetTitle": "Oestradiol niveaus",
   "levelsWidgetDescription": "Toont je geschatte oestradiol niveau rond dit moment",
   "levelsWidgetPreviewSample": "Nu 182 pg/mL",
-  "chartFutureIntake": "(toekomstige inname)"
+  "chartFutureIntake": "(toekomstige inname)",
+  "bloodTestSimulated": "Gesimuleerd",
+  "bloodTestMissingIntakes": "Niet gebruikt voor kalibratie: eerdere innames ontbreken",
+  "bloodTestNotExact": "Niet gebruikt voor kalibratie: de waarde is niet exact"
 }

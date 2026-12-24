@@ -362,5 +362,8 @@
   "levelsWidgetTitle": "Östradiolnivåer",
   "levelsWidgetDescription": "Visar din uppskattade östradiolnivå kring nuvarande tidpunkt",
   "levelsWidgetPreviewSample": "Nu 182 pg/mL",
-  "chartFutureIntake": "(kommande intag)"
+  "chartFutureIntake": "(kommande intag)",
+  "bloodTestSimulated": "Simulerad",
+  "bloodTestMissingIntakes": "Används inte för kalibrering: tidigare intag saknas",
+  "bloodTestNotExact": "Används inte för kalibrering: värdet är inte exakt"
 }

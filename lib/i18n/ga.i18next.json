@@ -441,5 +441,8 @@
   "levelsWidgetTitle": "Leibhéil éastraidé-óil",
   "levelsWidgetDescription": "Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair",
   "levelsWidgetPreviewSample": "Anois 182 pg/mL",
-  "chartFutureIntake": "(dáileog le teacht)"
+  "chartFutureIntake": "(dáileog le teacht)",
+  "bloodTestSimulated": "Insamhlaithe",
+  "bloodTestMissingIntakes": "Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh",
+  "bloodTestNotExact": "Ní úsáidtear le calabrú: níl an leibhéal beacht"
 }

@@ -721,6 +721,14 @@ class TranslationsSv extends Translations
   @override
   String get chartFutureIntake => '(kommande intag)';
   @override
+  String get bloodTestSimulated => 'Simulerad';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Används inte för kalibrering: tidigare intag saknas';
+  @override
+  String get bloodTestNotExact =>
+      'Används inte för kalibrering: värdet är inte exakt';
+  @override
   String administrationRouteUnitMl({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
         count,
@@ -1254,6 +1262,11 @@ extension on TranslationsSv {
         'Visar din uppskattade östradiolnivå kring nuvarande tidpunkt',
       'levelsWidgetPreviewSample' => 'Nu 182 pg/mL',
       'chartFutureIntake' => '(kommande intag)',
+      'bloodTestSimulated' => 'Simulerad',
+      'bloodTestMissingIntakes' =>
+        'Används inte för kalibrering: tidigare intag saknas',
+      'bloodTestNotExact' =>
+        'Används inte för kalibrering: värdet är inte exakt',
       'administrationRouteUnitMl' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
             count,

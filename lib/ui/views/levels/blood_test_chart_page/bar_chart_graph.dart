@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -17,12 +18,18 @@ class BarChartGraph extends StatelessWidget {
   final String unit;
   final int? highlightedIndex;
 
-  BarChartGraph(
-      {required this.spots,
-      required this.comparisons,
-      required this.labels,
-      required this.unit,
-      this.highlightedIndex});
+  /// Called with the index of a bar that was tapped. Holding a finger on it
+  /// only shows its value.
+  final ValueChanged<int>? onBarTap;
+
+  BarChartGraph({
+    required this.spots,
+    required this.comparisons,
+    required this.labels,
+    required this.unit,
+    this.highlightedIndex,
+    this.onBarTap,
+  });
 
   static const double _barWidth = 18;
   static const double _groupsSpace = 12;
@@ -98,6 +105,10 @@ class BarChartGraph extends StatelessWidget {
   BarTouchData _touchData(ThemeData theme, TextDirection textDirection) =>
       BarTouchData(
         enabled: true,
+        touchCallback: (event, response) {
+          final index = response?.spot?.touchedBarGroupIndex;
+          if (event is FlTapUpEvent && index != null) onBarTap?.call(index);
+        },
         touchTooltipData: BarTouchTooltipData(
           getTooltipColor: (group) => theme.colorScheme.tertiaryContainer,
           tooltipBorderRadius: BorderRadius.circular(8),

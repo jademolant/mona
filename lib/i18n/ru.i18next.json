@@ -389,5 +389,8 @@
   "levelsWidgetTitle": "Уровни эстрадиола",
   "levelsWidgetDescription": "Показывает ваш расчётный уровень эстрадиола около текущего момента",
   "levelsWidgetPreviewSample": "Сейчас 182 pg/mL",
-  "chartFutureIntake": "(будущий приём)"
+  "chartFutureIntake": "(будущий приём)",
+  "bloodTestSimulated": "Расчётный",
+  "bloodTestMissingIntakes": "Не учитывается в калибровке: нет предыдущих приёмов",
+  "bloodTestNotExact": "Не учитывается в калибровке: значение неточное"
 }

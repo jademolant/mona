@@ -716,6 +716,14 @@ class TranslationsUk extends Translations
   @override
   String get chartFutureIntake => '(майбутній прийом)';
   @override
+  String get bloodTestSimulated => 'Розрахунковий';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Не враховується в калібруванні: немає попередніх прийомів';
+  @override
+  String get bloodTestNotExact =>
+      'Не враховується в калібруванні: значення неточне';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
         count,
@@ -1296,6 +1304,10 @@ extension on TranslationsUk {
         'Показує ваш розрахунковий рівень естрадіолу близько поточного моменту',
       'levelsWidgetPreviewSample' => 'Зараз 182 pg/mL',
       'chartFutureIntake' => '(майбутній прийом)',
+      'bloodTestSimulated' => 'Розрахунковий',
+      'bloodTestMissingIntakes' =>
+        'Не враховується в калібруванні: немає попередніх прийомів',
+      'bloodTestNotExact' => 'Не враховується в калібруванні: значення неточне',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
             count,

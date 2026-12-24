@@ -349,5 +349,8 @@
   "levelsWidgetTitle": "د استرادیول کچې",
   "levelsWidgetDescription": "د اوس شاوخوا ستاسو د استرادیول اټکلي کچه ښیي",
   "levelsWidgetPreviewSample": "اوس 182 pg/mL",
-  "chartFutureIntake": "(راتلونکی دوز)"
+  "chartFutureIntake": "(راتلونکی دوز)",
+  "bloodTestSimulated": "شبیه‌سازي شوی",
+  "bloodTestMissingIntakes": "د کالیبریشن لپاره نه کارېږي: مخکیني دوزونه ثبت شوي نه دي",
+  "bloodTestNotExact": "د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده"
 }

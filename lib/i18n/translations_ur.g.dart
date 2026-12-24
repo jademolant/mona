@@ -732,6 +732,14 @@ class TranslationsUr extends Translations
   @override
   String get chartFutureIntake => '(آئندہ خوراک)';
   @override
+  String get bloodTestSimulated => 'تخمینی';
+  @override
+  String get bloodTestMissingIntakes =>
+      'کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں';
+  @override
+  String get bloodTestNotExact =>
+      'کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
         count,
@@ -1271,6 +1279,10 @@ extension on TranslationsUr {
         'اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے',
       'levelsWidgetPreviewSample' => 'ابھی 182 pg/mL',
       'chartFutureIntake' => '(آئندہ خوراک)',
+      'bloodTestSimulated' => 'تخمینی',
+      'bloodTestMissingIntakes' =>
+        'کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں',
+      'bloodTestNotExact' => 'کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
             count,

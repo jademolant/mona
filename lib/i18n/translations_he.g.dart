@@ -720,6 +720,12 @@ class TranslationsHe extends Translations
   @override
   String get chartFutureIntake => '(נטילה עתידית)';
   @override
+  String get bloodTestSimulated => 'מדומה';
+  @override
+  String get bloodTestMissingIntakes => 'לא משמש לכיול: חסרות נטילות קודמות';
+  @override
+  String get bloodTestNotExact => 'לא משמש לכיול: הרמה אינה מדויקת';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
         count,
@@ -1271,6 +1277,9 @@ extension on TranslationsHe {
         'הצגת רמת האסטרדיול המשוערת שלך סביב הרגע הנוכחי',
       'levelsWidgetPreviewSample' => 'עכשיו 182 pg/mL',
       'chartFutureIntake' => '(נטילה עתידית)',
+      'bloodTestSimulated' => 'מדומה',
+      'bloodTestMissingIntakes' => 'לא משמש לכיול: חסרות נטילות קודמות',
+      'bloodTestNotExact' => 'לא משמש לכיול: הרמה אינה מדויקת',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
             count,

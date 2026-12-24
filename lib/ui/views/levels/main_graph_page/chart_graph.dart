@@ -130,7 +130,12 @@ class _MainGraphState extends State<MainGraph> {
 
     final intakes = medicationIntakeProvider.intakes;
     List<BloodTest> bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
-    final factor = calculateFactor(bloodTests, intakes, doCalibration);
+    final factor = calculateFactor(
+      bloodTests,
+      intakes,
+      doCalibration,
+      switchedOff: preferencesProvider.disabledBloodTestIds,
+    );
     // After the next injection, the levels are a forecast that counts it in.
     final slots = SlotsBuilder(
       medicationIntakeProvider,

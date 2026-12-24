@@ -343,5 +343,8 @@
   "levelsWidgetTitle": "ระดับเอสตราไดออล",
   "levelsWidgetDescription": "แสดงระดับเอสตราไดออลโดยประมาณของคุณในช่วงเวลาปัจจุบัน",
   "levelsWidgetPreviewSample": "ตอนนี้ 182 pg/mL",
-  "chartFutureIntake": "(การใช้ยาครั้งถัดไป)"
+  "chartFutureIntake": "(การใช้ยาครั้งถัดไป)",
+  "bloodTestSimulated": "ค่าจำลอง",
+  "bloodTestMissingIntakes": "ไม่ใช้ปรับเทียบ: ไม่มีบันทึกการใช้ยาก่อนหน้า",
+  "bloodTestNotExact": "ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน"
 }

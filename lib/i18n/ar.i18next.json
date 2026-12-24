@@ -466,5 +466,8 @@
   "levelsWidgetTitle": "مستويات الإستراديول",
   "levelsWidgetDescription": "يعرض مستوى الإستراديول التقديري لديك حول الوقت الحالي",
   "levelsWidgetPreviewSample": "الآن 182 pg/mL",
-  "chartFutureIntake": "(جرعة قادمة)"
+  "chartFutureIntake": "(جرعة قادمة)",
+  "bloodTestSimulated": "المُحاكى",
+  "bloodTestMissingIntakes": "لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة",
+  "bloodTestNotExact": "لا يُستخدم للمعايرة: المستوى غير دقيق"
 }

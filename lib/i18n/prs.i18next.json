@@ -351,5 +351,8 @@
   "levelsWidgetTitle": "سطح استرادیول",
   "levelsWidgetDescription": "سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد",
   "levelsWidgetPreviewSample": "اکنون 182 pg/mL",
-  "chartFutureIntake": "(نوبت آینده)"
+  "chartFutureIntake": "(نوبت آینده)",
+  "bloodTestSimulated": "شبیه‌سازی‌شده",
+  "bloodTestMissingIntakes": "برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند",
+  "bloodTestNotExact": "برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست"
 }

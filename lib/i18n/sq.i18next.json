@@ -363,5 +363,8 @@
   "levelsWidgetTitle": "Nivelet e estradiolit",
   "levelsWidgetDescription": "Shfaq nivelin tuaj të vlerësuar të estradiolit rreth këtij çasti",
   "levelsWidgetPreviewSample": "Tani 182 pg/mL",
-  "chartFutureIntake": "(marrje e ardhshme)"
+  "chartFutureIntake": "(marrje e ardhshme)",
+  "bloodTestSimulated": "I simuluar",
+  "bloodTestMissingIntakes": "Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme",
+  "bloodTestNotExact": "Nuk përdoret për kalibrim: niveli nuk është i saktë"
 }

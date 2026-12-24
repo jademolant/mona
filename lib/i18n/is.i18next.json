@@ -363,5 +363,8 @@
   "levelsWidgetTitle": "Estradíólstig",
   "levelsWidgetDescription": "Sýnir áætlað estradíólstig þitt í kringum núverandi tíma",
   "levelsWidgetPreviewSample": "Núna 182 pg/mL",
-  "chartFutureIntake": "(væntanleg inntaka)"
+  "chartFutureIntake": "(væntanleg inntaka)",
+  "bloodTestSimulated": "Hermt",
+  "bloodTestMissingIntakes": "Ekki notað við kvörðun: fyrri inntökur vantar",
+  "bloodTestNotExact": "Ekki notað við kvörðun: gildið er ekki nákvæmt"
 }

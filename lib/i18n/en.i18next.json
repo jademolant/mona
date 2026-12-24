@@ -366,5 +366,8 @@
   "levelsWidgetTitle": "Estradiol levels",
   "levelsWidgetDescription": "Show your estimated estradiol level around now",
   "levelsWidgetPreviewSample": "Now 182 pg/mL",
-  "chartFutureIntake": "(future intake)"
+  "chartFutureIntake": "(future intake)",
+  "bloodTestSimulated": "Simulated",
+  "bloodTestMissingIntakes": "Not used to calibrate: earlier intakes are missing",
+  "bloodTestNotExact": "Not used to calibrate: the level is not exact"
 }

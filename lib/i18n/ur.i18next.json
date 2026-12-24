@@ -366,5 +366,8 @@
   "levelsWidgetTitle": "ایسٹراڈیول کی سطحیں",
   "levelsWidgetDescription": "اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے",
   "levelsWidgetPreviewSample": "ابھی 182 pg/mL",
-  "chartFutureIntake": "(آئندہ خوراک)"
+  "chartFutureIntake": "(آئندہ خوراک)",
+  "bloodTestSimulated": "تخمینی",
+  "bloodTestMissingIntakes": "کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں",
+  "bloodTestNotExact": "کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں"
 }

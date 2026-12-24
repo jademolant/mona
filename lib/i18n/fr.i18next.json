@@ -391,5 +391,8 @@
   "levelsWidgetTitle": "Taux d'estradiol",
   "levelsWidgetDescription": "Affiche votre taux d'estradiol estimé autour de maintenant",
   "levelsWidgetPreviewSample": "Maintenant 182 pg/mL",
-  "chartFutureIntake": "(prise à venir)"
+  "chartFutureIntake": "(prise à venir)",
+  "bloodTestSimulated": "Simulé",
+  "bloodTestMissingIntakes": "Non utilisé pour calibrer : il manque des prises antérieures",
+  "bloodTestNotExact": "Non utilisé pour calibrer : le taux n’est pas exact"
 }

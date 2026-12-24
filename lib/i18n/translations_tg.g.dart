@@ -694,6 +694,14 @@ class TranslationsTg extends Translations
   @override
   String get chartFutureIntake => '(қабули оянда)';
   @override
+  String get bloodTestSimulated => 'Ҳисобшуда';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Барои калибровка истифода намешавад: қабулҳои пешина сабт нашудаанд';
+  @override
+  String get bloodTestNotExact =>
+      'Барои калибровка истифода намешавад: сатҳ дақиқ нест';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tg'))(
         count,
@@ -1210,6 +1218,11 @@ extension on TranslationsTg {
         'Сатҳи тахминии эстрадиоли шуморо дар атрофи ҳозир нишон медиҳад',
       'levelsWidgetPreviewSample' => 'Ҳозир 182 pg/mL',
       'chartFutureIntake' => '(қабули оянда)',
+      'bloodTestSimulated' => 'Ҳисобшуда',
+      'bloodTestMissingIntakes' =>
+        'Барои калибровка истифода намешавад: қабулҳои пешина сабт нашудаанд',
+      'bloodTestNotExact' =>
+        'Барои калибровка истифода намешавад: сатҳ дақиқ нест',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tg'))(
             count,

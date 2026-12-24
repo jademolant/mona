@@ -388,5 +388,8 @@
   "levelsWidgetTitle": "Hodnoty estradiolu",
   "levelsWidgetDescription": "Zobrazí tvoju odhadovanú hodnotu estradiolu okolo aktuálneho času",
   "levelsWidgetPreviewSample": "Teraz 182 pg/mL",
-  "chartFutureIntake": "(budúca dávka)"
+  "chartFutureIntake": "(budúca dávka)",
+  "bloodTestSimulated": "Simulované",
+  "bloodTestMissingIntakes": "Nepoužíva sa na kalibráciu: chýbajú predchádzajúce dávky",
+  "bloodTestNotExact": "Nepoužíva sa na kalibráciu: hodnota nie je presná"
 }

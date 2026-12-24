@@ -734,6 +734,14 @@ class TranslationsDe extends Translations
   @override
   String get chartFutureIntake => '(künftige Einnahme)';
   @override
+  String get bloodTestSimulated => 'Simuliert';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Nicht zur Kalibrierung genutzt: frühere Einnahmen fehlen';
+  @override
+  String get bloodTestNotExact =>
+      'Nicht zur Kalibrierung genutzt: Der Wert ist nicht exakt';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1275,6 +1283,11 @@ extension on TranslationsDe {
         'Zeigt deinen geschätzten Östradiolspiegel rund um den jetzigen Zeitpunkt',
       'levelsWidgetPreviewSample' => 'Jetzt 182 pg/mL',
       'chartFutureIntake' => '(künftige Einnahme)',
+      'bloodTestSimulated' => 'Simuliert',
+      'bloodTestMissingIntakes' =>
+        'Nicht zur Kalibrierung genutzt: frühere Einnahmen fehlen',
+      'bloodTestNotExact' =>
+        'Nicht zur Kalibrierung genutzt: Der Wert ist nicht exakt',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,

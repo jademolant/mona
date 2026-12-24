@@ -695,6 +695,14 @@ class TranslationsEu extends Translations
   @override
   String get chartFutureIntake => '(etorkizuneko hartzea)';
   @override
+  String get bloodTestSimulated => 'Simulatua';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Ez da kalibratzeko erabiltzen: aurreko hartzeak falta dira';
+  @override
+  String get bloodTestNotExact =>
+      'Ez da kalibratzeko erabiltzen: maila ez da zehatza';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('eu'))(
         count,
@@ -1209,6 +1217,11 @@ extension on TranslationsEu {
         'Erakutsi zure estradiol-maila estimatua une honen inguruan',
       'levelsWidgetPreviewSample' => 'Orain 182 pg/mL',
       'chartFutureIntake' => '(etorkizuneko hartzea)',
+      'bloodTestSimulated' => 'Simulatua',
+      'bloodTestMissingIntakes' =>
+        'Ez da kalibratzeko erabiltzen: aurreko hartzeak falta dira',
+      'bloodTestNotExact' =>
+        'Ez da kalibratzeko erabiltzen: maila ez da zehatza',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('eu'))(
             count,

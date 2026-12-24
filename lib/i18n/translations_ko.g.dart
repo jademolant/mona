@@ -704,6 +704,12 @@ class TranslationsKo extends Translations
   @override
   String get chartFutureIntake => '(예정된 투여)';
   @override
+  String get bloodTestSimulated => '시뮬레이션';
+  @override
+  String get bloodTestMissingIntakes => '보정에 사용 안 함: 이전 투여 기록이 없습니다';
+  @override
+  String get bloodTestNotExact => '보정에 사용 안 함: 정확한 수치가 아닙니다';
+  @override
   String schedulesCreated({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
         count,
@@ -1197,6 +1203,9 @@ extension on TranslationsKo {
       'levelsWidgetDescription' => '현재 시점 전후의 예상 에스트라디올 수치를 보여 줍니다',
       'levelsWidgetPreviewSample' => '지금 182 pg/mL',
       'chartFutureIntake' => '(예정된 투여)',
+      'bloodTestSimulated' => '시뮬레이션',
+      'bloodTestMissingIntakes' => '보정에 사용 안 함: 이전 투여 기록이 없습니다',
+      'bloodTestNotExact' => '보정에 사용 안 함: 정확한 수치가 아닙니다',
       'schedulesCreated' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
             count,

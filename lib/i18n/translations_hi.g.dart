@@ -720,6 +720,14 @@ class TranslationsHi extends Translations
   @override
   String get chartFutureIntake => '(आगामी खुराक)';
   @override
+  String get bloodTestSimulated => 'अनुमानित';
+  @override
+  String get bloodTestMissingIntakes =>
+      'कैलिब्रेशन में उपयोग नहीं: पिछली खुराकें दर्ज नहीं हैं';
+  @override
+  String get bloodTestNotExact =>
+      'कैलिब्रेशन में उपयोग नहीं: स्तर सटीक नहीं है';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(
         count,
@@ -1252,6 +1260,10 @@ extension on TranslationsHi {
         'इस समय के आसपास आपका अनुमानित एस्ट्राडियोल स्तर दिखाता है',
       'levelsWidgetPreviewSample' => 'अभी 182 pg/mL',
       'chartFutureIntake' => '(आगामी खुराक)',
+      'bloodTestSimulated' => 'अनुमानित',
+      'bloodTestMissingIntakes' =>
+        'कैलिब्रेशन में उपयोग नहीं: पिछली खुराकें दर्ज नहीं हैं',
+      'bloodTestNotExact' => 'कैलिब्रेशन में उपयोग नहीं: स्तर सटीक नहीं है',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(
             count,

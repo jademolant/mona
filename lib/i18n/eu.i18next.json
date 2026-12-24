@@ -349,5 +349,8 @@
   "levelsWidgetTitle": "Estradiol-mailak",
   "levelsWidgetDescription": "Erakutsi zure estradiol-maila estimatua une honen inguruan",
   "levelsWidgetPreviewSample": "Orain 182 pg/mL",
-  "chartFutureIntake": "(etorkizuneko hartzea)"
+  "chartFutureIntake": "(etorkizuneko hartzea)",
+  "bloodTestSimulated": "Simulatua",
+  "bloodTestMissingIntakes": "Ez da kalibratzeko erabiltzen: aurreko hartzeak falta dira",
+  "bloodTestNotExact": "Ez da kalibratzeko erabiltzen: maila ez da zehatza"
 }

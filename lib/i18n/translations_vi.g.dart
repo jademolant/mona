@@ -691,6 +691,14 @@ class TranslationsVi extends Translations
   @override
   String get chartFutureIntake => '(liều sắp tới)';
   @override
+  String get bloodTestSimulated => 'Mô phỏng';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Không dùng để hiệu chuẩn: thiếu các liều trước đó';
+  @override
+  String get bloodTestNotExact =>
+      'Không dùng để hiệu chuẩn: nồng độ không chính xác';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
         count,
@@ -1178,6 +1186,11 @@ extension on TranslationsVi {
         'Hiển thị nồng độ estradiol ước tính của bạn quanh thời điểm hiện tại',
       'levelsWidgetPreviewSample' => 'Hiện tại 182 pg/mL',
       'chartFutureIntake' => '(liều sắp tới)',
+      'bloodTestSimulated' => 'Mô phỏng',
+      'bloodTestMissingIntakes' =>
+        'Không dùng để hiệu chuẩn: thiếu các liều trước đó',
+      'bloodTestNotExact' =>
+        'Không dùng để hiệu chuẩn: nồng độ không chính xác',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
             count,

@@ -699,6 +699,14 @@ class TranslationsKmr extends Translations
   @override
   String get chartFutureIntake => '(wergirtina pêşerojê)';
   @override
+  String get bloodTestSimulated => 'Simulekirî';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Ji bo kalîbrasyonê nayê bikaranîn: wergirtinên berê kêm in';
+  @override
+  String get bloodTestNotExact =>
+      'Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kmr'))(
         count,
@@ -1216,6 +1224,10 @@ extension on TranslationsKmr {
         'Asta estradiola te ya texmînkirî li dora niha nîşan dide',
       'levelsWidgetPreviewSample' => 'Niha 182 pg/mL',
       'chartFutureIntake' => '(wergirtina pêşerojê)',
+      'bloodTestSimulated' => 'Simulekirî',
+      'bloodTestMissingIntakes' =>
+        'Ji bo kalîbrasyonê nayê bikaranîn: wergirtinên berê kêm in',
+      'bloodTestNotExact' => 'Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kmr'))(
             count,

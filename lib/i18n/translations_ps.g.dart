@@ -691,6 +691,14 @@ class TranslationsPs extends Translations
   @override
   String get chartFutureIntake => '(راتلونکی دوز)';
   @override
+  String get bloodTestSimulated => 'شبیه‌سازي شوی';
+  @override
+  String get bloodTestMissingIntakes =>
+      'د کالیبریشن لپاره نه کارېږي: مخکیني دوزونه ثبت شوي نه دي';
+  @override
+  String get bloodTestNotExact =>
+      'د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ps'))(
         count,
@@ -1204,6 +1212,10 @@ extension on TranslationsPs {
         'د اوس شاوخوا ستاسو د استرادیول اټکلي کچه ښیي',
       'levelsWidgetPreviewSample' => 'اوس 182 pg/mL',
       'chartFutureIntake' => '(راتلونکی دوز)',
+      'bloodTestSimulated' => 'شبیه‌سازي شوی',
+      'bloodTestMissingIntakes' =>
+        'د کالیبریشن لپاره نه کارېږي: مخکیني دوزونه ثبت شوي نه دي',
+      'bloodTestNotExact' => 'د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ps'))(
             count,

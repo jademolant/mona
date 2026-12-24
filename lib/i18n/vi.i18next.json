@@ -327,5 +327,8 @@
   "levelsWidgetTitle": "Nồng độ estradiol",
   "levelsWidgetDescription": "Hiển thị nồng độ estradiol ước tính của bạn quanh thời điểm hiện tại",
   "levelsWidgetPreviewSample": "Hiện tại 182 pg/mL",
-  "chartFutureIntake": "(liều sắp tới)"
+  "chartFutureIntake": "(liều sắp tới)",
+  "bloodTestSimulated": "Mô phỏng",
+  "bloodTestMissingIntakes": "Không dùng để hiệu chuẩn: thiếu các liều trước đó",
+  "bloodTestNotExact": "Không dùng để hiệu chuẩn: nồng độ không chính xác"
 }

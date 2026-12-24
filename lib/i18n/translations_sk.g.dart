@@ -721,6 +721,14 @@ class TranslationsSk extends Translations
   @override
   String get chartFutureIntake => '(budúca dávka)';
   @override
+  String get bloodTestSimulated => 'Simulované';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Nepoužíva sa na kalibráciu: chýbajú predchádzajúce dávky';
+  @override
+  String get bloodTestNotExact =>
+      'Nepoužíva sa na kalibráciu: hodnota nie je presná';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
         count,
@@ -1279,6 +1287,11 @@ extension on TranslationsSk {
         'Zobrazí tvoju odhadovanú hodnotu estradiolu okolo aktuálneho času',
       'levelsWidgetPreviewSample' => 'Teraz 182 pg/mL',
       'chartFutureIntake' => '(budúca dávka)',
+      'bloodTestSimulated' => 'Simulované',
+      'bloodTestMissingIntakes' =>
+        'Nepoužíva sa na kalibráciu: chýbajú predchádzajúce dávky',
+      'bloodTestNotExact' =>
+        'Nepoužíva sa na kalibráciu: hodnota nie je presná',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
             count,

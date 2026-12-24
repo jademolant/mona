@@ -723,6 +723,14 @@ class TranslationsHu extends Translations
   @override
   String get chartFutureIntake => '(jövőbeli bevétel)';
   @override
+  String get bloodTestSimulated => 'Szimulált';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Nem használt a kalibráláshoz: hiányoznak a korábbi bevételek';
+  @override
+  String get bloodTestNotExact =>
+      'Nem használt a kalibráláshoz: az érték nem pontos';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
         count,
@@ -1258,6 +1266,11 @@ extension on TranslationsHu {
         'Megmutatja a becsült ösztradiol szintedet a jelenlegi időpont körül',
       'levelsWidgetPreviewSample' => 'Most 182 pg/mL',
       'chartFutureIntake' => '(jövőbeli bevétel)',
+      'bloodTestSimulated' => 'Szimulált',
+      'bloodTestMissingIntakes' =>
+        'Nem használt a kalibráláshoz: hiányoznak a korábbi bevételek',
+      'bloodTestNotExact' =>
+        'Nem használt a kalibráláshoz: az érték nem pontos',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
             count,

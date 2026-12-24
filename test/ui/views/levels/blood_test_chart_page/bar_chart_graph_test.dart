@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -31,5 +32,29 @@ void main() {
 
     // Assert
     expect(item!.text, '≤\u00A05.0\npg/mL');
+  });
+
+  testWidgets('tapping a bar says which one it is', (tester) async {
+    // Arrange
+    int? tapped;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: BarChartGraph(
+          spots: const [FlSpot(0, 200), FlSpot(1, 200)],
+          comparisons: const [ValueComparison.equal, ValueComparison.equal],
+          labels: const ['May 1', 'May 4'],
+          unit: 'pg/mL',
+          onBarTap: (index) => tapped = index,
+        ),
+      ),
+    ));
+    final chart = tester.getRect(find.byType(BarChart));
+
+    // Act: the middle of the second bar, 18 wide after a gap of 12.
+    await tester.tapAt(Offset(chart.left + 39, chart.center.dy));
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(tapped, 1);
   });
 }

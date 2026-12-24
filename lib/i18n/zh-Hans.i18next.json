@@ -338,5 +338,8 @@
   "levelsWidgetTitle": "雌二醇数值",
   "levelsWidgetDescription": "显示你当前时间前后的预估雌二醇数值",
   "levelsWidgetPreviewSample": "现在 182 pg/mL",
-  "chartFutureIntake": "(未来用药)"
+  "chartFutureIntake": "(未来用药)",
+  "bloodTestSimulated": "模拟值",
+  "bloodTestMissingIntakes": "未用于校准：缺少之前的用药记录",
+  "bloodTestNotExact": "未用于校准：数值不精确"
 }

@@ -349,5 +349,8 @@
   "levelsWidgetTitle": "Сатҳҳои эстрадиол",
   "levelsWidgetDescription": "Сатҳи тахминии эстрадиоли шуморо дар атрофи ҳозир нишон медиҳад",
   "levelsWidgetPreviewSample": "Ҳозир 182 pg/mL",
-  "chartFutureIntake": "(қабули оянда)"
+  "chartFutureIntake": "(қабули оянда)",
+  "bloodTestSimulated": "Ҳисобшуда",
+  "bloodTestMissingIntakes": "Барои калибровка истифода намешавад: қабулҳои пешина сабт нашудаанд",
+  "bloodTestNotExact": "Барои калибровка истифода намешавад: сатҳ дақиқ нест"
 }

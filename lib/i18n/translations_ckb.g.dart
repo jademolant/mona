@@ -697,6 +697,13 @@ class TranslationsCkb extends Translations
   @override
   String get chartFutureIntake => '(ژەمی داهاتوو)';
   @override
+  String get bloodTestSimulated => 'هاوشێوەکراو';
+  @override
+  String get bloodTestMissingIntakes =>
+      'بۆ ڕێکخستن بەکارناهێنرێت: ژەمەکانی پێشوو تۆمار نەکراون';
+  @override
+  String get bloodTestNotExact => 'بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ckb'))(
         count,
@@ -1211,6 +1218,10 @@ extension on TranslationsCkb {
         'ئاستی خەمڵێنراوی ئێسترادیۆلت لە دەوروبەری ئێستادا پیشان دەدات',
       'levelsWidgetPreviewSample' => 'ئێستا 182 pg/mL',
       'chartFutureIntake' => '(ژەمی داهاتوو)',
+      'bloodTestSimulated' => 'هاوشێوەکراو',
+      'bloodTestMissingIntakes' =>
+        'بۆ ڕێکخستن بەکارناهێنرێت: ژەمەکانی پێشوو تۆمار نەکراون',
+      'bloodTestNotExact' => 'بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ckb'))(
             count,

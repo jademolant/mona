@@ -364,5 +364,8 @@
   "levelsWidgetTitle": "Ösztradiol szintek",
   "levelsWidgetDescription": "Megmutatja a becsült ösztradiol szintedet a jelenlegi időpont körül",
   "levelsWidgetPreviewSample": "Most 182 pg/mL",
-  "chartFutureIntake": "(jövőbeli bevétel)"
+  "chartFutureIntake": "(jövőbeli bevétel)",
+  "bloodTestSimulated": "Szimulált",
+  "bloodTestMissingIntakes": "Nem használt a kalibráláshoz: hiányoznak a korábbi bevételek",
+  "bloodTestNotExact": "Nem használt a kalibráláshoz: az érték nem pontos"
 }

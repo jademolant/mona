@@ -303,5 +303,8 @@
   "levelsWidgetTitle": "nanpa pi misikeke Estradiol",
   "levelsWidgetDescription": "o pana lukin e nanpa pi misikeke Estradiol sina lon poka pi tenpo ni",
   "levelsWidgetPreviewSample": "tenpo ni la 182 pg/mL",
-  "chartFutureIntake": "(pali pi tenpo kama)"
+  "chartFutureIntake": "(pali pi tenpo kama)",
+  "bloodTestSimulated": "nanpa pi ilo nanpa",
+  "bloodTestMissingIntakes": "ilo li kepeken ala ni: pali pi tenpo pini li lon ala",
+  "bloodTestNotExact": "ilo li kepeken ala ni: nanpa li pona ala"
 }

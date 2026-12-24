@@ -724,6 +724,14 @@ class TranslationsSq extends Translations
   @override
   String get chartFutureIntake => '(marrje e ardhshme)';
   @override
+  String get bloodTestSimulated => 'I simuluar';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme';
+  @override
+  String get bloodTestNotExact =>
+      'Nuk përdoret për kalibrim: niveli nuk është i saktë';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
         count,
@@ -1260,6 +1268,11 @@ extension on TranslationsSq {
         'Shfaq nivelin tuaj të vlerësuar të estradiolit rreth këtij çasti',
       'levelsWidgetPreviewSample' => 'Tani 182 pg/mL',
       'chartFutureIntake' => '(marrje e ardhshme)',
+      'bloodTestSimulated' => 'I simuluar',
+      'bloodTestMissingIntakes' =>
+        'Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme',
+      'bloodTestNotExact' =>
+        'Nuk përdoret për kalibrim: niveli nuk është i saktë',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
             count,

@@ -325,5 +325,8 @@
   "levelsWidgetTitle": "Kadar estradiol",
   "levelsWidgetDescription": "Tampilkan perkiraan kadar estradiol Anda di sekitar saat ini",
   "levelsWidgetPreviewSample": "Sekarang 182 pg/mL",
-  "chartFutureIntake": "(asupan mendatang)"
+  "chartFutureIntake": "(asupan mendatang)",
+  "bloodTestSimulated": "Simulasi",
+  "bloodTestMissingIntakes": "Tidak dipakai untuk kalibrasi: asupan sebelumnya belum dicatat",
+  "bloodTestNotExact": "Tidak dipakai untuk kalibrasi: kadarnya tidak pasti"
 }

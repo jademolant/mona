@@ -717,6 +717,13 @@ class TranslationsTh extends Translations
   @override
   String get chartFutureIntake => '(การใช้ยาครั้งถัดไป)';
   @override
+  String get bloodTestSimulated => 'ค่าจำลอง';
+  @override
+  String get bloodTestMissingIntakes =>
+      'ไม่ใช้ปรับเทียบ: ไม่มีบันทึกการใช้ยาก่อนหน้า';
+  @override
+  String get bloodTestNotExact => 'ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
         count,
@@ -1221,6 +1228,10 @@ extension on TranslationsTh {
         'แสดงระดับเอสตราไดออลโดยประมาณของคุณในช่วงเวลาปัจจุบัน',
       'levelsWidgetPreviewSample' => 'ตอนนี้ 182 pg/mL',
       'chartFutureIntake' => '(การใช้ยาครั้งถัดไป)',
+      'bloodTestSimulated' => 'ค่าจำลอง',
+      'bloodTestMissingIntakes' =>
+        'ไม่ใช้ปรับเทียบ: ไม่มีบันทึกการใช้ยาก่อนหน้า',
+      'bloodTestNotExact' => 'ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
             count,

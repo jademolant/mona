@@ -701,6 +701,14 @@ class TranslationsPrs extends Translations
   @override
   String get chartFutureIntake => '(نوبت آینده)';
   @override
+  String get bloodTestSimulated => 'شبیه‌سازی‌شده';
+  @override
+  String get bloodTestMissingIntakes =>
+      'برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند';
+  @override
+  String get bloodTestNotExact =>
+      'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('prs'))(
         count,
@@ -1218,6 +1226,11 @@ extension on TranslationsPrs {
         'سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد',
       'levelsWidgetPreviewSample' => 'اکنون 182 pg/mL',
       'chartFutureIntake' => '(نوبت آینده)',
+      'bloodTestSimulated' => 'شبیه‌سازی‌شده',
+      'bloodTestMissingIntakes' =>
+        'برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند',
+      'bloodTestNotExact' =>
+        'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('prs'))(
             count,

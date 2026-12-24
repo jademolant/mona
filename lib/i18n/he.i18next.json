@@ -391,5 +391,8 @@
   "levelsWidgetTitle": "רמות אסטרדיול",
   "levelsWidgetDescription": "הצגת רמת האסטרדיול המשוערת שלך סביב הרגע הנוכחי",
   "levelsWidgetPreviewSample": "עכשיו 182 pg/mL",
-  "chartFutureIntake": "(נטילה עתידית)"
+  "chartFutureIntake": "(נטילה עתידית)",
+  "bloodTestSimulated": "מדומה",
+  "bloodTestMissingIntakes": "לא משמש לכיול: חסרות נטילות קודמות",
+  "bloodTestNotExact": "לא משמש לכיול: הרמה אינה מדויקת"
 }

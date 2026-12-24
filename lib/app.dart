@@ -54,6 +54,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   NotificationPayload? _pendingLaunchTap;
   late MedicationScheduleProvider _medicationScheduleProvider;
   late MedicationIntakeProvider _medicationIntakeProvider;
+  late BloodTestProvider _bloodTestProvider;
   late PreferencesService _preferencesService;
   late LocaleProvider _localeProvider;
   late NotificationScheduler _notificationScheduler;
@@ -73,6 +74,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       if (!mounted) return;
       _medicationScheduleProvider = context.read<MedicationScheduleProvider>();
       _medicationIntakeProvider = context.read<MedicationIntakeProvider>();
+      _bloodTestProvider = context.read<BloodTestProvider>();
       _preferencesService = context.read<PreferencesService>();
       _localeProvider = context.read<LocaleProvider>();
       _notificationScheduler = NotificationScheduler(
@@ -89,6 +91,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
 
       _medicationIntakeProvider.addListener(_regenerateHomeWidget);
       _medicationScheduleProvider.addListener(_regenerateHomeWidget);
+      _bloodTestProvider.addListener(_regenerateHomeWidget);
       _localeProvider.addListener(_regenerateHomeWidget);
       _preferencesService.addListener(_regenerateHomeWidget);
       _regenerateHomeWidget();
@@ -114,6 +117,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _preferencesService.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
       _medicationScheduleProvider.removeListener(_regenerateHomeWidget);
+      _bloodTestProvider.removeListener(_regenerateHomeWidget);
       _localeProvider.removeListener(_regenerateHomeWidget);
       _preferencesService.removeListener(_regenerateHomeWidget);
       _medicationScheduleProvider.removeListener(_routeLaunchTap);
@@ -143,16 +147,16 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   String _levelsForHomeWidget() {
     final preferences = _preferencesService;
     final intakes = _medicationIntakeProvider.intakes;
-    final bloodTests = context.read<BloodTestProvider>();
     final unit = preferences.estradiolUnit;
     final slots = SlotsBuilder(
       _medicationIntakeProvider,
       _medicationScheduleProvider,
     ).intakeSlots();
     final factor = calculateFactor(
-      bloodTests.estradiolTestsSortedDesc,
+      _bloodTestProvider.estradiolTestsSortedDesc,
       intakes,
       preferences.calibrationEnabled,
+      switchedOff: preferences.disabledBloodTestIds,
     );
 
     return levelsWidgetData(

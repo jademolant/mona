@@ -721,6 +721,13 @@ class TranslationsAr extends Translations
   @override
   String get chartFutureIntake => '(جرعة قادمة)';
   @override
+  String get bloodTestSimulated => 'المُحاكى';
+  @override
+  String get bloodTestMissingIntakes =>
+      'لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة';
+  @override
+  String get bloodTestNotExact => 'لا يُستخدم للمعايرة: المستوى غير دقيق';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
         count,
@@ -1351,6 +1358,10 @@ extension on TranslationsAr {
         'يعرض مستوى الإستراديول التقديري لديك حول الوقت الحالي',
       'levelsWidgetPreviewSample' => 'الآن 182 pg/mL',
       'chartFutureIntake' => '(جرعة قادمة)',
+      'bloodTestSimulated' => 'المُحاكى',
+      'bloodTestMissingIntakes' =>
+        'لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة',
+      'bloodTestNotExact' => 'لا يُستخدم للمعايرة: المستوى غير دقيق',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
             count,

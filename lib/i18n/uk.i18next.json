@@ -387,5 +387,8 @@
   "levelsWidgetTitle": "Рівні естрадіолу",
   "levelsWidgetDescription": "Показує ваш розрахунковий рівень естрадіолу близько поточного моменту",
   "levelsWidgetPreviewSample": "Зараз 182 pg/mL",
-  "chartFutureIntake": "(майбутній прийом)"
+  "chartFutureIntake": "(майбутній прийом)",
+  "bloodTestSimulated": "Розрахунковий",
+  "bloodTestMissingIntakes": "Не враховується в калібруванні: немає попередніх прийомів",
+  "bloodTestNotExact": "Не враховується в калібруванні: значення неточне"
 }

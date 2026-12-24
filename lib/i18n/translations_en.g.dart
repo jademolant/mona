@@ -1037,6 +1037,17 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: '(future intake)'
   String get chartFutureIntake => '(future intake)';
 
+  /// en: 'Simulated'
+  String get bloodTestSimulated => 'Simulated';
+
+  /// en: 'Not used to calibrate: earlier intakes are missing'
+  String get bloodTestMissingIntakes =>
+      'Not used to calibrate: earlier intakes are missing';
+
+  /// en: 'Not used to calibrate: the level is not exact'
+  String get bloodTestNotExact =>
+      'Not used to calibrate: the level is not exact';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1595,6 +1606,10 @@ extension on Translations {
         'Show your estimated estradiol level around now',
       'levelsWidgetPreviewSample' => 'Now 182 pg/mL',
       'chartFutureIntake' => '(future intake)',
+      'bloodTestSimulated' => 'Simulated',
+      'bloodTestMissingIntakes' =>
+        'Not used to calibrate: earlier intakes are missing',
+      'bloodTestNotExact' => 'Not used to calibrate: the level is not exact',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

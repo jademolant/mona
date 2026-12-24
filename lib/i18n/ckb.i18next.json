@@ -351,5 +351,8 @@
   "levelsWidgetTitle": "ئاستەکانی ئێسترادیۆل",
   "levelsWidgetDescription": "ئاستی خەمڵێنراوی ئێسترادیۆلت لە دەوروبەری ئێستادا پیشان دەدات",
   "levelsWidgetPreviewSample": "ئێستا 182 pg/mL",
-  "chartFutureIntake": "(ژەمی داهاتوو)"
+  "chartFutureIntake": "(ژەمی داهاتوو)",
+  "bloodTestSimulated": "هاوشێوەکراو",
+  "bloodTestMissingIntakes": "بۆ ڕێکخستن بەکارناهێنرێت: ژەمەکانی پێشوو تۆمار نەکراون",
+  "bloodTestNotExact": "بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە"
 }

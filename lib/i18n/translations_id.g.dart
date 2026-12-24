@@ -692,6 +692,14 @@ class TranslationsId extends Translations
   @override
   String get chartFutureIntake => '(asupan mendatang)';
   @override
+  String get bloodTestSimulated => 'Simulasi';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Tidak dipakai untuk kalibrasi: asupan sebelumnya belum dicatat';
+  @override
+  String get bloodTestNotExact =>
+      'Tidak dipakai untuk kalibrasi: kadarnya tidak pasti';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(
         count,
@@ -1177,6 +1185,11 @@ extension on TranslationsId {
         'Tampilkan perkiraan kadar estradiol Anda di sekitar saat ini',
       'levelsWidgetPreviewSample' => 'Sekarang 182 pg/mL',
       'chartFutureIntake' => '(asupan mendatang)',
+      'bloodTestSimulated' => 'Simulasi',
+      'bloodTestMissingIntakes' =>
+        'Tidak dipakai untuk kalibrasi: asupan sebelumnya belum dicatat',
+      'bloodTestNotExact' =>
+        'Tidak dipakai untuk kalibrasi: kadarnya tidak pasti',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(
             count,

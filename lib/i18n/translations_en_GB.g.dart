@@ -722,6 +722,14 @@ class TranslationsEnGb extends Translations
   @override
   String get chartFutureIntake => '(future intake)';
   @override
+  String get bloodTestSimulated => 'Simulated';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Not used to calibrate: earlier intakes are missing';
+  @override
+  String get bloodTestNotExact =>
+      'Not used to calibrate: the level is not exact';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
@@ -1255,6 +1263,10 @@ extension on TranslationsEnGb {
         'Show your estimated oestradiol level around now',
       'levelsWidgetPreviewSample' => 'Now 182 pg/mL',
       'chartFutureIntake' => '(future intake)',
+      'bloodTestSimulated' => 'Simulated',
+      'bloodTestMissingIntakes' =>
+        'Not used to calibrate: earlier intakes are missing',
+      'bloodTestNotExact' => 'Not used to calibrate: the level is not exact',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

@@ -651,6 +651,13 @@ class TranslationsTok extends Translations
   @override
   String get chartFutureIntake => '(pali pi tenpo kama)';
   @override
+  String get bloodTestSimulated => 'nanpa pi ilo nanpa';
+  @override
+  String get bloodTestMissingIntakes =>
+      'ilo li kepeken ala ni: pali pi tenpo pini li lon ala';
+  @override
+  String get bloodTestNotExact => 'ilo li kepeken ala ni: nanpa li pona ala';
+  @override
   String scheduleFrequencyEveryNDays({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
         count,
@@ -1121,6 +1128,10 @@ extension on TranslationsTok {
         'o pana lukin e nanpa pi misikeke Estradiol sina lon poka pi tenpo ni',
       'levelsWidgetPreviewSample' => 'tenpo ni la 182 pg/mL',
       'chartFutureIntake' => '(pali pi tenpo kama)',
+      'bloodTestSimulated' => 'nanpa pi ilo nanpa',
+      'bloodTestMissingIntakes' =>
+        'ilo li kepeken ala ni: pali pi tenpo pini li lon ala',
+      'bloodTestNotExact' => 'ilo li kepeken ala ni: nanpa li pona ala',
       'scheduleFrequencyEveryNDays' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
             count,

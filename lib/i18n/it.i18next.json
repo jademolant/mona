@@ -375,5 +375,8 @@
   "levelsWidgetTitle": "Livelli di estradiolo",
   "levelsWidgetDescription": "Mostra il tuo livello stimato di estradiolo intorno ad adesso",
   "levelsWidgetPreviewSample": "Ora 182 pg/mL",
-  "chartFutureIntake": "(assunzione futura)"
+  "chartFutureIntake": "(assunzione futura)",
+  "bloodTestSimulated": "Simulato",
+  "bloodTestMissingIntakes": "Non usato per calibrare: mancano assunzioni precedenti",
+  "bloodTestNotExact": "Non usato per calibrare: il livello non è esatto"
 }
