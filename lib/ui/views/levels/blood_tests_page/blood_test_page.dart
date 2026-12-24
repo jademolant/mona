@@ -132,6 +132,7 @@ class BloodTestPage extends StatelessWidget {
             )
           : Icon(Symbols.chevron_right_rounded),
       subtitle: [
+        if (bloodtest.notes case final notes?) notes,
         if (bloodtest.estradiolLevels case final e?)
           '${t.estradiol} : ${e.displayValue} ${e.unit.localizedName}',
         if (bloodtest.testosteroneLevels case final l?)
