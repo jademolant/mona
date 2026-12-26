@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hrt_widget_title">HRT 기간</string>
+    <string name="hrt_widget_title">에스트라디올 수치</string>
+    <string name="hrt_widget_description">현재 시점 전후의 예상 에스트라디올 수치를 보여 줍니다</string>
     <string name="hrt_home_widget_placeholder">Mona를 열어 첫 투여 기록 남기기</string>
-    <string name="hrt_widget_preview_sample">HRT 시작 후 8 달</string>
-    <string name="hrt_widget_preview_intake_sample">16 건의 투여 기록됨</string>
+    <string name="hrt_widget_preview_level_sample">지금 182 pg/mL</string>
 </resources>

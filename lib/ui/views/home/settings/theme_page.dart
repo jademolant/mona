@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -7,6 +8,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/custom_theme_schemes.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
+import 'package:mona/theme/violet_color_schemes.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:provider/provider.dart';
 
@@ -50,10 +52,8 @@ class ThemePage extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 8),
                 _VariantGrid(
-                  seedArgb: customTheme.seedArgb,
-                  selected: customTheme.variant,
-                  onChanged: (v) => preferences
-                      .setCustomTheme(customTheme.copyWith(variant: v)),
+                  settings: customTheme,
+                  onChanged: preferences.setCustomTheme,
                 ),
                 const SizedBox(height: 16),
                 Text(t.themeContrast,
@@ -92,14 +92,12 @@ class ThemePage extends StatelessWidget {
 
 class _VariantGrid extends StatelessWidget {
   const _VariantGrid({
-    required this.seedArgb,
-    required this.selected,
+    required this.settings,
     required this.onChanged,
   });
 
-  final int seedArgb;
-  final DynamicSchemeVariant selected;
-  final ValueChanged<DynamicSchemeVariant> onChanged;
+  final CustomThemeSettings settings;
+  final ValueChanged<CustomThemeSettings> onChanged;
 
   static const _spec2025Variants = [
     DynamicSchemeVariant.tonalSpot,
@@ -110,32 +108,50 @@ class _VariantGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    final isDark = brightness == Brightness.dark;
+    final violet = isDark ? VioletColorSchemes.dark : VioletColorSchemes.light;
+
+    final swatches = <Widget>[];
+    for (final variant in _spec2025Variants) {
+      final scheme = CustomThemeSchemes.schemeFor(
+        seedArgb: settings.seedArgb,
+        variant: variant,
+        contrastLevel: CustomThemeSettings.contrastStandard,
+        brightness: brightness,
+      );
+      final chosen = settings.copyWith(variant: variant, isViolet: false);
+      final swatch = _VariantSwatch(
+        scheme: scheme,
+        isSelected: !settings.isViolet && variant == settings.variant,
+        onTap: () => onChanged(chosen),
+      );
+      swatches.add(swatch);
+    }
+    // The fifth variant does not come from the seed: its colors are fixed.
+    final violetSwatch = _VariantSwatch(
+      scheme: violet,
+      isSelected: settings.isViolet,
+      onTap: () => onChanged(settings.copyWith(isViolet: true)),
+    );
+    swatches.add(violetSwatch);
+
     return Wrap(
       spacing: 12,
       runSpacing: 12,
-      children: [
-        for (final variant in _spec2025Variants)
-          _VariantSwatch(
-            seedArgb: seedArgb,
-            variant: variant,
-            isSelected: variant == selected,
-            onTap: () => onChanged(variant),
-          ),
-      ],
+      children: swatches,
     );
   }
 }
 
 class _VariantSwatch extends StatelessWidget {
   const _VariantSwatch({
-    required this.seedArgb,
-    required this.variant,
+    required this.scheme,
     required this.isSelected,
     required this.onTap,
   });
 
-  final int seedArgb;
-  final DynamicSchemeVariant variant;
+  final ColorScheme scheme;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -143,13 +159,6 @@ class _VariantSwatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = CustomThemeSchemes.schemeFor(
-      seedArgb: seedArgb,
-      variant: variant,
-      contrastLevel: CustomThemeSettings.contrastStandard,
-      brightness: Theme.of(context).brightness,
-    );
-
     final borderColor = isSelected
         ? Theme.of(context).colorScheme.primary
         : Theme.of(context).colorScheme.outlineVariant;

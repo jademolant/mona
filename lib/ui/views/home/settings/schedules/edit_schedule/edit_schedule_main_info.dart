@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -27,6 +28,7 @@ import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/injection_dose_field.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -78,6 +80,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
+      _administrationRoute == AdministrationRoute.injection;
+
+  bool get _isInjection =>
       _administrationRoute == AdministrationRoute.injection;
 
   bool get _supportsReleaseRate =>
@@ -235,15 +240,25 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
-        FormTextField(
-          controller: _doseController,
-          label: t.amount,
-          onChanged: _refresh,
-          inputType: TextInputType.numberWithOptions(decimal: true),
-          suffixText: _molecule.localizedUnit(_dosingBasis),
-          errorText: _doseError,
-          regexFormatter: RegexPatterns.floatNumber,
-        ),
+        // An injection is dosed in mg, mL or syringe ticks, with its vial.
+        if (_isInjection)
+          InjectionDoseField(
+            mgController: _doseController,
+            scheduleId: widget.schedule.id,
+            syringeId: null,
+            onChanged: _refresh,
+            errorText: _doseError,
+          )
+        else
+          FormTextField(
+            controller: _doseController,
+            label: t.amount,
+            onChanged: _refresh,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            suffixText: _molecule.localizedUnit(_dosingBasis),
+            errorText: _doseError,
+            regexFormatter: RegexPatterns.floatNumber,
+          ),
         DosingBasisField(
           molecule: _molecule,
           route: _administrationRoute,

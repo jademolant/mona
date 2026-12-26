@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Frozzie "Frozzie89"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -8,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/widgets/dropdowns/consumable_type_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
@@ -32,6 +34,7 @@ class NewConsumableItemSpecificsPage extends StatefulWidget {
 class _NewConsumableItemSpecificsPageState
     extends State<NewConsumableItemSpecificsPage> {
   late TextEditingController _amountController;
+  late TextEditingController _tickController;
   ConsumableType? _consumableType;
   SyringeType? _syringeType;
   NeedleType? _needleType;
@@ -67,8 +70,14 @@ class _NewConsumableItemSpecificsPageState
 
   void _addItem() async {
     final item = _buildItem(_consumableType!);
+    final tick = _tickController.text;
+    final preferences = context.read<PreferencesService>();
     final created =
         await Provider.of<SupplyItemProvider>(context, listen: false).add(item);
+    // The syringe gets its id when it is stored.
+    if (created is Syringe && tick.isNotEmpty) {
+      await preferences.setSyringeTick(created.id, tick);
+    }
 
     if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop(created);
@@ -78,11 +87,13 @@ class _NewConsumableItemSpecificsPageState
   void initState() {
     super.initState();
     _amountController = TextEditingController();
+    _tickController = TextEditingController();
   }
 
   @override
   void dispose() {
     _amountController.dispose();
+    _tickController.dispose();
     super.dispose();
   }
 
@@ -109,6 +120,15 @@ class _NewConsumableItemSpecificsPageState
             items: syringeTypeDropdownMenuItems(),
             onChanged: (value) => setState(() => _syringeType = value),
             label: t.syringeType,
+          ),
+        if (_consumableType == ConsumableType.syringe)
+          FormTextField(
+            controller: _tickController,
+            label: t.calculatorTickValue,
+            onChanged: _refresh,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            suffixText: 'mL',
+            regexFormatter: RegexPatterns.floatNumber,
           ),
         if (_consumableType == ConsumableType.needle)
           FormDropdownField<NeedleType?>(

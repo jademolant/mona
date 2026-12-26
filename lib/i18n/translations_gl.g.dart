@@ -393,6 +393,328 @@ class TranslationsGl extends Translations
   @override
   String get cyproteroneAcetate => 'Acetato de ciproterona';
   @override
+  String get asNeeded => 'Cando sexa necesario';
+  @override
+  String get scheduleFrequencyDailyDescription =>
+      'Todos os días, a horas concretas';
+  @override
+  String get scheduleFrequencyIntervalDescription => 'Cada poucos días';
+  @override
+  String get scheduleFrequencyWeeklyDescription => 'Certos días da semana';
+  @override
+  String get scheduleFrequencyMonthly => 'Mensual';
+  @override
+  String get scheduleFrequencyMonthlyDescription => 'O mesmo día de cada mes';
+  @override
+  String get scheduleFrequencyAsNeeded => 'Cando sexa necesario';
+  @override
+  String get scheduleFrequencyAsNeededDescription => 'Sen horario fixo';
+  @override
+  String get anchorToLastIntake => 'Recalcular segundo a última toma';
+  @override
+  String get anchorToLastIntakeDescription =>
+      'Programa a seguinte toma un intervalo completo despois da última';
+  @override
+  String get getInvolved => 'Participa';
+  @override
+  String get reportBug => 'Informar dun erro';
+  @override
+  String get reportBugDescription => 'Abre unha incidencia en GitHub';
+  @override
+  String get translateApp => 'Traduce a app';
+  @override
+  String get translateAppDescription => 'Axuda a traducir Mona en Weblate';
+  @override
+  String get missingTranslation => 'Falta algunha tradución?';
+  @override
+  String get donate => 'Doar';
+  @override
+  String get donateDescription => 'Apoia a Mona en Ko-fi';
+  @override
+  String get backupSaved => 'Copia de seguridade gardada';
+  @override
+  String get secretSettings => 'Axustes secretos';
+  @override
+  String get slimeMode => 'Modo slime';
+  @override
+  String get dayOfMonth => 'Día do mes';
+  @override
+  String get months => 'meses';
+  @override
+  String get LevelsCalibration => 'Calibración';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Calibra o simulador coas análises de sangue';
+  @override
+  String get HrtCounter => 'Tempo en TH';
+  @override
+  String get HrtCounterDescription =>
+      'Amosa canto tempo levas en TH e o total de tomas';
+  @override
+  String get hrtStartDate => 'Data de inicio da TH';
+  @override
+  String get hrtStartDateDefault => 'Data da túa primeira toma';
+  @override
+  String get hrtWidgetPlaceholder =>
+      'Abre Mona para rexistrar a túa primeira toma';
+  @override
+  String get hrtWidgetPreviewSample => 'En TH desde hai 8 meses';
+  @override
+  String get hrtWidgetPreviewIntakeSample => '16 tomas rexistradas';
+  @override
+  String get startOfDay => 'Inicio do día';
+  @override
+  String startOfDayDescription({required Object time}) =>
+      'O tempo antes das ${time} conta para o día anterior';
+  @override
+  String get addWastedAmount => 'Engadir cantidade desperdiciada';
+  @override
+  String get clear => 'Borrar';
+  @override
+  String get chooseItem => 'Escolle un elemento';
+  @override
+  String get noItemsToAdd => 'Non hai elementos dispoñibles';
+  @override
+  String get addDeadSpace => 'Engadir espazo morto';
+  @override
+  String get suggested => 'Suxerido';
+  @override
+  String get deadSpaceStandard => 'Estándar';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Xiringa de baixo espazo morto';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Agulla de baixo espazo morto';
+  @override
+  String get deadSpaceFixedNeedle => 'Xiringa de agulla fixa';
+  @override
+  String get deadSpaceCustom => 'Personalizado';
+  @override
+  String get enterDeadSpace => 'Introduce un espazo morto';
+  @override
+  String get injectionType => 'Tipo de inxección';
+  @override
+  String get intramuscular => 'Intramuscular';
+  @override
+  String get subcutaneous => 'Subcutánea';
+  @override
+  String get empty_levels =>
+      'Engade unha análise de sangue ou rexistra unha inxección de estradiol para comezar';
+  @override
+  String get estradiolLevelsTitle => 'Niveis de estradiol';
+  @override
+  String get week => 'S';
+  @override
+  String get twoWeeks => '2 S';
+  @override
+  String get threeMonths => '3 M';
+  @override
+  String get sixMonths => '6 M';
+  @override
+  String get month => 'M';
+  @override
+  String get year => 'A';
+  @override
+  String dosePerUnitLabel({required Object unit}) => 'Dose por ${unit}';
+  @override
+  String get syringeType => 'Tipo de xiringa';
+  @override
+  String get needleType => 'Tipo de agulla';
+  @override
+  String get notSpecified => 'Sen especificar';
+  @override
+  String get syringeTypeStandard => 'Estándar';
+  @override
+  String get syringeTypeLowDeadSpace => 'Baixo espazo morto';
+  @override
+  String get syringeTypeFixedNeedle => 'Agulla fixa';
+  @override
+  String get needleTypeStandard => 'Estándar';
+  @override
+  String get needleTypeLowDeadSpace => 'Baixo espazo morto';
+  @override
+  String get ok => 'Aceptar';
+  @override
+  String get leuprorelinAcetate => 'Acetato de leuprorelina';
+  @override
+  String get bicalutamide => 'Bicalutamida';
+  @override
+  String get decapeptyl => 'Decapeptyl';
+  @override
+  String get raloxifene => 'Raloxifeno';
+  @override
+  String get tamoxifen => 'Tamoxifeno';
+  @override
+  String get finasteride => 'Finasterida';
+  @override
+  String get dutasteride => 'Dutasterida';
+  @override
+  String get minoxidil => 'Minoxidil';
+  @override
+  String get pioglitazone => 'Pioglitazona';
+  @override
+  String get enanthate => 'Enantato';
+  @override
+  String get valerate => 'Valerato';
+  @override
+  String get cypionate => 'Cipionato';
+  @override
+  String get undecylate => 'Undecilato';
+  @override
+  String get benzoate => 'Benzoato';
+  @override
+  String get cypionateSuspension => 'Suspensión de cipionato';
+  @override
+  String get medicationEstradiolEnanthate => 'Enantato de estradiol';
+  @override
+  String get medicationEstradiolValerate => 'Valerato de estradiol';
+  @override
+  String get medicationEstradiolCypionate => 'Cipionato de estradiol';
+  @override
+  String get medicationEstradiolUndecylate => 'Undecilato de estradiol';
+  @override
+  String get medicationEstradiolBenzoate => 'Benzoato de estradiol';
+  @override
+  String get medicationEstradiolCypionateSuspension =>
+      'Suspensión de cipionato de estradiol';
+  @override
+  String get medicationTestosteroneEnanthate => 'Enantato de testosterona';
+  @override
+  String get medicationTestosteroneValerate => 'Valerato de testosterona';
+  @override
+  String get medicationTestosteroneCypionate => 'Cipionato de testosterona';
+  @override
+  String get medicationTestosteroneUndecylate => 'Undecilato de testosterona';
+  @override
+  String get medicationTestosteroneBenzoate => 'Benzoato de testosterona';
+  @override
+  String get medicationTestosteroneCypionateSuspension =>
+      'Suspensión de cipionato de testosterona';
+  @override
+  String get injection => 'Inxección';
+  @override
+  String get oral => 'Oral';
+  @override
+  String get sublingual => 'Sublingual';
+  @override
+  String get patch => 'Parche';
+  @override
+  String get gel => 'Xel';
+  @override
+  String get implant => 'Implante';
+  @override
+  String get suppository => 'Supositorio';
+  @override
+  String get transdermalSpray => 'Espray transdérmico';
+  @override
+  String get transdermalDrops => 'Pingas transdérmicas';
+  @override
+  String get deliveryForm => 'Presentación';
+  @override
+  String get deliveryFormPump => 'Dosificador';
+  @override
+  String get deliveryFormSachet => 'Sobre';
+  @override
+  String get deliveryFormGram => 'Tubo';
+  @override
+  String get valueComparisonEqual => 'Igual a';
+  @override
+  String get valueComparisonBelow => 'Igual ou inferior a';
+  @override
+  String get valueComparisonAbove => 'Igual ou superior a';
+  @override
+  String get injectionSideLeft => 'Esquerda';
+  @override
+  String get injectionSideRight => 'Dereita';
+  @override
+  String get placementLeft => 'Lado esquerdo';
+  @override
+  String get placementRight => 'Lado dereito';
+  @override
+  String get placementLeftThigh => 'Coxa esquerda';
+  @override
+  String get placementRightThigh => 'Coxa dereita';
+  @override
+  String get placementLeftArm => 'Brazo esquerdo';
+  @override
+  String get placementRightArm => 'Brazo dereito';
+  @override
+  String get placementLeftButtock => 'Nádega esquerda';
+  @override
+  String get placementRightButtock => 'Nádega dereita';
+  @override
+  String get placementLeftAbdomen => 'Abdome esquerdo';
+  @override
+  String get placementRightAbdomen => 'Abdome dereito';
+  @override
+  String get applicationSites => 'Zonas de aplicación';
+  @override
+  String get applicationSitesDescription =>
+      'Xestiona as zonas entre as que rotas';
+  @override
+  String get applicationSitesInstructions =>
+      'Xestiona as zonas entre as que rotas. As zonas suxírense segundo o teu historial de tomas. Mantén premido para reordenar.';
+  @override
+  String get addApplicationSite => 'Engadir zona';
+  @override
+  String get customSiteLabel => 'Nome de zona personalizado';
+  @override
+  String get noApplicationSitesYet => 'Aínda non hai zonas';
+  @override
+  String get addSiteToGetStarted =>
+      'Engade unha zona a continuación para comezar.';
+  @override
+  String get placementSuggestionPerScheduleTitle => 'Suxerir por horario';
+  @override
+  String get placementSuggestionPerScheduleDescription =>
+      'Basea a suxestión da seguinte zona unicamente no historial deste horario.';
+  @override
+  String get requiredField => 'Campo obrigatorio';
+  @override
+  String get mustBePositiveNumber => 'Debe ser un número positivo';
+  @override
+  String get mustBeBetween1And28 => 'Debe estar entre 1 e 28';
+  @override
+  String mustBeAtMost({required Object max}) => 'Non pode superar ${max}';
+  @override
+  String get invalidTotalAmount => 'Cantidade total non válida';
+  @override
+  String get cannotExceedTotalCapacity => 'Non pode superar a capacidade total';
+  @override
+  String get calculatorTickValue => 'Valor de 1 raíña';
+  @override
+  String get calculatorTicks => 'raíñas';
+  @override
+  String get calculatorMolarMass => 'Masa molar';
+  @override
+  String get calculatorEnterEstradiol => 'O teu nivel de estradiol';
+  @override
+  String get calculatorEnterTestosterone => 'O teu nivel de testosterona';
+  @override
+  String get levelCalculator => 'Calculadora de niveis';
+  @override
+  String get doseConcentration => 'Concentración';
+  @override
+  String get decimalSeparator => 'Separador decimal';
+  @override
+  String get decimalPoint => 'Punto (0.5)';
+  @override
+  String get decimalComma => 'Coma (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Niveis de estradiol';
+  @override
+  String get levelsWidgetDescription =>
+      'Amosa o teu nivel estimado de estradiol arredor de agora';
+  @override
+  String get levelsWidgetPreviewSample => 'Agora 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(toma futura)';
+  @override
+  String get bloodTestSimulated => 'Simulado';
+  @override
+  String get bloodTestMissingIntakes => 'Non calibra: faltan tomas anteriores';
+  @override
+  String get bloodTestNotExact => 'Non calibra: o nivel non é exacto';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
         count,
@@ -461,6 +783,105 @@ class TranslationsGl extends Translations
         count,
         one: 'Queda ${count} venda',
         other: 'Quedan ${count} vendas',
+      );
+  @override
+  String scheduleFrequencyOnDayEveryNMonths(
+          {required num count, required Object day}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'O día ${day} de cada mes',
+        other: 'O día ${day}, cada ${count} meses',
+      );
+  @override
+  String onHrtForDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'En TH desde hai 1 día',
+        other: 'En TH desde hai ${count} días',
+      );
+  @override
+  String onHrtForWeeks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'En TH desde hai 1 semana',
+        other: 'En TH desde hai ${count} semanas',
+      );
+  @override
+  String onHrtForMonths({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'En TH desde hai 1 mes',
+        other: 'En TH desde hai ${count} meses',
+      );
+  @override
+  String onHrtForYears({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'En TH desde hai 1 ano',
+        other: 'En TH desde hai ${count} anos',
+      );
+  @override
+  String intakesLoggedCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: '1 toma rexistrada',
+        other: '${count} tomas rexistradas',
+      );
+  @override
+  String administrationRouteUnitPill({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'comprimido',
+        other: 'comprimidos',
+      );
+  @override
+  String administrationRouteUnitPatch({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'parche',
+        other: 'parches',
+      );
+  @override
+  String administrationRouteUnitPump({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'pulsación',
+        other: 'pulsacións',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'sobre',
+        other: 'sobres',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'gramo',
+        other: 'gramos',
+      );
+  @override
+  String administrationRouteUnitImplant({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'implante',
+        other: 'implantes',
+      );
+  @override
+  String administrationRouteUnitSuppository({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'supositorio',
+        other: 'supositorios',
+      );
+  @override
+  String administrationRouteUnitSpray({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+        count,
+        one: 'pulverización',
+        other: 'pulverizacións',
       );
 }
 
@@ -653,6 +1074,170 @@ extension on TranslationsGl {
       'dihydrotestosterone' => 'Dihidrotestosterona',
       'spironolactone' => 'Espironolactona',
       'cyproteroneAcetate' => 'Acetato de ciproterona',
+      'asNeeded' => 'Cando sexa necesario',
+      'scheduleFrequencyDailyDescription' => 'Todos os días, a horas concretas',
+      'scheduleFrequencyIntervalDescription' => 'Cada poucos días',
+      'scheduleFrequencyWeeklyDescription' => 'Certos días da semana',
+      'scheduleFrequencyMonthly' => 'Mensual',
+      'scheduleFrequencyMonthlyDescription' => 'O mesmo día de cada mes',
+      'scheduleFrequencyAsNeeded' => 'Cando sexa necesario',
+      'scheduleFrequencyAsNeededDescription' => 'Sen horario fixo',
+      'anchorToLastIntake' => 'Recalcular segundo a última toma',
+      'anchorToLastIntakeDescription' =>
+        'Programa a seguinte toma un intervalo completo despois da última',
+      'getInvolved' => 'Participa',
+      'reportBug' => 'Informar dun erro',
+      'reportBugDescription' => 'Abre unha incidencia en GitHub',
+      'translateApp' => 'Traduce a app',
+      'translateAppDescription' => 'Axuda a traducir Mona en Weblate',
+      'missingTranslation' => 'Falta algunha tradución?',
+      'donate' => 'Doar',
+      'donateDescription' => 'Apoia a Mona en Ko-fi',
+      'backupSaved' => 'Copia de seguridade gardada',
+      'secretSettings' => 'Axustes secretos',
+      'slimeMode' => 'Modo slime',
+      'dayOfMonth' => 'Día do mes',
+      'months' => 'meses',
+      'LevelsCalibration' => 'Calibración',
+      'LevelsCalibrationDescription' =>
+        'Calibra o simulador coas análises de sangue',
+      'HrtCounter' => 'Tempo en TH',
+      'HrtCounterDescription' =>
+        'Amosa canto tempo levas en TH e o total de tomas',
+      'hrtStartDate' => 'Data de inicio da TH',
+      'hrtStartDateDefault' => 'Data da túa primeira toma',
+      'hrtWidgetPlaceholder' => 'Abre Mona para rexistrar a túa primeira toma',
+      'hrtWidgetPreviewSample' => 'En TH desde hai 8 meses',
+      'hrtWidgetPreviewIntakeSample' => '16 tomas rexistradas',
+      'startOfDay' => 'Inicio do día',
+      'startOfDayDescription' => ({required Object time}) =>
+          'O tempo antes das ${time} conta para o día anterior',
+      'addWastedAmount' => 'Engadir cantidade desperdiciada',
+      'clear' => 'Borrar',
+      'chooseItem' => 'Escolle un elemento',
+      'noItemsToAdd' => 'Non hai elementos dispoñibles',
+      'addDeadSpace' => 'Engadir espazo morto',
+      'suggested' => 'Suxerido',
+      'deadSpaceStandard' => 'Estándar',
+      'deadSpaceLowDeadSpaceSyringe' => 'Xiringa de baixo espazo morto',
+      'deadSpaceLowDeadSpaceNeedle' => 'Agulla de baixo espazo morto',
+      'deadSpaceFixedNeedle' => 'Xiringa de agulla fixa',
+      'deadSpaceCustom' => 'Personalizado',
+      'enterDeadSpace' => 'Introduce un espazo morto',
+      'injectionType' => 'Tipo de inxección',
+      'intramuscular' => 'Intramuscular',
+      'subcutaneous' => 'Subcutánea',
+      'empty_levels' =>
+        'Engade unha análise de sangue ou rexistra unha inxección de estradiol para comezar',
+      'estradiolLevelsTitle' => 'Niveis de estradiol',
+      'week' => 'S',
+      'twoWeeks' => '2 S',
+      'threeMonths' => '3 M',
+      'sixMonths' => '6 M',
+      'month' => 'M',
+      'year' => 'A',
+      'dosePerUnitLabel' => ({required Object unit}) => 'Dose por ${unit}',
+      'syringeType' => 'Tipo de xiringa',
+      'needleType' => 'Tipo de agulla',
+      'notSpecified' => 'Sen especificar',
+      'syringeTypeStandard' => 'Estándar',
+      'syringeTypeLowDeadSpace' => 'Baixo espazo morto',
+      'syringeTypeFixedNeedle' => 'Agulla fixa',
+      'needleTypeStandard' => 'Estándar',
+      'needleTypeLowDeadSpace' => 'Baixo espazo morto',
+      'ok' => 'Aceptar',
+      'leuprorelinAcetate' => 'Acetato de leuprorelina',
+      'bicalutamide' => 'Bicalutamida',
+      'decapeptyl' => 'Decapeptyl',
+      'raloxifene' => 'Raloxifeno',
+      'tamoxifen' => 'Tamoxifeno',
+      'finasteride' => 'Finasterida',
+      'dutasteride' => 'Dutasterida',
+      'minoxidil' => 'Minoxidil',
+      'pioglitazone' => 'Pioglitazona',
+      'enanthate' => 'Enantato',
+      'valerate' => 'Valerato',
+      'cypionate' => 'Cipionato',
+      'undecylate' => 'Undecilato',
+      'benzoate' => 'Benzoato',
+      'cypionateSuspension' => 'Suspensión de cipionato',
+      'medicationEstradiolEnanthate' => 'Enantato de estradiol',
+      'medicationEstradiolValerate' => 'Valerato de estradiol',
+      'medicationEstradiolCypionate' => 'Cipionato de estradiol',
+      'medicationEstradiolUndecylate' => 'Undecilato de estradiol',
+      'medicationEstradiolBenzoate' => 'Benzoato de estradiol',
+      'medicationEstradiolCypionateSuspension' =>
+        'Suspensión de cipionato de estradiol',
+      'medicationTestosteroneEnanthate' => 'Enantato de testosterona',
+      'medicationTestosteroneValerate' => 'Valerato de testosterona',
+      'medicationTestosteroneCypionate' => 'Cipionato de testosterona',
+      'medicationTestosteroneUndecylate' => 'Undecilato de testosterona',
+      'medicationTestosteroneBenzoate' => 'Benzoato de testosterona',
+      'medicationTestosteroneCypionateSuspension' =>
+        'Suspensión de cipionato de testosterona',
+      'injection' => 'Inxección',
+      'oral' => 'Oral',
+      'sublingual' => 'Sublingual',
+      'patch' => 'Parche',
+      'gel' => 'Xel',
+      'implant' => 'Implante',
+      'suppository' => 'Supositorio',
+      'transdermalSpray' => 'Espray transdérmico',
+      'transdermalDrops' => 'Pingas transdérmicas',
+      'deliveryForm' => 'Presentación',
+      'deliveryFormPump' => 'Dosificador',
+      'deliveryFormSachet' => 'Sobre',
+      'deliveryFormGram' => 'Tubo',
+      'valueComparisonEqual' => 'Igual a',
+      'valueComparisonBelow' => 'Igual ou inferior a',
+      'valueComparisonAbove' => 'Igual ou superior a',
+      'injectionSideLeft' => 'Esquerda',
+      'injectionSideRight' => 'Dereita',
+      'placementLeft' => 'Lado esquerdo',
+      'placementRight' => 'Lado dereito',
+      'placementLeftThigh' => 'Coxa esquerda',
+      'placementRightThigh' => 'Coxa dereita',
+      'placementLeftArm' => 'Brazo esquerdo',
+      'placementRightArm' => 'Brazo dereito',
+      'placementLeftButtock' => 'Nádega esquerda',
+      'placementRightButtock' => 'Nádega dereita',
+      'placementLeftAbdomen' => 'Abdome esquerdo',
+      'placementRightAbdomen' => 'Abdome dereito',
+      'applicationSites' => 'Zonas de aplicación',
+      'applicationSitesDescription' => 'Xestiona as zonas entre as que rotas',
+      'applicationSitesInstructions' =>
+        'Xestiona as zonas entre as que rotas. As zonas suxírense segundo o teu historial de tomas. Mantén premido para reordenar.',
+      'addApplicationSite' => 'Engadir zona',
+      'customSiteLabel' => 'Nome de zona personalizado',
+      'noApplicationSitesYet' => 'Aínda non hai zonas',
+      'addSiteToGetStarted' => 'Engade unha zona a continuación para comezar.',
+      'placementSuggestionPerScheduleTitle' => 'Suxerir por horario',
+      'placementSuggestionPerScheduleDescription' =>
+        'Basea a suxestión da seguinte zona unicamente no historial deste horario.',
+      'requiredField' => 'Campo obrigatorio',
+      'mustBePositiveNumber' => 'Debe ser un número positivo',
+      'mustBeBetween1And28' => 'Debe estar entre 1 e 28',
+      'mustBeAtMost' => ({required Object max}) => 'Non pode superar ${max}',
+      'invalidTotalAmount' => 'Cantidade total non válida',
+      'cannotExceedTotalCapacity' => 'Non pode superar a capacidade total',
+      'calculatorTickValue' => 'Valor de 1 raíña',
+      'calculatorTicks' => 'raíñas',
+      'calculatorMolarMass' => 'Masa molar',
+      'calculatorEnterEstradiol' => 'O teu nivel de estradiol',
+      'calculatorEnterTestosterone' => 'O teu nivel de testosterona',
+      'levelCalculator' => 'Calculadora de niveis',
+      'doseConcentration' => 'Concentración',
+      'decimalSeparator' => 'Separador decimal',
+      'decimalPoint' => 'Punto (0.5)',
+      'decimalComma' => 'Coma (0,5)',
+      'levelsWidgetTitle' => 'Niveis de estradiol',
+      'levelsWidgetDescription' =>
+        'Amosa o teu nivel estimado de estradiol arredor de agora',
+      'levelsWidgetPreviewSample' => 'Agora 182 pg/mL',
+      'chartFutureIntake' => '(toma futura)',
+      'bloodTestSimulated' => 'Simulado',
+      'bloodTestMissingIntakes' => 'Non calibra: faltan tomas anteriores',
+      'bloodTestNotExact' => 'Non calibra: o nivel non é exacto',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
             count,
@@ -712,6 +1297,91 @@ extension on TranslationsGl {
             count,
             one: 'Queda ${count} venda',
             other: 'Quedan ${count} vendas',
+          ),
+      'scheduleFrequencyOnDayEveryNMonths' => (
+              {required num count, required Object day}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'O día ${day} de cada mes',
+            other: 'O día ${day}, cada ${count} meses',
+          ),
+      'onHrtForDays' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'En TH desde hai 1 día',
+            other: 'En TH desde hai ${count} días',
+          ),
+      'onHrtForWeeks' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'En TH desde hai 1 semana',
+            other: 'En TH desde hai ${count} semanas',
+          ),
+      'onHrtForMonths' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'En TH desde hai 1 mes',
+            other: 'En TH desde hai ${count} meses',
+          ),
+      'onHrtForYears' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'En TH desde hai 1 ano',
+            other: 'En TH desde hai ${count} anos',
+          ),
+      'intakesLoggedCount' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: '1 toma rexistrada',
+            other: '${count} tomas rexistradas',
+          ),
+      'administrationRouteUnitPill' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'comprimido',
+            other: 'comprimidos',
+          ),
+      'administrationRouteUnitPatch' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'parche',
+            other: 'parches',
+          ),
+      'administrationRouteUnitPump' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'pulsación',
+            other: 'pulsacións',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'sobre',
+            other: 'sobres',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'gramo',
+            other: 'gramos',
+          ),
+      'administrationRouteUnitImplant' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'implante',
+            other: 'implantes',
+          ),
+      'administrationRouteUnitSuppository' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'supositorio',
+            other: 'supositorios',
+          ),
+      'administrationRouteUnitSpray' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
+            count,
+            one: 'pulverización',
+            other: 'pulverizacións',
           ),
       _ => null,
     };

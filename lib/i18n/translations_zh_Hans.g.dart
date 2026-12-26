@@ -592,6 +592,114 @@ class TranslationsZhHans extends Translations
   @override
   String get year => '年';
   @override
+  String get getInvolved => '参与贡献';
+  @override
+  String get reportBug => '报告问题';
+  @override
+  String get reportBugDescription => '在 GitHub 上提交 issue';
+  @override
+  String get translateApp => '翻译本应用';
+  @override
+  String get translateAppDescription => '在 Weblate 上帮助翻译 Mona';
+  @override
+  String get missingTranslation => '缺少翻译？';
+  @override
+  String get donate => '捐赠';
+  @override
+  String get donateDescription => '在 Ko-fi 上支持 Mona';
+  @override
+  String get LevelsCalibration => '校准';
+  @override
+  String get LevelsCalibrationDescription => '根据血液检测校准模拟器';
+  @override
+  String get hrtStartDate => 'HRT 开始日期';
+  @override
+  String get hrtStartDateDefault => '你首次服用的日期';
+  @override
+  String get addWastedAmount => '添加废弃量';
+  @override
+  String get clear => '清除';
+  @override
+  String get addDeadSpace => '添加死腔';
+  @override
+  String get suggested => '建议';
+  @override
+  String get deadSpaceStandard => '标准';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => '低死腔注射器';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => '低死腔针头';
+  @override
+  String get deadSpaceFixedNeedle => '固定针头注射器';
+  @override
+  String get deadSpaceCustom => '自定义';
+  @override
+  String get enterDeadSpace => '输入死腔量';
+  @override
+  String get injectionType => '注射类型';
+  @override
+  String get intramuscular => '肌肉注射';
+  @override
+  String get subcutaneous => '皮下注射';
+  @override
+  String get syringeType => '注射器类型';
+  @override
+  String get needleType => '针头类型';
+  @override
+  String get notSpecified => '未指定';
+  @override
+  String get syringeTypeStandard => '标准';
+  @override
+  String get syringeTypeLowDeadSpace => '低死腔';
+  @override
+  String get syringeTypeFixedNeedle => '固定针头';
+  @override
+  String get needleTypeStandard => '标准';
+  @override
+  String get needleTypeLowDeadSpace => '低死腔';
+  @override
+  String get ok => '确定';
+  @override
+  String get valueComparisonEqual => '等于';
+  @override
+  String get valueComparisonBelow => '不高于';
+  @override
+  String get valueComparisonAbove => '不低于';
+  @override
+  String get calculatorTickValue => '每格刻度的值';
+  @override
+  String get calculatorTicks => '格';
+  @override
+  String get calculatorMolarMass => '摩尔质量';
+  @override
+  String get calculatorEnterEstradiol => '你的雌二醇数值';
+  @override
+  String get calculatorEnterTestosterone => '你的睾酮数值';
+  @override
+  String get levelCalculator => '数值计算器';
+  @override
+  String get doseConcentration => '浓度';
+  @override
+  String get decimalSeparator => '小数分隔符';
+  @override
+  String get decimalPoint => '点 (0.5)';
+  @override
+  String get decimalComma => '逗号 (0,5)';
+  @override
+  String get levelsWidgetTitle => '雌二醇数值';
+  @override
+  String get levelsWidgetDescription => '显示你当前时间前后的预估雌二醇数值';
+  @override
+  String get levelsWidgetPreviewSample => '现在 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(未来用药)';
+  @override
+  String get bloodTestSimulated => '模拟值';
+  @override
+  String get bloodTestMissingIntakes => '未用于校准：缺少之前的用药记录';
+  @override
+  String get bloodTestNotExact => '未用于校准：数值不精确';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
         count,
@@ -1027,6 +1135,60 @@ extension on TranslationsZhHans {
       'sixMonths' => '6个月',
       'month' => '1个月',
       'year' => '年',
+      'getInvolved' => '参与贡献',
+      'reportBug' => '报告问题',
+      'reportBugDescription' => '在 GitHub 上提交 issue',
+      'translateApp' => '翻译本应用',
+      'translateAppDescription' => '在 Weblate 上帮助翻译 Mona',
+      'missingTranslation' => '缺少翻译？',
+      'donate' => '捐赠',
+      'donateDescription' => '在 Ko-fi 上支持 Mona',
+      'LevelsCalibration' => '校准',
+      'LevelsCalibrationDescription' => '根据血液检测校准模拟器',
+      'hrtStartDate' => 'HRT 开始日期',
+      'hrtStartDateDefault' => '你首次服用的日期',
+      'addWastedAmount' => '添加废弃量',
+      'clear' => '清除',
+      'addDeadSpace' => '添加死腔',
+      'suggested' => '建议',
+      'deadSpaceStandard' => '标准',
+      'deadSpaceLowDeadSpaceSyringe' => '低死腔注射器',
+      'deadSpaceLowDeadSpaceNeedle' => '低死腔针头',
+      'deadSpaceFixedNeedle' => '固定针头注射器',
+      'deadSpaceCustom' => '自定义',
+      'enterDeadSpace' => '输入死腔量',
+      'injectionType' => '注射类型',
+      'intramuscular' => '肌肉注射',
+      'subcutaneous' => '皮下注射',
+      'syringeType' => '注射器类型',
+      'needleType' => '针头类型',
+      'notSpecified' => '未指定',
+      'syringeTypeStandard' => '标准',
+      'syringeTypeLowDeadSpace' => '低死腔',
+      'syringeTypeFixedNeedle' => '固定针头',
+      'needleTypeStandard' => '标准',
+      'needleTypeLowDeadSpace' => '低死腔',
+      'ok' => '确定',
+      'valueComparisonEqual' => '等于',
+      'valueComparisonBelow' => '不高于',
+      'valueComparisonAbove' => '不低于',
+      'calculatorTickValue' => '每格刻度的值',
+      'calculatorTicks' => '格',
+      'calculatorMolarMass' => '摩尔质量',
+      'calculatorEnterEstradiol' => '你的雌二醇数值',
+      'calculatorEnterTestosterone' => '你的睾酮数值',
+      'levelCalculator' => '数值计算器',
+      'doseConcentration' => '浓度',
+      'decimalSeparator' => '小数分隔符',
+      'decimalPoint' => '点 (0.5)',
+      'decimalComma' => '逗号 (0,5)',
+      'levelsWidgetTitle' => '雌二醇数值',
+      'levelsWidgetDescription' => '显示你当前时间前后的预估雌二醇数值',
+      'levelsWidgetPreviewSample' => '现在 182 pg/mL',
+      'chartFutureIntake' => '(未来用药)',
+      'bloodTestSimulated' => '模拟值',
+      'bloodTestMissingIntakes' => '未用于校准：缺少之前的用药记录',
+      'bloodTestNotExact' => '未用于校准：数值不精确',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
             count,

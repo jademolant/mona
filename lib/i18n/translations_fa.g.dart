@@ -654,6 +654,90 @@ class TranslationsFa extends Translations
   @override
   String get valueComparisonBelow => 'کوچک‌تر یا مساوی آن';
   @override
+  String get LevelsCalibration => 'کالیبراسیون';
+  @override
+  String get LevelsCalibrationDescription =>
+      'کالیبره‌کردن شبیه‌ساز بر پایهٔ آزمایش‌های خون';
+  @override
+  String get hrtStartDate => 'تاریخ آغاز هورمون‌درمانی';
+  @override
+  String get hrtStartDateDefault => 'تاریخ نخستین نوبت مصرف شما';
+  @override
+  String get addWastedAmount => 'افزودن حجم هدر رفته';
+  @override
+  String get clear => 'پاک‌کردن';
+  @override
+  String get addDeadSpace => 'افزودن حجم فضای مرده';
+  @override
+  String get suggested => 'پیشنهادی';
+  @override
+  String get deadSpaceStandard => 'استاندارد';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'سرنگ با فضای مردهٔ کم';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'سوزن با فضای مردهٔ کم';
+  @override
+  String get deadSpaceFixedNeedle => 'سرنگ با سوزن ثابت';
+  @override
+  String get deadSpaceCustom => 'سفارشی';
+  @override
+  String get enterDeadSpace => 'حجم فضای مرده را وارد کنید';
+  @override
+  String get syringeType => 'نوع سرنگ';
+  @override
+  String get needleType => 'نوع سوزن';
+  @override
+  String get notSpecified => 'مشخص نشده';
+  @override
+  String get syringeTypeStandard => 'استاندارد';
+  @override
+  String get syringeTypeLowDeadSpace => 'فضای مردهٔ کم';
+  @override
+  String get syringeTypeFixedNeedle => 'سوزن ثابت';
+  @override
+  String get needleTypeStandard => 'استاندارد';
+  @override
+  String get needleTypeLowDeadSpace => 'فضای مردهٔ کم';
+  @override
+  String get ok => 'تأیید';
+  @override
+  String get calculatorTickValue => 'مقدار هر درجه';
+  @override
+  String get calculatorTicks => 'درجه';
+  @override
+  String get calculatorMolarMass => 'جرم مولی';
+  @override
+  String get calculatorEnterEstradiol => 'سطح استرادیول شما';
+  @override
+  String get calculatorEnterTestosterone => 'سطح تستوسترون شما';
+  @override
+  String get levelCalculator => 'ماشین‌حساب سطح هورمون';
+  @override
+  String get doseConcentration => 'غلظت';
+  @override
+  String get decimalSeparator => 'جداکنندهٔ اعشار';
+  @override
+  String get decimalPoint => 'نقطه (0.5)';
+  @override
+  String get decimalComma => 'ویرگول (0,5)';
+  @override
+  String get levelsWidgetTitle => 'سطح استرادیول';
+  @override
+  String get levelsWidgetDescription =>
+      'سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد';
+  @override
+  String get levelsWidgetPreviewSample => 'اکنون 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(نوبت آینده)';
+  @override
+  String get bloodTestSimulated => 'شبیه‌سازی‌شده';
+  @override
+  String get bloodTestMissingIntakes =>
+      'برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند';
+  @override
+  String get bloodTestNotExact =>
+      'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست';
+  @override
   String administrationRouteUnitImplant({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(
         count,
@@ -1154,6 +1238,50 @@ extension on TranslationsFa {
       'valueComparisonEqual' => 'برابر با',
       'valueComparisonAbove' => 'بزرگ‌تر یا مساوی آن',
       'valueComparisonBelow' => 'کوچک‌تر یا مساوی آن',
+      'LevelsCalibration' => 'کالیبراسیون',
+      'LevelsCalibrationDescription' =>
+        'کالیبره‌کردن شبیه‌ساز بر پایهٔ آزمایش‌های خون',
+      'hrtStartDate' => 'تاریخ آغاز هورمون‌درمانی',
+      'hrtStartDateDefault' => 'تاریخ نخستین نوبت مصرف شما',
+      'addWastedAmount' => 'افزودن حجم هدر رفته',
+      'clear' => 'پاک‌کردن',
+      'addDeadSpace' => 'افزودن حجم فضای مرده',
+      'suggested' => 'پیشنهادی',
+      'deadSpaceStandard' => 'استاندارد',
+      'deadSpaceLowDeadSpaceSyringe' => 'سرنگ با فضای مردهٔ کم',
+      'deadSpaceLowDeadSpaceNeedle' => 'سوزن با فضای مردهٔ کم',
+      'deadSpaceFixedNeedle' => 'سرنگ با سوزن ثابت',
+      'deadSpaceCustom' => 'سفارشی',
+      'enterDeadSpace' => 'حجم فضای مرده را وارد کنید',
+      'syringeType' => 'نوع سرنگ',
+      'needleType' => 'نوع سوزن',
+      'notSpecified' => 'مشخص نشده',
+      'syringeTypeStandard' => 'استاندارد',
+      'syringeTypeLowDeadSpace' => 'فضای مردهٔ کم',
+      'syringeTypeFixedNeedle' => 'سوزن ثابت',
+      'needleTypeStandard' => 'استاندارد',
+      'needleTypeLowDeadSpace' => 'فضای مردهٔ کم',
+      'ok' => 'تأیید',
+      'calculatorTickValue' => 'مقدار هر درجه',
+      'calculatorTicks' => 'درجه',
+      'calculatorMolarMass' => 'جرم مولی',
+      'calculatorEnterEstradiol' => 'سطح استرادیول شما',
+      'calculatorEnterTestosterone' => 'سطح تستوسترون شما',
+      'levelCalculator' => 'ماشین‌حساب سطح هورمون',
+      'doseConcentration' => 'غلظت',
+      'decimalSeparator' => 'جداکنندهٔ اعشار',
+      'decimalPoint' => 'نقطه (0.5)',
+      'decimalComma' => 'ویرگول (0,5)',
+      'levelsWidgetTitle' => 'سطح استرادیول',
+      'levelsWidgetDescription' =>
+        'سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد',
+      'levelsWidgetPreviewSample' => 'اکنون 182 pg/mL',
+      'chartFutureIntake' => '(نوبت آینده)',
+      'bloodTestSimulated' => 'شبیه‌سازی‌شده',
+      'bloodTestMissingIntakes' =>
+        'برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند',
+      'bloodTestNotExact' =>
+        'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست',
       'administrationRouteUnitImplant' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(
             count,

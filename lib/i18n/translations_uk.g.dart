@@ -560,6 +560,170 @@ class TranslationsUk extends Translations
   @override
   String get mustBeBetween1And28 => 'Має бути від 1 до 28';
   @override
+  String get asNeeded => 'За потреби';
+  @override
+  String get scheduleFrequencyDailyDescription => 'Щодня, у визначений час';
+  @override
+  String get scheduleFrequencyIntervalDescription => 'Кожні кілька днів';
+  @override
+  String get scheduleFrequencyWeeklyDescription => 'У певні дні тижня';
+  @override
+  String get scheduleFrequencyMonthlyDescription => 'Того самого дня щомісяця';
+  @override
+  String get scheduleFrequencyAsNeeded => 'За потреби';
+  @override
+  String get scheduleFrequencyAsNeededDescription => 'Без сталого розкладу';
+  @override
+  String get getInvolved => 'Долучитися';
+  @override
+  String get reportBug => 'Повідомити про помилку';
+  @override
+  String get reportBugDescription => 'Створити issue на GitHub';
+  @override
+  String get translateApp => 'Перекласти застосунок';
+  @override
+  String get translateAppDescription => 'Допоможіть перекласти Mona на Weblate';
+  @override
+  String get missingTranslation => 'Бракує перекладу?';
+  @override
+  String get donate => 'Підтримати';
+  @override
+  String get donateDescription => 'Підтримайте Mona на Ko-fi';
+  @override
+  String get backupSaved => 'Резервну копію збережено';
+  @override
+  String get secretSettings => 'Секретні налаштування';
+  @override
+  String get slimeMode => 'Режим слайму';
+  @override
+  String get LevelsCalibration => 'Калібрування';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Калібрувати симулятор за аналізами крові';
+  @override
+  String get hrtStartDate => 'Дата початку ЗГТ';
+  @override
+  String get hrtStartDateDefault => 'Дата вашого першого прийому';
+  @override
+  String get addWastedAmount => 'Додати втрачену кількість';
+  @override
+  String get clear => 'Очистити';
+  @override
+  String get addDeadSpace => 'Додати мертву зону';
+  @override
+  String get suggested => 'Рекомендовано';
+  @override
+  String get deadSpaceStandard => 'Стандартний';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Шприц із малою мертвою зоною';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Голка з малою мертвою зоною';
+  @override
+  String get deadSpaceFixedNeedle => 'Шприц із незнімною голкою';
+  @override
+  String get deadSpaceCustom => 'Власне значення';
+  @override
+  String get enterDeadSpace => 'Введіть мертву зону';
+  @override
+  String get injectionType => 'Тип ін\'єкції';
+  @override
+  String get intramuscular => 'Внутрішньом\'язова';
+  @override
+  String get subcutaneous => 'Підшкірна';
+  @override
+  String get empty_levels =>
+      'Додайте аналіз крові або запишіть ін\'єкцію естрадіолу, щоб почати';
+  @override
+  String get estradiolLevelsTitle => 'Рівні естрадіолу';
+  @override
+  String get week => 'Т';
+  @override
+  String get twoWeeks => '2 Т';
+  @override
+  String get threeMonths => '3 М';
+  @override
+  String get sixMonths => '6 М';
+  @override
+  String get month => 'М';
+  @override
+  String get year => 'Р';
+  @override
+  String get syringeType => 'Тип шприца';
+  @override
+  String get needleType => 'Тип голки';
+  @override
+  String get notSpecified => 'Не вказано';
+  @override
+  String get syringeTypeStandard => 'Стандартний';
+  @override
+  String get syringeTypeLowDeadSpace => 'Мала мертва зона';
+  @override
+  String get syringeTypeFixedNeedle => 'Незнімна голка';
+  @override
+  String get needleTypeStandard => 'Стандартна';
+  @override
+  String get needleTypeLowDeadSpace => 'Мала мертва зона';
+  @override
+  String get ok => 'ОК';
+  @override
+  String get deliveryForm => 'Форма';
+  @override
+  String get deliveryFormPump => 'Дозатор';
+  @override
+  String get deliveryFormSachet => 'Саше';
+  @override
+  String get deliveryFormGram => 'Тюбик';
+  @override
+  String get valueComparisonEqual => 'Дорівнює';
+  @override
+  String get valueComparisonBelow => 'Не вище';
+  @override
+  String get valueComparisonAbove => 'Не нижче';
+  @override
+  String get applicationSites => 'Місця нанесення';
+  @override
+  String get applicationSitesInstructions =>
+      'Керуйте місцями, які ви чергуєте. Місця пропонуються на основі історії ваших прийомів. Утримуйте, щоб змінити порядок.';
+  @override
+  String mustBeAtMost({required Object max}) => 'Має бути не більше ${max}';
+  @override
+  String get calculatorTickValue => 'Ціна однієї поділки';
+  @override
+  String get calculatorTicks => 'поділки';
+  @override
+  String get calculatorMolarMass => 'Молярна маса';
+  @override
+  String get calculatorEnterEstradiol => 'Ваш рівень естрадіолу';
+  @override
+  String get calculatorEnterTestosterone => 'Ваш рівень тестостерону';
+  @override
+  String get levelCalculator => 'Калькулятор рівнів';
+  @override
+  String get doseConcentration => 'Насиченість';
+  @override
+  String get decimalSeparator => 'Десятковий роздільник';
+  @override
+  String get decimalPoint => 'Крапка (0.5)';
+  @override
+  String get decimalComma => 'Кома (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Рівні естрадіолу';
+  @override
+  String get levelsWidgetDescription =>
+      'Показує ваш розрахунковий рівень естрадіолу близько поточного моменту';
+  @override
+  String get levelsWidgetPreviewSample => 'Зараз 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(майбутній прийом)';
+  @override
+  String get bloodTestSimulated => 'Розрахунковий';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Не враховується в калібруванні: немає попередніх прийомів';
+  @override
+  String get bloodTestNotExact =>
+      'Не враховується в калібруванні: значення неточне';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
         count,
@@ -766,6 +930,24 @@ class TranslationsUk extends Translations
         few: 'Записано ${count} прийоми',
         many: 'Записано ${count} прийомів',
         other: 'Записано ${count} прийоми',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
+        count,
+        one: 'саше',
+        few: 'саше',
+        many: 'саше',
+        other: 'саше',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
+        count,
+        one: 'грам',
+        few: 'грами',
+        many: 'грамів',
+        other: 'грами',
       );
 }
 
@@ -1042,6 +1224,90 @@ extension on TranslationsUk {
       'placementSuggestionPerScheduleDescription' =>
         'Базувати пропозицію наступного місця лише на історії цього розкладу.',
       'mustBeBetween1And28' => 'Має бути від 1 до 28',
+      'asNeeded' => 'За потреби',
+      'scheduleFrequencyDailyDescription' => 'Щодня, у визначений час',
+      'scheduleFrequencyIntervalDescription' => 'Кожні кілька днів',
+      'scheduleFrequencyWeeklyDescription' => 'У певні дні тижня',
+      'scheduleFrequencyMonthlyDescription' => 'Того самого дня щомісяця',
+      'scheduleFrequencyAsNeeded' => 'За потреби',
+      'scheduleFrequencyAsNeededDescription' => 'Без сталого розкладу',
+      'getInvolved' => 'Долучитися',
+      'reportBug' => 'Повідомити про помилку',
+      'reportBugDescription' => 'Створити issue на GitHub',
+      'translateApp' => 'Перекласти застосунок',
+      'translateAppDescription' => 'Допоможіть перекласти Mona на Weblate',
+      'missingTranslation' => 'Бракує перекладу?',
+      'donate' => 'Підтримати',
+      'donateDescription' => 'Підтримайте Mona на Ko-fi',
+      'backupSaved' => 'Резервну копію збережено',
+      'secretSettings' => 'Секретні налаштування',
+      'slimeMode' => 'Режим слайму',
+      'LevelsCalibration' => 'Калібрування',
+      'LevelsCalibrationDescription' =>
+        'Калібрувати симулятор за аналізами крові',
+      'hrtStartDate' => 'Дата початку ЗГТ',
+      'hrtStartDateDefault' => 'Дата вашого першого прийому',
+      'addWastedAmount' => 'Додати втрачену кількість',
+      'clear' => 'Очистити',
+      'addDeadSpace' => 'Додати мертву зону',
+      'suggested' => 'Рекомендовано',
+      'deadSpaceStandard' => 'Стандартний',
+      'deadSpaceLowDeadSpaceSyringe' => 'Шприц із малою мертвою зоною',
+      'deadSpaceLowDeadSpaceNeedle' => 'Голка з малою мертвою зоною',
+      'deadSpaceFixedNeedle' => 'Шприц із незнімною голкою',
+      'deadSpaceCustom' => 'Власне значення',
+      'enterDeadSpace' => 'Введіть мертву зону',
+      'injectionType' => 'Тип ін\'єкції',
+      'intramuscular' => 'Внутрішньом\'язова',
+      'subcutaneous' => 'Підшкірна',
+      'empty_levels' =>
+        'Додайте аналіз крові або запишіть ін\'єкцію естрадіолу, щоб почати',
+      'estradiolLevelsTitle' => 'Рівні естрадіолу',
+      'week' => 'Т',
+      'twoWeeks' => '2 Т',
+      'threeMonths' => '3 М',
+      'sixMonths' => '6 М',
+      'month' => 'М',
+      'year' => 'Р',
+      'syringeType' => 'Тип шприца',
+      'needleType' => 'Тип голки',
+      'notSpecified' => 'Не вказано',
+      'syringeTypeStandard' => 'Стандартний',
+      'syringeTypeLowDeadSpace' => 'Мала мертва зона',
+      'syringeTypeFixedNeedle' => 'Незнімна голка',
+      'needleTypeStandard' => 'Стандартна',
+      'needleTypeLowDeadSpace' => 'Мала мертва зона',
+      'ok' => 'ОК',
+      'deliveryForm' => 'Форма',
+      'deliveryFormPump' => 'Дозатор',
+      'deliveryFormSachet' => 'Саше',
+      'deliveryFormGram' => 'Тюбик',
+      'valueComparisonEqual' => 'Дорівнює',
+      'valueComparisonBelow' => 'Не вище',
+      'valueComparisonAbove' => 'Не нижче',
+      'applicationSites' => 'Місця нанесення',
+      'applicationSitesInstructions' =>
+        'Керуйте місцями, які ви чергуєте. Місця пропонуються на основі історії ваших прийомів. Утримуйте, щоб змінити порядок.',
+      'mustBeAtMost' => ({required Object max}) => 'Має бути не більше ${max}',
+      'calculatorTickValue' => 'Ціна однієї поділки',
+      'calculatorTicks' => 'поділки',
+      'calculatorMolarMass' => 'Молярна маса',
+      'calculatorEnterEstradiol' => 'Ваш рівень естрадіолу',
+      'calculatorEnterTestosterone' => 'Ваш рівень тестостерону',
+      'levelCalculator' => 'Калькулятор рівнів',
+      'doseConcentration' => 'Насиченість',
+      'decimalSeparator' => 'Десятковий роздільник',
+      'decimalPoint' => 'Крапка (0.5)',
+      'decimalComma' => 'Кома (0,5)',
+      'levelsWidgetTitle' => 'Рівні естрадіолу',
+      'levelsWidgetDescription' =>
+        'Показує ваш розрахунковий рівень естрадіолу близько поточного моменту',
+      'levelsWidgetPreviewSample' => 'Зараз 182 pg/mL',
+      'chartFutureIntake' => '(майбутній прийом)',
+      'bloodTestSimulated' => 'Розрахунковий',
+      'bloodTestMissingIntakes' =>
+        'Не враховується в калібруванні: немає попередніх прийомів',
+      'bloodTestNotExact' => 'Не враховується в калібруванні: значення неточне',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
             count,
@@ -1226,6 +1492,22 @@ extension on TranslationsUk {
             few: 'Записано ${count} прийоми',
             many: 'Записано ${count} прийомів',
             other: 'Записано ${count} прийоми',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
+            count,
+            one: 'саше',
+            few: 'саше',
+            many: 'саше',
+            other: 'саше',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
+            count,
+            one: 'грам',
+            few: 'грами',
+            many: 'грамів',
+            other: 'грами',
           ),
       _ => null,
     };

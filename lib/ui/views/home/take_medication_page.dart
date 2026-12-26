@@ -3,6 +3,7 @@
 // SPDX-FileContributor: Thomas "Seremptos"
 // SPDX-FileContributor: Frozzie "Frozzie89"
 // SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -35,6 +36,7 @@ import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/injection_dose_field.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
@@ -171,6 +173,36 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   void _refresh() => setState(() {});
 
+  /// The syringe of the supplies this intake uses, if any.
+  Syringe? get _selectedSyringe {
+    return _selectedConsumables.whereType<Syringe>().firstOrNull;
+  }
+
+  /// An injection is drawn up by volume: its amount is shown in milligrams,
+  /// millilitres and syringe ticks at once.
+  Widget _buildDoseField() {
+    final schedule = widget.schedule;
+    if (schedule.administrationRoute != AdministrationRoute.injection) {
+      return FormTextField(
+        controller: _takenDoseController,
+        label: t.takenAmount,
+        onChanged: _onTakenDoseChanged,
+        inputType: TextInputType.numberWithOptions(decimal: true),
+        suffixText: schedule.molecule.localizedUnit(schedule.dosingBasis),
+        errorText: _takenDoseError,
+        regexFormatter: RegexPatterns.floatNumber,
+      );
+    }
+
+    return InjectionDoseField(
+      mgController: _takenDoseController,
+      scheduleId: schedule.id,
+      syringeId: _selectedSyringe?.id,
+      onChanged: _onTakenDoseChanged,
+      errorText: _takenDoseError,
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -263,15 +295,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            FormTextField(
-                controller: _takenDoseController,
-                label: t.takenAmount,
-                onChanged: _onTakenDoseChanged,
-                inputType: TextInputType.numberWithOptions(decimal: true),
-                suffixText: widget.schedule.molecule
-                    .localizedUnit(widget.schedule.dosingBasis),
-                errorText: _takenDoseError,
-                regexFormatter: RegexPatterns.floatNumber),
+            _buildDoseField(),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),

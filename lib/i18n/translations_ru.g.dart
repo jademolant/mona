@@ -626,6 +626,111 @@ class TranslationsRu extends Translations
   @override
   String mustBeAtMost({required Object max}) => 'Не более чем ${max}';
   @override
+  String get getInvolved => 'Принять участие';
+  @override
+  String get slimeMode => 'Режим слайма';
+  @override
+  String get LevelsCalibration => 'Калибровка';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Калибровать симулятор по анализам крови';
+  @override
+  String get hrtStartDate => 'Дата начала ЗГТ';
+  @override
+  String get hrtStartDateDefault => 'Дата вашего первого приёма';
+  @override
+  String get addWastedAmount => 'Добавить потерянное количество';
+  @override
+  String get clear => 'Очистить';
+  @override
+  String get addDeadSpace => 'Добавить мёртвое пространство';
+  @override
+  String get suggested => 'Рекомендуется';
+  @override
+  String get deadSpaceStandard => 'Стандартный';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe =>
+      'Шприц с малым мёртвым пространством';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle =>
+      'Игла с малым мёртвым пространством';
+  @override
+  String get deadSpaceFixedNeedle => 'Шприц с несъёмной иглой';
+  @override
+  String get deadSpaceCustom => 'Своё значение';
+  @override
+  String get enterDeadSpace => 'Введите мёртвое пространство';
+  @override
+  String get syringeType => 'Тип шприца';
+  @override
+  String get needleType => 'Тип иглы';
+  @override
+  String get notSpecified => 'Не указано';
+  @override
+  String get syringeTypeStandard => 'Стандартный';
+  @override
+  String get syringeTypeLowDeadSpace => 'Малое мёртвое пространство';
+  @override
+  String get syringeTypeFixedNeedle => 'Несъёмная игла';
+  @override
+  String get needleTypeStandard => 'Стандартная';
+  @override
+  String get needleTypeLowDeadSpace => 'Малое мёртвое пространство';
+  @override
+  String get ok => 'ОК';
+  @override
+  String get deliveryFormPump => 'Дозатор';
+  @override
+  String get deliveryFormGram => 'Тюбик';
+  @override
+  String get valueComparisonEqual => 'Равно';
+  @override
+  String get valueComparisonBelow => 'Не выше';
+  @override
+  String get valueComparisonAbove => 'Не ниже';
+  @override
+  String get applicationSites => 'Места нанесения';
+  @override
+  String get applicationSitesInstructions =>
+      'Управляйте местами, которые вы чередуете. Места предлагаются на основе истории ваших приёмов. Удерживайте, чтобы изменить порядок.';
+  @override
+  String get calculatorTickValue => 'Цена одного деления';
+  @override
+  String get calculatorTicks => 'деления';
+  @override
+  String get calculatorMolarMass => 'Молярная масса';
+  @override
+  String get calculatorEnterEstradiol => 'Ваш уровень эстрадиола';
+  @override
+  String get calculatorEnterTestosterone => 'Ваш уровень тестостерона';
+  @override
+  String get levelCalculator => 'Калькулятор уровней';
+  @override
+  String get doseConcentration => 'Концентрация';
+  @override
+  String get decimalSeparator => 'Десятичный разделитель';
+  @override
+  String get decimalPoint => 'Точка (0.5)';
+  @override
+  String get decimalComma => 'Запятая (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Уровни эстрадиола';
+  @override
+  String get levelsWidgetDescription =>
+      'Показывает ваш расчётный уровень эстрадиола около текущего момента';
+  @override
+  String get levelsWidgetPreviewSample => 'Сейчас 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(будущий приём)';
+  @override
+  String get bloodTestSimulated => 'Расчётный';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Не учитывается в калибровке: нет предыдущих приёмов';
+  @override
+  String get bloodTestNotExact =>
+      'Не учитывается в калибровке: значение неточное';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(
         count,
@@ -1160,6 +1265,59 @@ extension on TranslationsRu {
       'unitMicrogramPerDay' => 'мкг/сутки',
       'unitNgPerMl' => 'нг/мл',
       'mustBeAtMost' => ({required Object max}) => 'Не более чем ${max}',
+      'getInvolved' => 'Принять участие',
+      'slimeMode' => 'Режим слайма',
+      'LevelsCalibration' => 'Калибровка',
+      'LevelsCalibrationDescription' =>
+        'Калибровать симулятор по анализам крови',
+      'hrtStartDate' => 'Дата начала ЗГТ',
+      'hrtStartDateDefault' => 'Дата вашего первого приёма',
+      'addWastedAmount' => 'Добавить потерянное количество',
+      'clear' => 'Очистить',
+      'addDeadSpace' => 'Добавить мёртвое пространство',
+      'suggested' => 'Рекомендуется',
+      'deadSpaceStandard' => 'Стандартный',
+      'deadSpaceLowDeadSpaceSyringe' => 'Шприц с малым мёртвым пространством',
+      'deadSpaceLowDeadSpaceNeedle' => 'Игла с малым мёртвым пространством',
+      'deadSpaceFixedNeedle' => 'Шприц с несъёмной иглой',
+      'deadSpaceCustom' => 'Своё значение',
+      'enterDeadSpace' => 'Введите мёртвое пространство',
+      'syringeType' => 'Тип шприца',
+      'needleType' => 'Тип иглы',
+      'notSpecified' => 'Не указано',
+      'syringeTypeStandard' => 'Стандартный',
+      'syringeTypeLowDeadSpace' => 'Малое мёртвое пространство',
+      'syringeTypeFixedNeedle' => 'Несъёмная игла',
+      'needleTypeStandard' => 'Стандартная',
+      'needleTypeLowDeadSpace' => 'Малое мёртвое пространство',
+      'ok' => 'ОК',
+      'deliveryFormPump' => 'Дозатор',
+      'deliveryFormGram' => 'Тюбик',
+      'valueComparisonEqual' => 'Равно',
+      'valueComparisonBelow' => 'Не выше',
+      'valueComparisonAbove' => 'Не ниже',
+      'applicationSites' => 'Места нанесения',
+      'applicationSitesInstructions' =>
+        'Управляйте местами, которые вы чередуете. Места предлагаются на основе истории ваших приёмов. Удерживайте, чтобы изменить порядок.',
+      'calculatorTickValue' => 'Цена одного деления',
+      'calculatorTicks' => 'деления',
+      'calculatorMolarMass' => 'Молярная масса',
+      'calculatorEnterEstradiol' => 'Ваш уровень эстрадиола',
+      'calculatorEnterTestosterone' => 'Ваш уровень тестостерона',
+      'levelCalculator' => 'Калькулятор уровней',
+      'doseConcentration' => 'Концентрация',
+      'decimalSeparator' => 'Десятичный разделитель',
+      'decimalPoint' => 'Точка (0.5)',
+      'decimalComma' => 'Запятая (0,5)',
+      'levelsWidgetTitle' => 'Уровни эстрадиола',
+      'levelsWidgetDescription' =>
+        'Показывает ваш расчётный уровень эстрадиола около текущего момента',
+      'levelsWidgetPreviewSample' => 'Сейчас 182 pg/mL',
+      'chartFutureIntake' => '(будущий приём)',
+      'bloodTestSimulated' => 'Расчётный',
+      'bloodTestMissingIntakes' =>
+        'Не учитывается в калибровке: нет предыдущих приёмов',
+      'bloodTestNotExact' => 'Не учитывается в калибровке: значение неточное',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(
             count,

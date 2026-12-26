@@ -5,4 +5,5 @@
     <color name="hrt_widget_preview_foreground">#FF6750A4</color>
     <color name="hrt_widget_preview_icon_circle">#FFFFD8E4</color>
     <color name="hrt_widget_preview_icon">#FF31111D</color>
+    <color name="hrt_widget_preview_now">#FF7D5260</color>
 </resources>

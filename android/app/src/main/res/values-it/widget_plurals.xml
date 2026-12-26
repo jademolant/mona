@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="on_hrt_for_days">
+        <item quantity="one">In TOS da 1 giorno</item>
+        <item quantity="many">In TOS da %d giorni</item>
+        <item quantity="other">In TOS da %d giorni</item>
+    </plurals>
+    <plurals name="on_hrt_for_weeks">
+        <item quantity="one">In TOS da 1 settimana</item>
+        <item quantity="many">In TOS da %d settimane</item>
+        <item quantity="other">In TOS da %d settimane</item>
+    </plurals>
+    <plurals name="on_hrt_for_months">
+        <item quantity="one">In TOS da 1 mese</item>
+        <item quantity="many">In TOS da %d mesi</item>
+        <item quantity="other">In TOS da %d mesi</item>
+    </plurals>
+    <plurals name="on_hrt_for_years">
+        <item quantity="one">In TOS da 1 anno</item>
+        <item quantity="many">In TOS da %d anni</item>
+        <item quantity="other">In TOS da %d anni</item>
+    </plurals>
+    <plurals name="intakes_logged_count">
+        <item quantity="one">1 dose registrata</item>
+        <item quantity="many">%d dosi registrate</item>
+        <item quantity="other">%d dosi registrate</item>
+    </plurals>
+</resources>

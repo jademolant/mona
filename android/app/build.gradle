@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Thomas "Seremptos"
 // SPDX-FileContributor: Sienna "suprstarrd" M. <business@suprstarrd.com>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -70,7 +71,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.deliacheminot.mona"
+        // A fork can be installed next to Mona by giving its builds their own
+        // identity, in the monaApplicationId and monaAppName properties.
+        applicationId = findProperty('monaApplicationId') ?: "com.deliacheminot.mona"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
@@ -104,6 +107,14 @@ android {
     }
 
     signingConfigs {
+        // A fixed, public key for test builds, so that each APK built by CI
+        // installs over the previous one. Never sign a release with it.
+        debug {
+            storeFile = file('debug.keystore')
+            storePassword = 'android'
+            keyAlias = 'androiddebugkey'
+            keyPassword = 'android'
+        }
         release {
             if (keystorePropertiesFile.exists()) {
                 keyAlias = keystoreProperties['keyAlias']
@@ -125,7 +136,7 @@ android {
             } else {
                 signingConfig signingConfigs.debug
             }
-            resValue 'string', 'app_name', '"Mona"'
+            resValue 'string', 'app_name', "\"${findProperty('monaAppName') ?: 'Mona'}\""
         }
     }
 

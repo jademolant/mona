@@ -18,6 +18,10 @@ class HomeWidgetService {
   static const String _qualifiedAndroidName =
       'com.deliacheminot.mona.HrtGlanceReceiver';
 
+  /// The host of the address a tap on the widget opens the app with. The
+  /// widget names it too, in HrtGlanceWidget.kt.
+  static const String levelsLaunchHost = 'levels';
+
   @visibleForTesting
   static bool Function()? isPlatformSupported = () => isAndroid;
 
@@ -37,12 +41,14 @@ class HomeWidgetService {
     MedicationIntakeProvider medicationIntakeProvider,
     LocaleProvider localeProvider, {
     Date? hrtStartDate,
+    String? levels,
   }) async {
     if (medicationIntakeProvider.isLoading) return;
     await syncHrtTimeWidget(
       firstDate: hrtStartDate ?? medicationIntakeProvider.firstTakenLocalDate,
       locale: localeProvider.locale,
       intakeCount: medicationIntakeProvider.takenIntakes.length,
+      levels: levels,
     );
   }
 
@@ -50,6 +56,7 @@ class HomeWidgetService {
     required Date? firstDate,
     required Locale locale,
     required int intakeCount,
+    String? levels,
   }) async {
     final supported = isPlatformSupported?.call() ?? isAndroid;
     if (!supported) return;
@@ -62,6 +69,7 @@ class HomeWidgetService {
     await _saveWidgetData('hrt_first_date', firstDateIso);
     await _saveWidgetData('app_locale', locale.languageCode);
     await _saveWidgetData('hrt_intake_count', intakeCount.toString());
+    await _saveWidgetData('e2_levels', levels);
     await _updateWidget(qualifiedAndroidName: _qualifiedAndroidName);
   }
 }

@@ -427,5 +427,22 @@
   "invalidTotalAmount": "Méid iomlán neamhbhailí",
   "cannotExceedTotalCapacity": "Ní féidir leis an toilleadh iomlán a shárú",
   "hrtStartDate": "Dáta thús TAH",
-  "hrtStartDateDefault": "Dáta do chéad iontógála"
+  "hrtStartDateDefault": "Dáta do chéad iontógála",
+  "calculatorTickValue": "Luach marc amháin",
+  "calculatorTicks": "marcanna",
+  "calculatorMolarMass": "Mais mhólach",
+  "calculatorEnterEstradiol": "Do leibhéal éastraidé-óil",
+  "calculatorEnterTestosterone": "Do leibhéal téististéaróin",
+  "levelCalculator": "Áireamhán leibhéal",
+  "doseConcentration": "Tiúchan",
+  "decimalSeparator": "Deighilteoir deachúil",
+  "decimalPoint": "Pointe (0.5)",
+  "decimalComma": "Camóg (0,5)",
+  "levelsWidgetTitle": "Leibhéil éastraidé-óil",
+  "levelsWidgetDescription": "Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair",
+  "levelsWidgetPreviewSample": "Anois 182 pg/mL",
+  "chartFutureIntake": "(dáileog le teacht)",
+  "bloodTestSimulated": "Insamhlaithe",
+  "bloodTestMissingIntakes": "Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh",
+  "bloodTestNotExact": "Ní úsáidtear le calabrú: níl an leibhéal beacht"
 }

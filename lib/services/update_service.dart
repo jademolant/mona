@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Hexyliae
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -16,8 +17,13 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:pub_semver/pub_semver.dart';
 
 class UpdateService {
+  // A fork looks for its own releases.
+  static const String _repository = String.fromEnvironment(
+    'UPDATE_REPOSITORY',
+    defaultValue: 'mona-hrt/mona',
+  );
   static const String _releaseUrl =
-      'https://api.github.com/repos/mona-hrt/mona/releases/latest';
+      'https://api.github.com/repos/$_repository/releases/latest';
 
   Future<Map<String, dynamic>?> _fetchLatestRelease() async {
     final response = await http.get(Uri.parse(_releaseUrl));

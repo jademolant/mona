@@ -994,6 +994,60 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Cannot exceed total capacity'
   String get cannotExceedTotalCapacity => 'Cannot exceed total capacity';
 
+  /// en: 'Value of 1 tick'
+  String get calculatorTickValue => 'Value of 1 tick';
+
+  /// en: 'ticks'
+  String get calculatorTicks => 'ticks';
+
+  /// en: 'Molar mass'
+  String get calculatorMolarMass => 'Molar mass';
+
+  /// en: 'Your estradiol level'
+  String get calculatorEnterEstradiol => 'Your estradiol level';
+
+  /// en: 'Your testosterone level'
+  String get calculatorEnterTestosterone => 'Your testosterone level';
+
+  /// en: 'Level calculator'
+  String get levelCalculator => 'Level calculator';
+
+  /// en: 'Concentration'
+  String get doseConcentration => 'Concentration';
+
+  /// en: 'Decimal separator'
+  String get decimalSeparator => 'Decimal separator';
+
+  /// en: 'Point (0.5)'
+  String get decimalPoint => 'Point (0.5)';
+
+  /// en: 'Comma (0,5)'
+  String get decimalComma => 'Comma (0,5)';
+
+  /// en: 'Estradiol levels'
+  String get levelsWidgetTitle => 'Estradiol levels';
+
+  /// en: 'Show your estimated estradiol level around now'
+  String get levelsWidgetDescription =>
+      'Show your estimated estradiol level around now';
+
+  /// en: 'Now 182 pg/mL'
+  String get levelsWidgetPreviewSample => 'Now 182 pg/mL';
+
+  /// en: '(future intake)'
+  String get chartFutureIntake => '(future intake)';
+
+  /// en: 'Simulated'
+  String get bloodTestSimulated => 'Simulated';
+
+  /// en: 'Not used to calibrate: earlier intakes are missing'
+  String get bloodTestMissingIntakes =>
+      'Not used to calibrate: earlier intakes are missing';
+
+  /// en: 'Not used to calibrate: the level is not exact'
+  String get bloodTestNotExact =>
+      'Not used to calibrate: the level is not exact';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1537,6 +1591,25 @@ extension on Translations {
       'mustBeAtMost' => ({required Object max}) => 'Must be at most ${max}',
       'invalidTotalAmount' => 'Invalid total amount',
       'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
+      'calculatorTickValue' => 'Value of 1 tick',
+      'calculatorTicks' => 'ticks',
+      'calculatorMolarMass' => 'Molar mass',
+      'calculatorEnterEstradiol' => 'Your estradiol level',
+      'calculatorEnterTestosterone' => 'Your testosterone level',
+      'levelCalculator' => 'Level calculator',
+      'doseConcentration' => 'Concentration',
+      'decimalSeparator' => 'Decimal separator',
+      'decimalPoint' => 'Point (0.5)',
+      'decimalComma' => 'Comma (0,5)',
+      'levelsWidgetTitle' => 'Estradiol levels',
+      'levelsWidgetDescription' =>
+        'Show your estimated estradiol level around now',
+      'levelsWidgetPreviewSample' => 'Now 182 pg/mL',
+      'chartFutureIntake' => '(future intake)',
+      'bloodTestSimulated' => 'Simulated',
+      'bloodTestMissingIntakes' =>
+        'Not used to calibrate: earlier intakes are missing',
+      'bloodTestNotExact' => 'Not used to calibrate: the level is not exact',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

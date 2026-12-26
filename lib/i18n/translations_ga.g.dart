@@ -700,6 +700,43 @@ class TranslationsGa extends Translations
   @override
   String get hrtStartDateDefault => 'Dáta do chéad iontógála';
   @override
+  String get calculatorTickValue => 'Luach marc amháin';
+  @override
+  String get calculatorTicks => 'marcanna';
+  @override
+  String get calculatorMolarMass => 'Mais mhólach';
+  @override
+  String get calculatorEnterEstradiol => 'Do leibhéal éastraidé-óil';
+  @override
+  String get calculatorEnterTestosterone => 'Do leibhéal téististéaróin';
+  @override
+  String get levelCalculator => 'Áireamhán leibhéal';
+  @override
+  String get doseConcentration => 'Tiúchan';
+  @override
+  String get decimalSeparator => 'Deighilteoir deachúil';
+  @override
+  String get decimalPoint => 'Pointe (0.5)';
+  @override
+  String get decimalComma => 'Camóg (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Leibhéil éastraidé-óil';
+  @override
+  String get levelsWidgetDescription =>
+      'Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair';
+  @override
+  String get levelsWidgetPreviewSample => 'Anois 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(dáileog le teacht)';
+  @override
+  String get bloodTestSimulated => 'Insamhlaithe';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh';
+  @override
+  String get bloodTestNotExact =>
+      'Ní úsáidtear le calabrú: níl an leibhéal beacht';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
@@ -1300,6 +1337,25 @@ extension on TranslationsGa {
         'Ní féidir leis an toilleadh iomlán a shárú',
       'hrtStartDate' => 'Dáta thús TAH',
       'hrtStartDateDefault' => 'Dáta do chéad iontógála',
+      'calculatorTickValue' => 'Luach marc amháin',
+      'calculatorTicks' => 'marcanna',
+      'calculatorMolarMass' => 'Mais mhólach',
+      'calculatorEnterEstradiol' => 'Do leibhéal éastraidé-óil',
+      'calculatorEnterTestosterone' => 'Do leibhéal téististéaróin',
+      'levelCalculator' => 'Áireamhán leibhéal',
+      'doseConcentration' => 'Tiúchan',
+      'decimalSeparator' => 'Deighilteoir deachúil',
+      'decimalPoint' => 'Pointe (0.5)',
+      'decimalComma' => 'Camóg (0,5)',
+      'levelsWidgetTitle' => 'Leibhéil éastraidé-óil',
+      'levelsWidgetDescription' =>
+        'Taispeáin do leibhéal measta éastraidé-óil thart ar an am i láthair',
+      'levelsWidgetPreviewSample' => 'Anois 182 pg/mL',
+      'chartFutureIntake' => '(dáileog le teacht)',
+      'bloodTestSimulated' => 'Insamhlaithe',
+      'bloodTestMissingIntakes' =>
+        'Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh',
+      'bloodTestNotExact' => 'Ní úsáidtear le calabrú: níl an leibhéal beacht',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,

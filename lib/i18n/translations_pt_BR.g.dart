@@ -639,6 +639,98 @@ class TranslationsPtBr extends TranslationsPt
   @override
   String get subcutaneous => 'Subcutânea';
   @override
+  String get LevelsCalibration => 'Calibração';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Calibrar o simulador com base nos exames de sangue';
+  @override
+  String get hrtStartDate => 'Data de início da TH';
+  @override
+  String get hrtStartDateDefault => 'Data da sua primeira dose';
+  @override
+  String get addWastedAmount => 'Adicionar quantidade desperdiçada';
+  @override
+  String get clear => 'Limpar';
+  @override
+  String get addDeadSpace => 'Adicionar espaço morto';
+  @override
+  String get suggested => 'Sugerido';
+  @override
+  String get deadSpaceStandard => 'Padrão';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Seringa de baixo espaço morto';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Agulha de baixo espaço morto';
+  @override
+  String get deadSpaceFixedNeedle => 'Seringa de agulha fixa';
+  @override
+  String get deadSpaceCustom => 'Personalizado';
+  @override
+  String get enterDeadSpace => 'Informe um espaço morto';
+  @override
+  String get syringeType => 'Tipo de seringa';
+  @override
+  String get needleType => 'Tipo de agulha';
+  @override
+  String get notSpecified => 'Não especificado';
+  @override
+  String get syringeTypeStandard => 'Padrão';
+  @override
+  String get syringeTypeLowDeadSpace => 'Baixo espaço morto';
+  @override
+  String get syringeTypeFixedNeedle => 'Agulha fixa';
+  @override
+  String get needleTypeStandard => 'Padrão';
+  @override
+  String get needleTypeLowDeadSpace => 'Baixo espaço morto';
+  @override
+  String get ok => 'OK';
+  @override
+  String get deliveryFormGram => 'Tubo';
+  @override
+  String get valueComparisonEqual => 'Igual a';
+  @override
+  String get valueComparisonBelow => 'Igual ou abaixo de';
+  @override
+  String get valueComparisonAbove => 'Igual ou acima de';
+  @override
+  String get calculatorTickValue => 'Valor de 1 tracinho';
+  @override
+  String get calculatorTicks => 'tracinhos';
+  @override
+  String get calculatorMolarMass => 'Massa molar';
+  @override
+  String get calculatorEnterEstradiol => 'Seu nível de estradiol';
+  @override
+  String get calculatorEnterTestosterone => 'Seu nível de testosterona';
+  @override
+  String get levelCalculator => 'Calculadora de níveis';
+  @override
+  String get doseConcentration => 'Concentração';
+  @override
+  String get decimalSeparator => 'Separador decimal';
+  @override
+  String get decimalPoint => 'Ponto (0.5)';
+  @override
+  String get decimalComma => 'Vírgula (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Níveis de estradiol';
+  @override
+  String get levelsWidgetDescription =>
+      'Mostra seu nível estimado de estradiol em torno de agora';
+  @override
+  String get levelsWidgetPreviewSample => 'Agora 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(dose futura)';
+  @override
+  String get bloodTestSimulated => 'Simulado';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Não usado para calibrar: faltam doses anteriores';
+  @override
+  String get bloodTestNotExact =>
+      'Não usado para calibrar: o nível não é exato';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
         count,
@@ -1157,6 +1249,53 @@ extension on TranslationsPtBr {
       'injectionType' => 'Tipo de injeção',
       'intramuscular' => 'Intramuscular',
       'subcutaneous' => 'Subcutânea',
+      'LevelsCalibration' => 'Calibração',
+      'LevelsCalibrationDescription' =>
+        'Calibrar o simulador com base nos exames de sangue',
+      'hrtStartDate' => 'Data de início da TH',
+      'hrtStartDateDefault' => 'Data da sua primeira dose',
+      'addWastedAmount' => 'Adicionar quantidade desperdiçada',
+      'clear' => 'Limpar',
+      'addDeadSpace' => 'Adicionar espaço morto',
+      'suggested' => 'Sugerido',
+      'deadSpaceStandard' => 'Padrão',
+      'deadSpaceLowDeadSpaceSyringe' => 'Seringa de baixo espaço morto',
+      'deadSpaceLowDeadSpaceNeedle' => 'Agulha de baixo espaço morto',
+      'deadSpaceFixedNeedle' => 'Seringa de agulha fixa',
+      'deadSpaceCustom' => 'Personalizado',
+      'enterDeadSpace' => 'Informe um espaço morto',
+      'syringeType' => 'Tipo de seringa',
+      'needleType' => 'Tipo de agulha',
+      'notSpecified' => 'Não especificado',
+      'syringeTypeStandard' => 'Padrão',
+      'syringeTypeLowDeadSpace' => 'Baixo espaço morto',
+      'syringeTypeFixedNeedle' => 'Agulha fixa',
+      'needleTypeStandard' => 'Padrão',
+      'needleTypeLowDeadSpace' => 'Baixo espaço morto',
+      'ok' => 'OK',
+      'deliveryFormGram' => 'Tubo',
+      'valueComparisonEqual' => 'Igual a',
+      'valueComparisonBelow' => 'Igual ou abaixo de',
+      'valueComparisonAbove' => 'Igual ou acima de',
+      'calculatorTickValue' => 'Valor de 1 tracinho',
+      'calculatorTicks' => 'tracinhos',
+      'calculatorMolarMass' => 'Massa molar',
+      'calculatorEnterEstradiol' => 'Seu nível de estradiol',
+      'calculatorEnterTestosterone' => 'Seu nível de testosterona',
+      'levelCalculator' => 'Calculadora de níveis',
+      'doseConcentration' => 'Concentração',
+      'decimalSeparator' => 'Separador decimal',
+      'decimalPoint' => 'Ponto (0.5)',
+      'decimalComma' => 'Vírgula (0,5)',
+      'levelsWidgetTitle' => 'Níveis de estradiol',
+      'levelsWidgetDescription' =>
+        'Mostra seu nível estimado de estradiol em torno de agora',
+      'levelsWidgetPreviewSample' => 'Agora 182 pg/mL',
+      'chartFutureIntake' => '(dose futura)',
+      'bloodTestSimulated' => 'Simulado',
+      'bloodTestMissingIntakes' =>
+        'Não usado para calibrar: faltam doses anteriores',
+      'bloodTestNotExact' => 'Não usado para calibrar: o nível não é exato',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
             count,

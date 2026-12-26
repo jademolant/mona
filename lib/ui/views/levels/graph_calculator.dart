@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: alix "a1ix2"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -12,6 +13,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/intake_params.dart';
+import 'package:mona/data/model/calculator/level_uncertainty.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/units.dart';
@@ -24,6 +26,12 @@ extension BloodTestLookup on List<BloodTest> {
           .comparison ??
       ValueComparison.equal;
 }
+
+/// A taken intake and where it sits on the level curve.
+typedef IntakeMarker = ({MedicationIntake intake, FlSpot spot});
+
+/// The bounds of the uncertainty band around the level curve.
+typedef BandSpots = ({List<FlSpot> low, List<FlSpot> high});
 
 class GraphCalculator {
   double totalConcentrationAtTime(
@@ -54,6 +62,58 @@ class GraphCalculator {
     }
 
     return points.map((p) => FlSpot(p.x.toDouble(), p.y.toDouble())).toList();
+  }
+
+  /// One marker on the level curve for each simulated intake taken between
+  /// [tMin] and [tMax].
+  List<IntakeMarker> generateIntakeMarkers(
+    List<MedicationIntake> intakes,
+    EstradiolUnit unit, {
+    double factor = 1.0,
+    required DateTime tMin,
+    required DateTime tMax,
+  }) {
+    final simulation = HormoneSimulation(intakes, defaultInjectionParams);
+    final markers = <IntakeMarker>[];
+
+    for (final intake in intakes) {
+      if (!isSimulated(intake)) continue;
+
+      final taken = intake.takenDateTime!;
+      if (taken.isBefore(tMin) || taken.isAfter(tMax)) continue;
+
+      final level = _levelAt(simulation, taken, unit) * factor;
+      markers.add((intake: intake, spot: FlSpot(chartX(taken), level)));
+    }
+
+    return markers;
+  }
+
+  /// The band of plausible levels around the level curve between [tMin] and
+  /// [tMax].
+  BandSpots generateBandSpots(
+    List<MedicationIntake> intakes,
+    EstradiolUnit unit,
+    LevelUncertainty uncertainty, {
+    double factor = 1.0,
+    required DateTime tMin,
+    required DateTime tMax,
+    int numPoints = 300,
+  }) {
+    final BandSpots band = (low: <FlSpot>[], high: <FlSpot>[]);
+    if (intakes.isEmpty) return band;
+
+    final simulation = HormoneSimulation(intakes, defaultInjectionParams);
+
+    for (int i = 0; i <= numPoints; i++) {
+      final t = tMin.add(tMax.difference(tMin) * (i / numPoints));
+      final level = _levelAt(simulation, t, unit) * factor;
+      final spread = uncertainty.relativeBandAt(t);
+      band.low.add(FlSpot(chartX(t), level * spread.low));
+      band.high.add(FlSpot(chartX(t), level * spread.high));
+    }
+
+    return band;
   }
 
   double _levelAt(

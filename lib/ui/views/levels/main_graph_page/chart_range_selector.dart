@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Alice Lorido "yakissa" <alice@lori.do>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -8,7 +9,8 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/i18n/translations.g.dart';
 
 class ChartRangeSelector extends StatelessWidget {
-  final int index;
+  /// The selected range, or null when the chart shows none of them.
+  final int? index;
   final ValueChanged<int> onIndexChanged;
 
   const ChartRangeSelector({
