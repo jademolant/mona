@@ -14,6 +14,7 @@ import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
 import 'package:mona/ui/views/levels/level_calculator_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
+import 'package:mona/ui/widgets/schedules_button.dart';
 import 'home/home_page.dart';
 import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
@@ -46,6 +47,7 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
       icon: Symbols.event_rounded,
       navKey: const ValueKey('navTabIntakes'),
       backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+      buildActions: (context) => const [SchedulesButton()],
       buildFab: (context) => FloatingActionButton(
         tooltip: t.takeAnIntake,
         onPressed: () {

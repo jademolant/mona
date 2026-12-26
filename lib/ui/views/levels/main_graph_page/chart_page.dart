@@ -7,12 +7,10 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_date_buttons.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_graph.dart';
@@ -21,6 +19,7 @@ import 'package:mona/ui/views/levels/main_graph_page/chart_viewport.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
+import 'package:mona/ui/widgets/schedules_button.dart';
 import 'package:provider/provider.dart';
 
 class ChartPage extends StatefulWidget {
@@ -54,13 +53,7 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
       child: Scaffold(
         appBar: AppBar(
           title: Text(t.estradiolLevelsTitle),
-          actions: [
-            IconButton(
-              icon: Icon(Symbols.event_repeat_rounded),
-              tooltip: t.schedules,
-              onPressed: _openSchedules,
-            ),
-          ],
+          actions: const [SchedulesButton()],
         ),
         body: Consumer<MedicationIntakeProvider>(
             builder: (context, medicationIntakeProvider, child) {
@@ -124,13 +117,6 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
           );
         }),
       ),
-    );
-  }
-
-  /// The schedules say which injection the forecast counts in.
-  void _openSchedules() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (context) => SchedulesPage()),
     );
   }
 
