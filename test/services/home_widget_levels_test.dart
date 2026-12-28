@@ -130,9 +130,13 @@ void main() {
       Date date, {
       AdministrationRoute route = AdministrationRoute.injection,
       Ester? ester = Ester.valerate,
+      SchedulingStrategy? scheduling,
+      Date? startDate,
     }) {
       return IntakeSlot(
         schedule: aMedicationSchedule(
+          scheduling: scheduling,
+          startDate: startDate,
           administrationRoute: route,
           ester: ester,
           dose: Decimal.fromInt(4),
@@ -192,11 +196,51 @@ void main() {
       });
     });
 
-    test('is today for an injection that is late', () {
+    test('is today for a late one counted from the last intake', () {
       withClock(Clock.fixed(morning), () {
-        final slots = [slot(ScheduleStatus.overdue, inDays(-3))];
+        const everyFiveDays = DynamicIntervalSchedule(intervalDays: 5);
+        final slots = [
+          slot(
+            ScheduleStatus.overdue,
+            inDays(-3),
+            scheduling: everyFiveDays,
+          ),
+        ];
 
         expect(momentOf(slots), Date.today().toDateTime().toUtc());
+      });
+    });
+
+    test('is the next weekday for a weekly one that was missed', () {
+      withClock(Clock.fixed(morning), () {
+        // The morning is a Monday.
+        const onWednesdays = WeeklySchedule(daysOfWeek: [DateTime.wednesday]);
+        final slots = [
+          slot(
+            ScheduleStatus.overdue,
+            inDays(-5),
+            scheduling: onWednesdays,
+            startDate: inDays(-30),
+          ),
+        ];
+
+        expect(momentOf(slots), inDays(2).toDateTime().toUtc());
+      });
+    });
+
+    test('is the next day of a fixed interval that was missed', () {
+      withClock(Clock.fixed(morning), () {
+        const everyWeek = IntervalDaysSchedule(intervalDays: 7);
+        final slots = [
+          slot(
+            ScheduleStatus.overdue,
+            inDays(-3),
+            scheduling: everyWeek,
+            startDate: inDays(-10),
+          ),
+        ];
+
+        expect(momentOf(slots), inDays(4).toDateTime().toUtc());
       });
     });
 

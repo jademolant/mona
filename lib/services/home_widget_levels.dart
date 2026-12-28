@@ -29,7 +29,8 @@ const Duration levelsWidgetStep = Duration(hours: 3);
 
 /// The next injection the schedules ask for, as the intake it will be once
 /// taken, if its level can be simulated. One without a time is due at midday,
-/// and one whose moment has passed is due now.
+/// and one whose moment has passed is due now, unless its schedule has days of
+/// its own: then it waits for the next of them.
 MedicationIntake? nextScheduledInjection(List<IntakeSlot> slots) {
   final now = clock.now();
   MedicationIntake? next;
@@ -89,6 +90,9 @@ Date? _dayStillToCome(IntakeSlot slot) {
     case ScheduleStatus.taken:
       return _dayAfterToday(slot);
     case ScheduleStatus.overdue:
+      // Days counted from the last intake wait for it to be taken.
+      final waits = slot.schedule.scheduling is DynamicIntervalSchedule;
+      return waits ? Date.today() : _dayAfterToday(slot);
     case ScheduleStatus.todayOverdue:
     case ScheduleStatus.todayEarly:
     case ScheduleStatus.today:
@@ -97,7 +101,7 @@ Date? _dayStillToCome(IntakeSlot slot) {
   }
 }
 
-/// Today's intake is done: the one after it is the next.
+/// Nothing is left to take today: the next day of the schedule.
 Date? _dayAfterToday(IntakeSlot slot) {
   final startDate = slot.schedule.startDate;
   final days = switch (slot.schedule.scheduling) {
