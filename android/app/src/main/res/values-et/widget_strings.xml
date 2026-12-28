@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">Östradiooli tasemed</string>
+    <string name="hrt_widget_description">Näitab sinu hinnangulist östradiooli taset praeguse hetke ümber</string>
+    <string name="hrt_home_widget_placeholder">Esimese manustamise kirjapanekuks ava Mona</string>
+    <string name="hrt_widget_preview_level_sample">Praegu 182 pg/mL</string>
+</resources>

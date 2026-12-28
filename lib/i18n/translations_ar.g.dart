@@ -645,6 +645,89 @@ class TranslationsAr extends Translations
   @override
   String get cannotExceedTotalCapacity => 'لا يمكن تجاوز السعة الإجمالية';
   @override
+  String get LevelsCalibration => 'المعايرة';
+  @override
+  String get LevelsCalibrationDescription =>
+      'معايرة المحاكي بناءً على تحاليل الدم';
+  @override
+  String get hrtStartDate => 'تاريخ بدء العلاج الهرموني';
+  @override
+  String get hrtStartDateDefault => 'تاريخ أول جرعة لك';
+  @override
+  String get addWastedAmount => 'إضافة كمية مهدرة';
+  @override
+  String get clear => 'مسح';
+  @override
+  String get addDeadSpace => 'إضافة حيز ميت';
+  @override
+  String get suggested => 'مقترح';
+  @override
+  String get deadSpaceStandard => 'قياسي';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'محقنة منخفضة الحيز الميت';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'إبرة منخفضة الحيز الميت';
+  @override
+  String get deadSpaceFixedNeedle => 'محقنة بإبرة ثابتة';
+  @override
+  String get deadSpaceCustom => 'مخصص';
+  @override
+  String get enterDeadSpace => 'أدخل الحيز الميت';
+  @override
+  String get syringeType => 'نوع المحقنة';
+  @override
+  String get needleType => 'نوع الإبرة';
+  @override
+  String get notSpecified => 'غير محدد';
+  @override
+  String get syringeTypeStandard => 'قياسية';
+  @override
+  String get syringeTypeLowDeadSpace => 'حيز ميت منخفض';
+  @override
+  String get syringeTypeFixedNeedle => 'إبرة ثابتة';
+  @override
+  String get needleTypeStandard => 'قياسية';
+  @override
+  String get needleTypeLowDeadSpace => 'حيز ميت منخفض';
+  @override
+  String get ok => 'موافق';
+  @override
+  String get calculatorTickValue => 'قيمة الشرطة الواحدة';
+  @override
+  String get calculatorTicks => 'شرطات';
+  @override
+  String get calculatorMolarMass => 'الكتلة المولية';
+  @override
+  String get calculatorEnterEstradiol => 'مستوى الإستراديول لديك';
+  @override
+  String get calculatorEnterTestosterone => 'مستوى التستوستيرون لديك';
+  @override
+  String get levelCalculator => 'حاسبة المستويات';
+  @override
+  String get doseConcentration => 'التركيز';
+  @override
+  String get decimalSeparator => 'الفاصل العشري';
+  @override
+  String get decimalPoint => 'نقطة (0.5)';
+  @override
+  String get decimalComma => 'فاصلة (0,5)';
+  @override
+  String get levelsWidgetTitle => 'مستويات الإستراديول';
+  @override
+  String get levelsWidgetDescription =>
+      'يعرض مستوى الإستراديول التقديري لديك حول الوقت الحالي';
+  @override
+  String get levelsWidgetPreviewSample => 'الآن 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(جرعة قادمة)';
+  @override
+  String get bloodTestSimulated => 'المُحاكى';
+  @override
+  String get bloodTestMissingIntakes =>
+      'لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة';
+  @override
+  String get bloodTestNotExact => 'لا يُستخدم للمعايرة: المستوى غير دقيق';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
         count,
@@ -1237,6 +1320,48 @@ extension on TranslationsAr {
           'يجب ألا تتجاوز القيمة ${max}',
       'invalidTotalAmount' => 'الكمية الإجمالية غير صالحة',
       'cannotExceedTotalCapacity' => 'لا يمكن تجاوز السعة الإجمالية',
+      'LevelsCalibration' => 'المعايرة',
+      'LevelsCalibrationDescription' => 'معايرة المحاكي بناءً على تحاليل الدم',
+      'hrtStartDate' => 'تاريخ بدء العلاج الهرموني',
+      'hrtStartDateDefault' => 'تاريخ أول جرعة لك',
+      'addWastedAmount' => 'إضافة كمية مهدرة',
+      'clear' => 'مسح',
+      'addDeadSpace' => 'إضافة حيز ميت',
+      'suggested' => 'مقترح',
+      'deadSpaceStandard' => 'قياسي',
+      'deadSpaceLowDeadSpaceSyringe' => 'محقنة منخفضة الحيز الميت',
+      'deadSpaceLowDeadSpaceNeedle' => 'إبرة منخفضة الحيز الميت',
+      'deadSpaceFixedNeedle' => 'محقنة بإبرة ثابتة',
+      'deadSpaceCustom' => 'مخصص',
+      'enterDeadSpace' => 'أدخل الحيز الميت',
+      'syringeType' => 'نوع المحقنة',
+      'needleType' => 'نوع الإبرة',
+      'notSpecified' => 'غير محدد',
+      'syringeTypeStandard' => 'قياسية',
+      'syringeTypeLowDeadSpace' => 'حيز ميت منخفض',
+      'syringeTypeFixedNeedle' => 'إبرة ثابتة',
+      'needleTypeStandard' => 'قياسية',
+      'needleTypeLowDeadSpace' => 'حيز ميت منخفض',
+      'ok' => 'موافق',
+      'calculatorTickValue' => 'قيمة الشرطة الواحدة',
+      'calculatorTicks' => 'شرطات',
+      'calculatorMolarMass' => 'الكتلة المولية',
+      'calculatorEnterEstradiol' => 'مستوى الإستراديول لديك',
+      'calculatorEnterTestosterone' => 'مستوى التستوستيرون لديك',
+      'levelCalculator' => 'حاسبة المستويات',
+      'doseConcentration' => 'التركيز',
+      'decimalSeparator' => 'الفاصل العشري',
+      'decimalPoint' => 'نقطة (0.5)',
+      'decimalComma' => 'فاصلة (0,5)',
+      'levelsWidgetTitle' => 'مستويات الإستراديول',
+      'levelsWidgetDescription' =>
+        'يعرض مستوى الإستراديول التقديري لديك حول الوقت الحالي',
+      'levelsWidgetPreviewSample' => 'الآن 182 pg/mL',
+      'chartFutureIntake' => '(جرعة قادمة)',
+      'bloodTestSimulated' => 'المُحاكى',
+      'bloodTestMissingIntakes' =>
+        'لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة',
+      'bloodTestNotExact' => 'لا يُستخدم للمعايرة: المستوى غير دقيق',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
             count,

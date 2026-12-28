@@ -617,6 +617,121 @@ class TranslationsSq extends Translations
   String mustBeAtMost({required Object max}) =>
       'Duhet të jetë më së shumti ${max}';
   @override
+  String get getInvolved => 'Përfshihu';
+  @override
+  String get reportBug => 'Raporto një gabim';
+  @override
+  String get reportBugDescription => 'Hap një çështje në GitHub';
+  @override
+  String get translateApp => 'Përkthe aplikacionin';
+  @override
+  String get translateAppDescription =>
+      'Ndihmo në përkthimin e Mona në Weblate';
+  @override
+  String get missingTranslation => 'Mungon ndonjë përkthim?';
+  @override
+  String get donate => 'Dhuro';
+  @override
+  String get donateDescription => 'Mbështet Mona në Ko-fi';
+  @override
+  String get LevelsCalibration => 'Kalibrimi';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Kalibro simuluesin sipas analizave të gjakut';
+  @override
+  String get hrtStartDate => 'Data e fillimit të HRT';
+  @override
+  String get hrtStartDateDefault => 'Data e marrjes suaj të parë';
+  @override
+  String get addWastedAmount => 'Shto sasi të humbur';
+  @override
+  String get clear => 'Pastro';
+  @override
+  String get addDeadSpace => 'Shto hapësirë të vdekur';
+  @override
+  String get suggested => 'E sugjeruar';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe =>
+      'Shiringë me hapësirë të vdekur të ulët';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle =>
+      'Gjilpërë me hapësirë të vdekur të ulët';
+  @override
+  String get deadSpaceFixedNeedle => 'Shiringë me gjilpërë të fiksuar';
+  @override
+  String get deadSpaceCustom => 'E personalizuar';
+  @override
+  String get enterDeadSpace => 'Vendos një hapësirë të vdekur';
+  @override
+  String get injectionType => 'Lloji i injeksionit';
+  @override
+  String get intramuscular => 'Intramuskular';
+  @override
+  String get subcutaneous => 'Nënlëkuror';
+  @override
+  String get syringeType => 'Lloji i shiringës';
+  @override
+  String get needleType => 'Lloji i gjilpërës';
+  @override
+  String get notSpecified => 'E papërcaktuar';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Hapësirë e vdekur e ulët';
+  @override
+  String get syringeTypeFixedNeedle => 'Gjilpërë e fiksuar';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Hapësirë e vdekur e ulët';
+  @override
+  String get ok => 'OK';
+  @override
+  String get valueComparisonEqual => 'E barabartë me';
+  @override
+  String get valueComparisonBelow => 'E barabartë ose më e ulët se';
+  @override
+  String get valueComparisonAbove => 'E barabartë ose më e lartë se';
+  @override
+  String get calculatorTickValue => 'Vlera e 1 vize';
+  @override
+  String get calculatorTicks => 'viza';
+  @override
+  String get calculatorMolarMass => 'Masa molare';
+  @override
+  String get calculatorEnterEstradiol => 'Niveli juaj i estradiolit';
+  @override
+  String get calculatorEnterTestosterone => 'Niveli juaj i testosteronit';
+  @override
+  String get levelCalculator => 'Llogaritësi i niveleve';
+  @override
+  String get doseConcentration => 'Përqendrimi';
+  @override
+  String get decimalSeparator => 'Ndarësi dhjetor';
+  @override
+  String get decimalPoint => 'Pikë (0.5)';
+  @override
+  String get decimalComma => 'Presje (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Nivelet e estradiolit';
+  @override
+  String get levelsWidgetDescription =>
+      'Shfaq nivelin tuaj të vlerësuar të estradiolit rreth këtij çasti';
+  @override
+  String get levelsWidgetPreviewSample => 'Tani 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(marrje e ardhshme)';
+  @override
+  String get bloodTestSimulated => 'I simuluar';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme';
+  @override
+  String get bloodTestNotExact =>
+      'Nuk përdoret për kalibrim: niveli nuk është i saktë';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
         count,
@@ -1099,6 +1214,65 @@ extension on TranslationsSq {
         'Menaxho vendet ndërmjet të cilave alternon. Vendet sugjerohen bazuar në historikun e marrjeve të tua. Shtyp gjatë për t\'i rirenditur.',
       'mustBeAtMost' => ({required Object max}) =>
           'Duhet të jetë më së shumti ${max}',
+      'getInvolved' => 'Përfshihu',
+      'reportBug' => 'Raporto një gabim',
+      'reportBugDescription' => 'Hap një çështje në GitHub',
+      'translateApp' => 'Përkthe aplikacionin',
+      'translateAppDescription' => 'Ndihmo në përkthimin e Mona në Weblate',
+      'missingTranslation' => 'Mungon ndonjë përkthim?',
+      'donate' => 'Dhuro',
+      'donateDescription' => 'Mbështet Mona në Ko-fi',
+      'LevelsCalibration' => 'Kalibrimi',
+      'LevelsCalibrationDescription' =>
+        'Kalibro simuluesin sipas analizave të gjakut',
+      'hrtStartDate' => 'Data e fillimit të HRT',
+      'hrtStartDateDefault' => 'Data e marrjes suaj të parë',
+      'addWastedAmount' => 'Shto sasi të humbur',
+      'clear' => 'Pastro',
+      'addDeadSpace' => 'Shto hapësirë të vdekur',
+      'suggested' => 'E sugjeruar',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' =>
+        'Shiringë me hapësirë të vdekur të ulët',
+      'deadSpaceLowDeadSpaceNeedle' => 'Gjilpërë me hapësirë të vdekur të ulët',
+      'deadSpaceFixedNeedle' => 'Shiringë me gjilpërë të fiksuar',
+      'deadSpaceCustom' => 'E personalizuar',
+      'enterDeadSpace' => 'Vendos një hapësirë të vdekur',
+      'injectionType' => 'Lloji i injeksionit',
+      'intramuscular' => 'Intramuskular',
+      'subcutaneous' => 'Nënlëkuror',
+      'syringeType' => 'Lloji i shiringës',
+      'needleType' => 'Lloji i gjilpërës',
+      'notSpecified' => 'E papërcaktuar',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Hapësirë e vdekur e ulët',
+      'syringeTypeFixedNeedle' => 'Gjilpërë e fiksuar',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Hapësirë e vdekur e ulët',
+      'ok' => 'OK',
+      'valueComparisonEqual' => 'E barabartë me',
+      'valueComparisonBelow' => 'E barabartë ose më e ulët se',
+      'valueComparisonAbove' => 'E barabartë ose më e lartë se',
+      'calculatorTickValue' => 'Vlera e 1 vize',
+      'calculatorTicks' => 'viza',
+      'calculatorMolarMass' => 'Masa molare',
+      'calculatorEnterEstradiol' => 'Niveli juaj i estradiolit',
+      'calculatorEnterTestosterone' => 'Niveli juaj i testosteronit',
+      'levelCalculator' => 'Llogaritësi i niveleve',
+      'doseConcentration' => 'Përqendrimi',
+      'decimalSeparator' => 'Ndarësi dhjetor',
+      'decimalPoint' => 'Pikë (0.5)',
+      'decimalComma' => 'Presje (0,5)',
+      'levelsWidgetTitle' => 'Nivelet e estradiolit',
+      'levelsWidgetDescription' =>
+        'Shfaq nivelin tuaj të vlerësuar të estradiolit rreth këtij çasti',
+      'levelsWidgetPreviewSample' => 'Tani 182 pg/mL',
+      'chartFutureIntake' => '(marrje e ardhshme)',
+      'bloodTestSimulated' => 'I simuluar',
+      'bloodTestMissingIntakes' =>
+        'Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme',
+      'bloodTestNotExact' =>
+        'Nuk përdoret për kalibrim: niveli nuk është i saktë',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
             count,

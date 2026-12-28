@@ -352,5 +352,22 @@
   "needleTypeLowDeadSpace": "Düşük ölü alan",
   "ok": "Tamam",
   "hrtStartDate": "HRT'ye başlama tarihi",
-  "hrtStartDateDefault": "İlk alımını yaptığın tarih"
+  "hrtStartDateDefault": "İlk alımını yaptığın tarih",
+  "calculatorTickValue": "1 çizginin değeri",
+  "calculatorTicks": "çizgi",
+  "calculatorMolarMass": "Molar kütle",
+  "calculatorEnterEstradiol": "Estradiol seviyen",
+  "calculatorEnterTestosterone": "Testosteron seviyen",
+  "levelCalculator": "Seviye hesaplayıcı",
+  "doseConcentration": "Konsantrasyon",
+  "decimalSeparator": "Ondalık ayırıcı",
+  "decimalPoint": "Nokta (0.5)",
+  "decimalComma": "Virgül (0,5)",
+  "levelsWidgetTitle": "Estradiol seviyeleri",
+  "levelsWidgetDescription": "Şu an civarındaki tahmini estradiol seviyeni gösterir",
+  "levelsWidgetPreviewSample": "Şimdi 182 pg/mL",
+  "chartFutureIntake": "(gelecek doz)",
+  "bloodTestSimulated": "Simüle edilen",
+  "bloodTestMissingIntakes": "Kalibrasyonda kullanılmıyor: önceki dozlar eksik",
+  "bloodTestNotExact": "Kalibrasyonda kullanılmıyor: değer kesin değil"
 }

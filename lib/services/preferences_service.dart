@@ -12,6 +12,7 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
+import 'package:mona/util/decimal_separator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PreferencesService extends ChangeNotifier {
@@ -24,6 +25,8 @@ class PreferencesService extends ChangeNotifier {
   static const _autoCheckUpdatesKey = 'auto_check_updates';
   static const _placementsListKey = 'placements_list';
   static const _scheduleOrderKey = 'schedule_order';
+  static const _disabledSchedulesKey = 'disabled_schedules';
+  static const _disabledBloodTestsKey = 'disabled_blood_tests';
   static const _placementSuggestionPerScheduleKey =
       'placement_suggestion_per_schedule';
   static const _hrtCounterEnabledKey = 'intake_counter_enabled';
@@ -31,6 +34,16 @@ class PreferencesService extends ChangeNotifier {
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
+  static const _uncertaintyBandKey = 'uncertainty_band_enabled';
+  static const _calculatorPrefix = 'calculator_';
+  static const _vialConcentrationPrefix = 'vial_concentration_';
+  static const _syringeTickPrefix = 'syringe_tick_';
+  static const _looseSyringeTickKey = 'calculator_tick';
+  static const _decimalSeparatorKey = 'decimal_separator';
+  static const _looseVialConcentrationKey = 'calculator_concentration';
+
+  /// What a backup leaves out: the language belongs to the device.
+  static const Set<String> keysKeptOutOfBackups = {_languageTagKey};
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -41,6 +54,11 @@ class PreferencesService extends ChangeNotifier {
   static const bool defaultCalibrationEnabled = true;
   static const int defaultLogicalDayStartMinutes = 240;
   static const bool defaultSlimeModeEnabled = false;
+  static const bool defaultUncertaintyBand = true;
+  static const String defaultVialConcentration = '40';
+  static const String defaultSyringeTick = '0.01';
+  static const DecimalSeparator defaultDecimalSeparator =
+      DecimalSeparator.point;
   static const List<Placement> defaultPlacementsList = [
     PresetPlacement(PlacementPreset.left),
     PresetPlacement(PlacementPreset.right),
@@ -60,6 +78,68 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setCustomThemeEnabled(bool isEnabled) async {
     await _prefs.setBool(_customThemeEnabledKey, isEnabled);
+    notifyListeners();
+  }
+
+  /// What the user last typed in the [field] of the calculator.
+  String? calculatorField(String field) {
+    return _prefs.getString('$_calculatorPrefix$field');
+  }
+
+  Future<void> setCalculatorField(String field, String value) async {
+    await _prefs.setString('$_calculatorPrefix$field', value);
+  }
+
+  /// The mark numbers are written with.
+  DecimalSeparator get decimalSeparator {
+    final saved = _prefs.getString(_decimalSeparatorKey);
+    for (final separator in DecimalSeparator.values) {
+      if (separator.name == saved) return separator;
+    }
+    return defaultDecimalSeparator;
+  }
+
+  Future<void> setDecimalSeparator(DecimalSeparator separator) async {
+    await _prefs.setString(_decimalSeparatorKey, separator.name);
+    notifyListeners();
+  }
+
+  String _vialConcentrationKey(int? scheduleId) {
+    if (scheduleId == null) return _looseVialConcentrationKey;
+    return '$_vialConcentrationPrefix$scheduleId';
+  }
+
+  /// The concentration of the vial used for a schedule, in mg/mL, as typed.
+  /// The most usual one until it is given. Intakes that belong to no schedule
+  /// share one, asked for with a null [scheduleId].
+  String vialConcentration(int? scheduleId) {
+    final saved = _prefs.getString(_vialConcentrationKey(scheduleId));
+    return saved ?? defaultVialConcentration;
+  }
+
+  Future<void> setVialConcentration(int? scheduleId, String value) async {
+    await _prefs.setString(_vialConcentrationKey(scheduleId), value);
+    notifyListeners();
+  }
+
+  /// The volume between two ticks of a syringe of the supplies, in mL, as
+  /// typed. Without a syringe, or when the syringe has none, the volume last
+  /// given for a syringe that is not in the supplies, or the most usual one.
+  String syringeTick(int? syringeId) {
+    if (syringeId != null) {
+      final own = _prefs.getString('$_syringeTickPrefix$syringeId') ?? '';
+      if (own.isNotEmpty) return own;
+    }
+    return _prefs.getString(_looseSyringeTickKey) ?? defaultSyringeTick;
+  }
+
+  /// Sets the tick volume of a syringe of the supplies, or of the syringe that
+  /// is not in the supplies when [syringeId] is null.
+  Future<void> setSyringeTick(int? syringeId, String value) async {
+    var key = _looseSyringeTickKey;
+    if (syringeId != null) key = '$_syringeTickPrefix$syringeId';
+
+    await _prefs.setString(key, value);
     notifyListeners();
   }
 
@@ -212,6 +292,39 @@ class PreferencesService extends ChangeNotifier {
     await write;
   }
 
+  /// The schedules that are kept but switched off: they ask for no intake
+  /// and send no reminder.
+  Set<int> get disabledScheduleIds => _savedIds(_disabledSchedulesKey);
+
+  Future<void> setScheduleEnabled(int scheduleId, bool isEnabled) {
+    return _saveId(_disabledSchedulesKey, scheduleId, isSaved: !isEnabled);
+  }
+
+  /// The blood tests that are kept but switched off: they do not calibrate
+  /// the simulated levels.
+  Set<int> get disabledBloodTestIds => _savedIds(_disabledBloodTestsKey);
+
+  Future<void> setBloodTestEnabled(int bloodTestId, bool isEnabled) {
+    return _saveId(_disabledBloodTestsKey, bloodTestId, isSaved: !isEnabled);
+  }
+
+  Set<int> _savedIds(String key) {
+    final saved = _prefs.getStringList(key) ?? const [];
+    return saved.map(int.tryParse).whereType<int>().toSet();
+  }
+
+  Future<void> _saveId(String key, int id, {required bool isSaved}) async {
+    final ids = _savedIds(key);
+    if (isSaved) {
+      ids.add(id);
+    } else {
+      ids.remove(id);
+    }
+    final saved = [for (final id in ids) id.toString()];
+    await _prefs.setStringList(key, saved);
+    notifyListeners();
+  }
+
   bool get placementSuggestionPerSchedule =>
       _prefs.getBool(_placementSuggestionPerScheduleKey) ??
       defaultPlacementSuggestionPerSchedule;
@@ -248,6 +361,14 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setCalibrationEnabled(bool isEnabled) async {
     await _prefs.setBool(_calibrationEnabledKey, isEnabled);
+    notifyListeners();
+  }
+
+  bool get uncertaintyBandEnabled =>
+      _prefs.getBool(_uncertaintyBandKey) ?? defaultUncertaintyBand;
+
+  Future<void> setUncertaintyBandEnabled(bool isEnabled) async {
+    await _prefs.setBool(_uncertaintyBandKey, isEnabled);
     notifyListeners();
   }
 

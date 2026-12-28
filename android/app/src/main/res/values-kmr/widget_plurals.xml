@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="on_hrt_for_days">
+        <item quantity="one">1 roj e li ser HRT yî</item>
+        <item quantity="other">%d roj in li ser HRT yî</item>
+    </plurals>
+    <plurals name="on_hrt_for_weeks">
+        <item quantity="one">1 hefte ye li ser HRT yî</item>
+        <item quantity="other">%d hefte ne li ser HRT yî</item>
+    </plurals>
+    <plurals name="on_hrt_for_months">
+        <item quantity="one">1 meh e li ser HRT yî</item>
+        <item quantity="other">%d meh in li ser HRT yî</item>
+    </plurals>
+    <plurals name="on_hrt_for_years">
+        <item quantity="one">1 sal e li ser HRT yî</item>
+        <item quantity="other">%d sal in li ser HRT yî</item>
+    </plurals>
+    <plurals name="intakes_logged_count">
+        <item quantity="one">1 doz hat tomarkirin</item>
+        <item quantity="other">%d doz hatin tomarkirin</item>
+    </plurals>
+</resources>

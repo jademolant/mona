@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">nanpa pi misikeke Estradiol</string>
+    <string name="hrt_widget_description">o pana lukin e nanpa pi misikeke Estradiol sina lon poka pi tenpo ni</string>
+    <string name="hrt_home_widget_placeholder">o open e ilo Mona la o pana e moku nanpa wan sina</string>
+    <string name="hrt_widget_preview_level_sample">tenpo ni la 182 pg/mL</string>
+</resources>

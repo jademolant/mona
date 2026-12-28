@@ -10,11 +10,16 @@ import 'package:material_color_utilities/dislike/dislike_analyzer.dart';
 import 'package:material_color_utilities/hct/hct.dart';
 
 import 'custom_theme_settings.dart';
+import 'violet_color_schemes.dart';
 
 class CustomThemeSchemes {
   static ({ColorScheme light, ColorScheme dark}) fromSettings(
     CustomThemeSettings settings,
   ) {
+    if (settings.isViolet) {
+      return (light: VioletColorSchemes.light, dark: VioletColorSchemes.dark);
+    }
+
     return (
       light: schemeFor(
         seedArgb: settings.seedArgb,

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">د استرادیول کچې</string>
+    <string name="hrt_widget_description">د اوس شاوخوا ستاسو د استرادیول اټکلي کچه ښیي</string>
+    <string name="hrt_home_widget_placeholder">د خپل لومړي دوز د ثبتولو لپاره Mona پرانیزئ</string>
+    <string name="hrt_widget_preview_level_sample">اوس 182 pg/mL</string>
+</resources>

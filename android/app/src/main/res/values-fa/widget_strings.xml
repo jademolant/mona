@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hrt_widget_title">مدت‌زمان سپری‌شده از آغاز هورمون‌درمانی</string>
-    <string name="hrt_widget_description">زمان سپری‌شده از آغاز هورمون‌درمانی و مجموع مقدار داروهای مصرف‌شده را نشان می‌دهد.</string>
+    <string name="hrt_widget_title">سطح استرادیول</string>
+    <string name="hrt_widget_description">سطح تخمینی استرادیول شما را در حوالی زمان کنونی نشان می‌دهد</string>
     <string name="hrt_home_widget_placeholder">برای ثبت اولین نوبت مصرف، مونا را باز کنید</string>
-    <string name="hrt_widget_preview_sample">۸ ماه هورمون درمانی</string>
-    <string name="hrt_widget_preview_intake_sample">۱۶ مورد ثبت شده</string>
+    <string name="hrt_widget_preview_level_sample">اکنون 182 pg/mL</string>
 </resources>

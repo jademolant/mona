@@ -562,6 +562,173 @@ class TranslationsSv extends Translations
   @override
   String get cannotExceedTotalCapacity => 'Kan inte överstiga total kapacitet';
   @override
+  String get asNeeded => 'Vid behov';
+  @override
+  String get scheduleFrequencyDailyDescription =>
+      'Varje dag, vid bestämda tider';
+  @override
+  String get scheduleFrequencyIntervalDescription =>
+      'Med några dagars mellanrum';
+  @override
+  String get scheduleFrequencyWeeklyDescription => 'Vissa veckodagar';
+  @override
+  String get scheduleFrequencyMonthlyDescription => 'Samma dag varje månad';
+  @override
+  String get scheduleFrequencyAsNeeded => 'Vid behov';
+  @override
+  String get scheduleFrequencyAsNeededDescription => 'Inget fast schema';
+  @override
+  String get getInvolved => 'Engagera dig';
+  @override
+  String get reportBug => 'Rapportera en bugg';
+  @override
+  String get reportBugDescription => 'Öppna ett ärende på GitHub';
+  @override
+  String get translateApp => 'Översätt appen';
+  @override
+  String get translateAppDescription =>
+      'Hjälp till att översätta Mona på Weblate';
+  @override
+  String get missingTranslation => 'Saknas en översättning?';
+  @override
+  String get donate => 'Donera';
+  @override
+  String get donateDescription => 'Stöd Mona på Ko-fi';
+  @override
+  String get backupSaved => 'Säkerhetskopia sparad';
+  @override
+  String get secretSettings => 'Hemliga inställningar';
+  @override
+  String get slimeMode => 'Slime-läge';
+  @override
+  String get LevelsCalibration => 'Kalibrering';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Kalibrera simulatorn utifrån blodprover';
+  @override
+  String get hrtStartDate => 'Startdatum för HRT';
+  @override
+  String get hrtStartDateDefault => 'Datum för ditt första intag';
+  @override
+  String get addWastedAmount => 'Lägg till bortslösad mängd';
+  @override
+  String get clear => 'Rensa';
+  @override
+  String get addDeadSpace => 'Lägg till dödutrymme';
+  @override
+  String get suggested => 'Föreslagen';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Spruta med lågt dödutrymme';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Nål med lågt dödutrymme';
+  @override
+  String get deadSpaceFixedNeedle => 'Spruta med fast nål';
+  @override
+  String get deadSpaceCustom => 'Anpassad';
+  @override
+  String get enterDeadSpace => 'Ange ett dödutrymme';
+  @override
+  String get injectionType => 'Injektionstyp';
+  @override
+  String get intramuscular => 'Intramuskulär';
+  @override
+  String get subcutaneous => 'Subkutan';
+  @override
+  String get empty_levels =>
+      'Lägg till ett blodprov eller logga en östradiolinjektion för att komma igång';
+  @override
+  String get estradiolLevelsTitle => 'Östradiolnivåer';
+  @override
+  String get week => 'V';
+  @override
+  String get twoWeeks => '2 V';
+  @override
+  String get threeMonths => '3 M';
+  @override
+  String get sixMonths => '6 M';
+  @override
+  String get month => 'M';
+  @override
+  String get year => 'År';
+  @override
+  String get syringeType => 'Spruttyp';
+  @override
+  String get needleType => 'Nåltyp';
+  @override
+  String get notSpecified => 'Inte angivet';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Lågt dödutrymme';
+  @override
+  String get syringeTypeFixedNeedle => 'Fast nål';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Lågt dödutrymme';
+  @override
+  String get ok => 'OK';
+  @override
+  String get deliveryForm => 'Form';
+  @override
+  String get deliveryFormPump => 'Pump';
+  @override
+  String get deliveryFormSachet => 'Dospåse';
+  @override
+  String get deliveryFormGram => 'Tub';
+  @override
+  String get valueComparisonEqual => 'Lika med';
+  @override
+  String get valueComparisonBelow => 'Högst';
+  @override
+  String get valueComparisonAbove => 'Minst';
+  @override
+  String get applicationSites => 'Appliceringsställen';
+  @override
+  String get applicationSitesInstructions =>
+      'Hantera de ställen du växlar mellan. Ställen föreslås utifrån din intagshistorik. Håll nedtryckt för att ändra ordning.';
+  @override
+  String mustBeAtMost({required Object max}) => 'Får vara högst ${max}';
+  @override
+  String get calculatorTickValue => 'Värdet av 1 streck';
+  @override
+  String get calculatorTicks => 'streck';
+  @override
+  String get calculatorMolarMass => 'Molmassa';
+  @override
+  String get calculatorEnterEstradiol => 'Din östradiolnivå';
+  @override
+  String get calculatorEnterTestosterone => 'Din testosteronnivå';
+  @override
+  String get levelCalculator => 'Nivåkalkylator';
+  @override
+  String get doseConcentration => 'Koncentration';
+  @override
+  String get decimalSeparator => 'Decimaltecken';
+  @override
+  String get decimalPoint => 'Punkt (0.5)';
+  @override
+  String get decimalComma => 'Komma (0,5)';
+  @override
+  String get levelsWidgetTitle => 'Östradiolnivåer';
+  @override
+  String get levelsWidgetDescription =>
+      'Visar din uppskattade östradiolnivå kring nuvarande tidpunkt';
+  @override
+  String get levelsWidgetPreviewSample => 'Nu 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(kommande intag)';
+  @override
+  String get bloodTestSimulated => 'Simulerad';
+  @override
+  String get bloodTestMissingIntakes =>
+      'Används inte för kalibrering: tidigare intag saknas';
+  @override
+  String get bloodTestNotExact =>
+      'Används inte för kalibrering: värdet är inte exakt';
+  @override
   String administrationRouteUnitMl({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
         count,
@@ -722,6 +889,20 @@ class TranslationsSv extends Translations
         count,
         one: 'spray',
         other: 'sprayer',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
+        count,
+        one: 'dospåse',
+        other: 'dospåsar',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
+        count,
+        one: 'gram',
+        other: 'gram',
       );
 }
 
@@ -1001,6 +1182,91 @@ extension on TranslationsSv {
       'mustBeBetween1And28' => 'Måste vara mellan 1 och 28',
       'invalidTotalAmount' => 'Ogiltig totalmängd',
       'cannotExceedTotalCapacity' => 'Kan inte överstiga total kapacitet',
+      'asNeeded' => 'Vid behov',
+      'scheduleFrequencyDailyDescription' => 'Varje dag, vid bestämda tider',
+      'scheduleFrequencyIntervalDescription' => 'Med några dagars mellanrum',
+      'scheduleFrequencyWeeklyDescription' => 'Vissa veckodagar',
+      'scheduleFrequencyMonthlyDescription' => 'Samma dag varje månad',
+      'scheduleFrequencyAsNeeded' => 'Vid behov',
+      'scheduleFrequencyAsNeededDescription' => 'Inget fast schema',
+      'getInvolved' => 'Engagera dig',
+      'reportBug' => 'Rapportera en bugg',
+      'reportBugDescription' => 'Öppna ett ärende på GitHub',
+      'translateApp' => 'Översätt appen',
+      'translateAppDescription' => 'Hjälp till att översätta Mona på Weblate',
+      'missingTranslation' => 'Saknas en översättning?',
+      'donate' => 'Donera',
+      'donateDescription' => 'Stöd Mona på Ko-fi',
+      'backupSaved' => 'Säkerhetskopia sparad',
+      'secretSettings' => 'Hemliga inställningar',
+      'slimeMode' => 'Slime-läge',
+      'LevelsCalibration' => 'Kalibrering',
+      'LevelsCalibrationDescription' =>
+        'Kalibrera simulatorn utifrån blodprover',
+      'hrtStartDate' => 'Startdatum för HRT',
+      'hrtStartDateDefault' => 'Datum för ditt första intag',
+      'addWastedAmount' => 'Lägg till bortslösad mängd',
+      'clear' => 'Rensa',
+      'addDeadSpace' => 'Lägg till dödutrymme',
+      'suggested' => 'Föreslagen',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Spruta med lågt dödutrymme',
+      'deadSpaceLowDeadSpaceNeedle' => 'Nål med lågt dödutrymme',
+      'deadSpaceFixedNeedle' => 'Spruta med fast nål',
+      'deadSpaceCustom' => 'Anpassad',
+      'enterDeadSpace' => 'Ange ett dödutrymme',
+      'injectionType' => 'Injektionstyp',
+      'intramuscular' => 'Intramuskulär',
+      'subcutaneous' => 'Subkutan',
+      'empty_levels' =>
+        'Lägg till ett blodprov eller logga en östradiolinjektion för att komma igång',
+      'estradiolLevelsTitle' => 'Östradiolnivåer',
+      'week' => 'V',
+      'twoWeeks' => '2 V',
+      'threeMonths' => '3 M',
+      'sixMonths' => '6 M',
+      'month' => 'M',
+      'year' => 'År',
+      'syringeType' => 'Spruttyp',
+      'needleType' => 'Nåltyp',
+      'notSpecified' => 'Inte angivet',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Lågt dödutrymme',
+      'syringeTypeFixedNeedle' => 'Fast nål',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Lågt dödutrymme',
+      'ok' => 'OK',
+      'deliveryForm' => 'Form',
+      'deliveryFormPump' => 'Pump',
+      'deliveryFormSachet' => 'Dospåse',
+      'deliveryFormGram' => 'Tub',
+      'valueComparisonEqual' => 'Lika med',
+      'valueComparisonBelow' => 'Högst',
+      'valueComparisonAbove' => 'Minst',
+      'applicationSites' => 'Appliceringsställen',
+      'applicationSitesInstructions' =>
+        'Hantera de ställen du växlar mellan. Ställen föreslås utifrån din intagshistorik. Håll nedtryckt för att ändra ordning.',
+      'mustBeAtMost' => ({required Object max}) => 'Får vara högst ${max}',
+      'calculatorTickValue' => 'Värdet av 1 streck',
+      'calculatorTicks' => 'streck',
+      'calculatorMolarMass' => 'Molmassa',
+      'calculatorEnterEstradiol' => 'Din östradiolnivå',
+      'calculatorEnterTestosterone' => 'Din testosteronnivå',
+      'levelCalculator' => 'Nivåkalkylator',
+      'doseConcentration' => 'Koncentration',
+      'decimalSeparator' => 'Decimaltecken',
+      'decimalPoint' => 'Punkt (0.5)',
+      'decimalComma' => 'Komma (0,5)',
+      'levelsWidgetTitle' => 'Östradiolnivåer',
+      'levelsWidgetDescription' =>
+        'Visar din uppskattade östradiolnivå kring nuvarande tidpunkt',
+      'levelsWidgetPreviewSample' => 'Nu 182 pg/mL',
+      'chartFutureIntake' => '(kommande intag)',
+      'bloodTestSimulated' => 'Simulerad',
+      'bloodTestMissingIntakes' =>
+        'Används inte för kalibrering: tidigare intag saknas',
+      'bloodTestNotExact' =>
+        'Används inte för kalibrering: värdet är inte exakt',
       'administrationRouteUnitMl' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
             count,
@@ -1139,6 +1405,18 @@ extension on TranslationsSv {
             count,
             one: 'spray',
             other: 'sprayer',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
+            count,
+            one: 'dospåse',
+            other: 'dospåsar',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
+            count,
+            one: 'gram',
+            other: 'gram',
           ),
       _ => null,
     };

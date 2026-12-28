@@ -1,0 +1,86 @@
+// SPDX-FileCopyrightText: 2026 Jade M.
+//
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import 'package:flutter/material.dart';
+
+/// The violet palette of Jade's dose calculator, as a theme of the app.
+class VioletColorSchemes {
+  const VioletColorSchemes._();
+
+  static const ColorScheme light = ColorScheme(
+    brightness: Brightness.light,
+    primary: Color(0xFF6D28D9),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFEDE9FE),
+    onPrimaryContainer: Color(0xFF4C1D95),
+    secondary: Color(0xFF7C3AED),
+    onSecondary: Color(0xFFFFFFFF),
+    secondaryContainer: Color(0xFFDDD6FE),
+    onSecondaryContainer: Color(0xFF2E1065),
+    tertiary: Color(0xFF5B21B6),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFFFFFBEA),
+    onTertiaryContainer: Color(0xFF1F1235),
+    error: Color(0xFFE11D48),
+    onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFFFFE4E6),
+    onErrorContainer: Color(0xFF881337),
+    surface: Color(0xFFF5F3FF),
+    onSurface: Color(0xFF1F1235),
+    onSurfaceVariant: Color(0xFF6B5B8A),
+    surfaceDim: Color(0xFFE4DEFC),
+    surfaceBright: Color(0xFFFFFFFF),
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainerLow: Color(0xFFFAF8FF),
+    surfaceContainer: Color(0xFFF5F3FF),
+    surfaceContainerHigh: Color(0xFFEDE9FE),
+    surfaceContainerHighest: Color(0xFFE4DEFC),
+    outline: Color(0xFFA78BFA),
+    outlineVariant: Color(0xFFDDD6FE),
+    shadow: Color(0xFF4C1D95),
+    scrim: Color(0xFF2E1065),
+    inverseSurface: Color(0xFF1E1236),
+    onInverseSurface: Color(0xFFF3EEFF),
+    inversePrimary: Color(0xFFC4B5FD),
+    surfaceTint: Color(0xFF6D28D9),
+  );
+
+  static const ColorScheme dark = ColorScheme(
+    brightness: Brightness.dark,
+    primary: Color(0xFFC4B5FD),
+    onPrimary: Color(0xFF2E1065),
+    primaryContainer: Color(0xFF5B21B6),
+    onPrimaryContainer: Color(0xFFF3EEFF),
+    secondary: Color(0xFFA78BFA),
+    onSecondary: Color(0xFF1E1236),
+    secondaryContainer: Color(0xFF3B2768),
+    onSecondaryContainer: Color(0xFFF3EEFF),
+    tertiary: Color(0xFF8B5CF6),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFF2A1B4A),
+    onTertiaryContainer: Color(0xFFF3EEFF),
+    error: Color(0xFFFB7185),
+    onError: Color(0xFF4C0519),
+    errorContainer: Color(0xFF881337),
+    onErrorContainer: Color(0xFFFFE4E6),
+    surface: Color(0xFF140A26),
+    onSurface: Color(0xFFF3EEFF),
+    onSurfaceVariant: Color(0xFFB8A6DC),
+    surfaceDim: Color(0xFF0F071D),
+    surfaceBright: Color(0xFF33225A),
+    surfaceContainerLowest: Color(0xFF0F071D),
+    surfaceContainerLow: Color(0xFF1A0F30),
+    surfaceContainer: Color(0xFF1E1236),
+    surfaceContainerHigh: Color(0xFF2A1B4A),
+    surfaceContainerHighest: Color(0xFF33225A),
+    outline: Color(0xFF7C5FC0),
+    outlineVariant: Color(0xFF3B2768),
+    shadow: Color(0xFF000000),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFFF3EEFF),
+    onInverseSurface: Color(0xFF1F1235),
+    inversePrimary: Color(0xFF6D28D9),
+    surfaceTint: Color(0xFFC4B5FD),
+  );
+}

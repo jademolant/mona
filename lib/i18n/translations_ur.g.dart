@@ -699,6 +699,47 @@ class TranslationsUr extends Translations
   @override
   String get cannotExceedTotalCapacity => 'کل گنجائش سے تجاوز نہیں کیا جا سکتا';
   @override
+  String get hrtStartDate => 'HRT شروع کرنے کی تاریخ';
+  @override
+  String get hrtStartDateDefault => 'آپ کے پہلے مدخل کی تاریخ';
+  @override
+  String get calculatorTickValue => 'ایک نشان کی قدر';
+  @override
+  String get calculatorTicks => 'نشانات';
+  @override
+  String get calculatorMolarMass => 'مولر کمیت';
+  @override
+  String get calculatorEnterEstradiol => 'آپ کی ایسٹراڈیول سطح';
+  @override
+  String get calculatorEnterTestosterone => 'آپ کی ٹیسٹاسٹیرون سطح';
+  @override
+  String get levelCalculator => 'سطح کا حساب کنندہ';
+  @override
+  String get doseConcentration => 'مرکوزیت';
+  @override
+  String get decimalSeparator => 'اعشاری علامت';
+  @override
+  String get decimalPoint => 'نقطہ (0.5)';
+  @override
+  String get decimalComma => 'کاما (0,5)';
+  @override
+  String get levelsWidgetTitle => 'ایسٹراڈیول کی سطحیں';
+  @override
+  String get levelsWidgetDescription =>
+      'اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے';
+  @override
+  String get levelsWidgetPreviewSample => 'ابھی 182 pg/mL';
+  @override
+  String get chartFutureIntake => '(آئندہ خوراک)';
+  @override
+  String get bloodTestSimulated => 'تخمینی';
+  @override
+  String get bloodTestMissingIntakes =>
+      'کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں';
+  @override
+  String get bloodTestNotExact =>
+      'کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
         count,
@@ -1221,6 +1262,27 @@ extension on TranslationsUr {
           '\u202Bزیادہ سے زیادہ ${max} ہونا چاہیے',
       'invalidTotalAmount' => 'نا جائز کل مقدار',
       'cannotExceedTotalCapacity' => 'کل گنجائش سے تجاوز نہیں کیا جا سکتا',
+      'hrtStartDate' => 'HRT شروع کرنے کی تاریخ',
+      'hrtStartDateDefault' => 'آپ کے پہلے مدخل کی تاریخ',
+      'calculatorTickValue' => 'ایک نشان کی قدر',
+      'calculatorTicks' => 'نشانات',
+      'calculatorMolarMass' => 'مولر کمیت',
+      'calculatorEnterEstradiol' => 'آپ کی ایسٹراڈیول سطح',
+      'calculatorEnterTestosterone' => 'آپ کی ٹیسٹاسٹیرون سطح',
+      'levelCalculator' => 'سطح کا حساب کنندہ',
+      'doseConcentration' => 'مرکوزیت',
+      'decimalSeparator' => 'اعشاری علامت',
+      'decimalPoint' => 'نقطہ (0.5)',
+      'decimalComma' => 'کاما (0,5)',
+      'levelsWidgetTitle' => 'ایسٹراڈیول کی سطحیں',
+      'levelsWidgetDescription' =>
+        'اس وقت کے آس پاس آپ کی ایسٹراڈیول کی تخمینی سطح دکھاتا ہے',
+      'levelsWidgetPreviewSample' => 'ابھی 182 pg/mL',
+      'chartFutureIntake' => '(آئندہ خوراک)',
+      'bloodTestSimulated' => 'تخمینی',
+      'bloodTestMissingIntakes' =>
+        'کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں',
+      'bloodTestNotExact' => 'کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
             count,

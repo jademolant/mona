@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">Nồng độ estradiol</string>
+    <string name="hrt_widget_description">Hiển thị nồng độ estradiol ước tính của bạn quanh thời điểm hiện tại</string>
+    <string name="hrt_home_widget_placeholder">Mở Mona để ghi lần dùng đầu tiên</string>
+    <string name="hrt_widget_preview_level_sample">Hiện tại 182 pg/mL</string>
+</resources>

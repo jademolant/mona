@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="on_hrt_for_days">
+        <item quantity="other">sina kepeken e misikeke HRT lon tenpo suno %d</item>
+    </plurals>
+    <plurals name="on_hrt_for_weeks">
+        <item quantity="other">sina kepeken e misikeke HRT lon tenpo esun %d</item>
+    </plurals>
+    <plurals name="on_hrt_for_months">
+        <item quantity="other">sina kepeken e misikeke HRT lon tenpo mun %d</item>
+    </plurals>
+    <plurals name="on_hrt_for_years">
+        <item quantity="other">sina kepeken e misikeke HRT lon tenpo sike %d</item>
+    </plurals>
+    <plurals name="intakes_logged_count">
+        <item quantity="other">moku %d li lon lipu</item>
+    </plurals>
+</resources>

@@ -15,11 +15,10 @@ const _pluralResourceNames = {
 };
 
 const _stringResourceNames = {
-  'HrtCounter': 'hrt_widget_title',
-  'HrtCounterDescription': 'hrt_widget_description',
+  'levelsWidgetTitle': 'hrt_widget_title',
+  'levelsWidgetDescription': 'hrt_widget_description',
   'hrtWidgetPlaceholder': 'hrt_home_widget_placeholder',
-  'hrtWidgetPreviewSample': 'hrt_widget_preview_sample',
-  'hrtWidgetPreviewIntakeSample': 'hrt_widget_preview_intake_sample',
+  'levelsWidgetPreviewSample': 'hrt_widget_preview_level_sample',
 };
 
 void main() {

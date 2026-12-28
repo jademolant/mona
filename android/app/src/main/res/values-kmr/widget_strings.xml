@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">Astên estradiolê</string>
+    <string name="hrt_widget_description">Asta estradiola te ya texmînkirî li dora niha nîşan dide</string>
+    <string name="hrt_home_widget_placeholder">Ji bo tomarkirina doza xwe ya yekem Mona veke</string>
+    <string name="hrt_widget_preview_level_sample">Niha 182 pg/mL</string>
+</resources>

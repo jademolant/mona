@@ -1,12 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
+import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_entry.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
@@ -16,6 +18,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/bar_chart_graph.dart';
+import 'package:mona/ui/views/levels/blood_tests_page/edit_blood_test_page.dart';
 import 'package:mona/ui/views/levels/level_entry_spots.dart';
 import 'package:provider/provider.dart';
 
@@ -47,6 +50,12 @@ class _BloodTestsChartPageState extends State<BloodTestsChartPage> {
           final entries = bloodTestProvider.levelEntries(
               hormone, preferences.estradiolUnit, preferences.testosteroneUnit);
           final chronologicalEntries = entries.reversed.toList();
+          // The tests of the entries, in the same order.
+          final tests = switch (hormone) {
+            Hormone.estradiol => bloodTestProvider.estradiolTestsSortedDesc,
+            Hormone.testosterone =>
+              bloodTestProvider.testosteroneTestsSortedDesc,
+          };
           final unitLabel = switch (hormone) {
             Hormone.estradiol => preferences.estradiolUnit.localizedName,
             Hormone.testosterone => preferences.testosteroneUnit.localizedName,
@@ -69,6 +78,9 @@ class _BloodTestsChartPageState extends State<BloodTestsChartPage> {
                       labels: _entriesLabels(context, chronologicalEntries),
                       unit: unitLabel,
                       highlightedIndex: _highlightedBarIndex,
+                      onBarTap: (index) {
+                        _edit(tests[tests.length - 1 - index]);
+                      },
                     ),
                   ),
                 ),
@@ -81,6 +93,7 @@ class _BloodTestsChartPageState extends State<BloodTestsChartPage> {
                   itemBuilder: (context, index) => Material(
                     type: MaterialType.transparency,
                     child: InkWell(
+                      onTap: () => _edit(tests[index]),
                       onTapDown: (_) => setState(() =>
                           _highlightedBarIndex = entries.length - 1 - index),
                       onTapUp: (_) =>
@@ -98,6 +111,15 @@ class _BloodTestsChartPageState extends State<BloodTestsChartPage> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  void _edit(BloodTest bloodTest) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (context) => EditBloodTestPage(bloodtest: bloodTest),
       ),
     );
   }

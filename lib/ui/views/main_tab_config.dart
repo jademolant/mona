@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -9,7 +10,7 @@ class MainTabConfig {
   final Widget page;
   final IconData icon;
   final List<Widget> Function(BuildContext context)? buildActions;
-  final FloatingActionButton? Function(BuildContext context)? buildFab;
+  final Widget? Function(BuildContext context)? buildFab;
   final Color? backgroundColor;
 
   /// Key applied to the [BottomNavigationBarItem] corresponding to this tab

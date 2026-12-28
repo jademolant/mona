@@ -101,6 +101,19 @@ void main() {
           contains(equals({'id': 'hrt_first_date', 'data': '2024-03-15'})));
     });
 
+    test('hands the levels over to the widget', () async {
+      // Arrange
+      final service = HomeWidgetService(
+        saveWidgetData: (id, data) async => saved.add({'id': id, 'data': data}),
+        updateWidget: ({qualifiedAndroidName}) async =>
+            updated.add(qualifiedAndroidName),
+      );
+      // Act
+      await service.sync(intakeProvider, localeProvider, levels: '{}');
+      // Assert
+      expect(saved, contains(equals({'id': 'e2_levels', 'data': '{}'})));
+    });
+
     test('does nothing when the platform is unsupported', () async {
       // Arrange
       final service = HomeWidgetService(

@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
+// SPDX-FileContributor: Jade M.
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -888,6 +889,37 @@ void main() {
                   isNull)
               .having((i) => i.injectionType, 'injectionType', newType),
         );
+      });
+
+      group('ester', () {
+        Future<Ester?> esterAfterEdit({Ester? ester}) async {
+          late MedicationIntake updatedIntake;
+          final intake = aMedicationIntake(
+            administrationRoute: AdministrationRoute.injection,
+            ester: Ester.enanthate,
+          );
+          when(mockMedicationIntakeProvider.updateIntake(any))
+              .thenAnswer((inv) async {
+            updatedIntake = inv.positionalArguments.first as MedicationIntake;
+          });
+
+          await manager.editIntake(
+            intake,
+            takenDose: intake.takenDose,
+            takenDateTime: takenDate,
+            takenTimeZone: 'Etc/UTC',
+            ester: ester,
+          );
+          return updatedIntake.ester;
+        }
+
+        test('is replaced by the one given', () async {
+          expect(await esterAfterEdit(ester: Ester.valerate), Ester.valerate);
+        });
+
+        test('stays the same when none is given', () async {
+          expect(await esterAfterEdit(), Ester.enanthate);
+        });
       });
 
       test('clears deadSpace when null is given', () async {

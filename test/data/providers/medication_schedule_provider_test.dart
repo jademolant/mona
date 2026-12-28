@@ -127,5 +127,29 @@ void main() {
         ],
       );
     });
+
+    test('a schedule switched off is kept but no longer in use', () async {
+      await provider.fetchSchedules();
+      final first = provider.allSchedules.first;
+      var listenerNotified = false;
+      provider.addListener(() => listenerNotified = true);
+
+      await provider.setEnabled(first, false);
+
+      expect(provider.isEnabled(first), isFalse);
+      expect(provider.schedules, isNot(contains(first)));
+      expect(provider.allSchedules, contains(first));
+      expect(listenerNotified, isTrue);
+    });
+
+    test('a schedule switched back on is in use again', () async {
+      await provider.fetchSchedules();
+      final first = provider.allSchedules.first;
+
+      await provider.setEnabled(first, false);
+      await provider.setEnabled(first, true);
+
+      expect(provider.schedules, contains(first));
+    });
   });
 }
