@@ -700,6 +700,10 @@ class TranslationsId extends Translations
   String get bloodTestNotExact =>
       'Tidak dipakai untuk kalibrasi: kadarnya tidak pasti';
   @override
+  String get simulateFutureIntake => 'Simulasikan asupan mendatang';
+  @override
+  String get simulateRecurringIntakes => 'Simulasikan secara berulang';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(
         count,
@@ -1190,6 +1194,8 @@ extension on TranslationsId {
         'Tidak dipakai untuk kalibrasi: asupan sebelumnya belum dicatat',
       'bloodTestNotExact' =>
         'Tidak dipakai untuk kalibrasi: kadarnya tidak pasti',
+      'simulateFutureIntake' => 'Simulasikan asupan mendatang',
+      'simulateRecurringIntakes' => 'Simulasikan secara berulang',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(
             count,

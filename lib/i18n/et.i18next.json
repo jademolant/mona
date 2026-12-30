@@ -354,5 +354,7 @@
   "chartFutureIntake": "(tulevane manustamine)",
   "bloodTestSimulated": "Simuleeritud",
   "bloodTestMissingIntakes": "Ei kasutata kalibreerimiseks: varasemad manustamised puuduvad",
-  "bloodTestNotExact": "Ei kasutata kalibreerimiseks: tase ei ole täpne"
+  "bloodTestNotExact": "Ei kasutata kalibreerimiseks: tase ei ole täpne",
+  "simulateFutureIntake": "Simuleeri tulevast manustamist",
+  "simulateRecurringIntakes": "Simuleeri korduvalt"
 }

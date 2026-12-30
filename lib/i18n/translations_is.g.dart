@@ -729,6 +729,10 @@ class TranslationsIs extends Translations
   String get bloodTestNotExact =>
       'Ekki notað við kvörðun: gildið er ekki nákvæmt';
   @override
+  String get simulateFutureIntake => 'Herma eftir væntanlegri inntöku';
+  @override
+  String get simulateRecurringIntakes => 'Herma endurtekið';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
         count,
@@ -1267,6 +1271,8 @@ extension on TranslationsIs {
       'bloodTestMissingIntakes' =>
         'Ekki notað við kvörðun: fyrri inntökur vantar',
       'bloodTestNotExact' => 'Ekki notað við kvörðun: gildið er ekki nákvæmt',
+      'simulateFutureIntake' => 'Herma eftir væntanlegri inntöku',
+      'simulateRecurringIntakes' => 'Herma endurtekið',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('is'))(
             count,

@@ -729,6 +729,10 @@ class TranslationsSk extends Translations
   String get bloodTestNotExact =>
       'Nepoužíva sa na kalibráciu: hodnota nie je presná';
   @override
+  String get simulateFutureIntake => 'Simulovať budúcu dávku';
+  @override
+  String get simulateRecurringIntakes => 'Simulovať opakovane';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
         count,
@@ -1292,6 +1296,8 @@ extension on TranslationsSk {
         'Nepoužíva sa na kalibráciu: chýbajú predchádzajúce dávky',
       'bloodTestNotExact' =>
         'Nepoužíva sa na kalibráciu: hodnota nie je presná',
+      'simulateFutureIntake' => 'Simulovať budúcu dávku',
+      'simulateRecurringIntakes' => 'Simulovať opakovane',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
             count,

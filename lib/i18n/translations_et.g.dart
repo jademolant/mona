@@ -704,6 +704,10 @@ class TranslationsEt extends Translations
   String get bloodTestNotExact =>
       'Ei kasutata kalibreerimiseks: tase ei ole täpne';
   @override
+  String get simulateFutureIntake => 'Simuleeri tulevast manustamist';
+  @override
+  String get simulateRecurringIntakes => 'Simuleeri korduvalt';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('et'))(
         count,
@@ -1222,6 +1226,8 @@ extension on TranslationsEt {
       'bloodTestMissingIntakes' =>
         'Ei kasutata kalibreerimiseks: varasemad manustamised puuduvad',
       'bloodTestNotExact' => 'Ei kasutata kalibreerimiseks: tase ei ole täpne',
+      'simulateFutureIntake' => 'Simuleeri tulevast manustamist',
+      'simulateRecurringIntakes' => 'Simuleeri korduvalt',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('et'))(
             count,

@@ -707,6 +707,10 @@ class TranslationsKmr extends Translations
   String get bloodTestNotExact =>
       'Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e';
   @override
+  String get simulateFutureIntake => 'Wergirtina pêşerojê simule bike';
+  @override
+  String get simulateRecurringIntakes => 'Bi dubarekirî simule bike';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kmr'))(
         count,
@@ -1228,6 +1232,8 @@ extension on TranslationsKmr {
       'bloodTestMissingIntakes' =>
         'Ji bo kalîbrasyonê nayê bikaranîn: wergirtinên berê kêm in',
       'bloodTestNotExact' => 'Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e',
+      'simulateFutureIntake' => 'Wergirtina pêşerojê simule bike',
+      'simulateRecurringIntakes' => 'Bi dubarekirî simule bike',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kmr'))(
             count,

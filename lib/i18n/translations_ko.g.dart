@@ -710,6 +710,10 @@ class TranslationsKo extends Translations
   @override
   String get bloodTestNotExact => '보정에 사용 안 함: 정확한 수치가 아닙니다';
   @override
+  String get simulateFutureIntake => '예정된 투여 시뮬레이션';
+  @override
+  String get simulateRecurringIntakes => '반복 시뮬레이션';
+  @override
   String schedulesCreated({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
         count,
@@ -1206,6 +1210,8 @@ extension on TranslationsKo {
       'bloodTestSimulated' => '시뮬레이션',
       'bloodTestMissingIntakes' => '보정에 사용 안 함: 이전 투여 기록이 없습니다',
       'bloodTestNotExact' => '보정에 사용 안 함: 정확한 수치가 아닙니다',
+      'simulateFutureIntake' => '예정된 투여 시뮬레이션',
+      'simulateRecurringIntakes' => '반복 시뮬레이션',
       'schedulesCreated' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(
             count,

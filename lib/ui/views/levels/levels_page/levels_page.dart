@@ -163,7 +163,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final calculator = GraphCalculator();
     // After the next injection, the levels are a forecast that counts it in.
     final slots = SlotsBuilder(intakeProvider, scheduleProvider).intakeSlots();
-    final nextInjection = nextScheduledInjection(slots);
+    final nextInjection = preferencesProvider.futureIntakeSimulated
+        ? nextScheduledInjection(slots)
+        : null;
     final nextMoment = nextInjection?.takenDateTime;
     final simulated = withNextInjection(intakes, nextInjection);
 

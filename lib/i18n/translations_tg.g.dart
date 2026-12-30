@@ -702,6 +702,10 @@ class TranslationsTg extends Translations
   String get bloodTestNotExact =>
       'Барои калибровка истифода намешавад: сатҳ дақиқ нест';
   @override
+  String get simulateFutureIntake => 'Моделсозии қабули оянда';
+  @override
+  String get simulateRecurringIntakes => 'Моделсозии такроршаванда';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tg'))(
         count,
@@ -1223,6 +1227,8 @@ extension on TranslationsTg {
         'Барои калибровка истифода намешавад: қабулҳои пешина сабт нашудаанд',
       'bloodTestNotExact' =>
         'Барои калибровка истифода намешавад: сатҳ дақиқ нест',
+      'simulateFutureIntake' => 'Моделсозии қабули оянда',
+      'simulateRecurringIntakes' => 'Моделсозии такроршаванда',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tg'))(
             count,

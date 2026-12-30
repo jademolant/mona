@@ -392,5 +392,7 @@
   "chartFutureIntake": "(будущий приём)",
   "bloodTestSimulated": "Расчётный",
   "bloodTestMissingIntakes": "Не учитывается в калибровке: нет предыдущих приёмов",
-  "bloodTestNotExact": "Не учитывается в калибровке: значение неточное"
+  "bloodTestNotExact": "Не учитывается в калибровке: значение неточное",
+  "simulateFutureIntake": "Моделировать будущий приём",
+  "simulateRecurringIntakes": "Моделировать регулярно"
 }

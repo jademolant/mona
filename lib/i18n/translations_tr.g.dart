@@ -732,6 +732,10 @@ class TranslationsTr extends Translations
   String get bloodTestNotExact =>
       'Kalibrasyonda kullanılmıyor: değer kesin değil';
   @override
+  String get simulateFutureIntake => 'Gelecek dozu simüle et';
+  @override
+  String get simulateRecurringIntakes => 'Yinelenen şekilde simüle et';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
         count,
@@ -1272,6 +1276,8 @@ extension on TranslationsTr {
       'bloodTestMissingIntakes' =>
         'Kalibrasyonda kullanılmıyor: önceki dozlar eksik',
       'bloodTestNotExact' => 'Kalibrasyonda kullanılmıyor: değer kesin değil',
+      'simulateFutureIntake' => 'Gelecek dozu simüle et',
+      'simulateRecurringIntakes' => 'Yinelenen şekilde simüle et',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
             count,

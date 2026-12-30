@@ -709,6 +709,10 @@ class TranslationsPrs extends Translations
   String get bloodTestNotExact =>
       'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست';
   @override
+  String get simulateFutureIntake => 'شبیه‌سازی نوبت آینده';
+  @override
+  String get simulateRecurringIntakes => 'شبیه‌سازی تکراری';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('prs'))(
         count,
@@ -1231,6 +1235,8 @@ extension on TranslationsPrs {
         'برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند',
       'bloodTestNotExact' =>
         'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست',
+      'simulateFutureIntake' => 'شبیه‌سازی نوبت آینده',
+      'simulateRecurringIntakes' => 'شبیه‌سازی تکراری',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('prs'))(
             count,

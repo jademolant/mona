@@ -180,17 +180,12 @@ class HrtGlanceWidget : GlanceAppWidget() {
             val millis = from + (to - from) * index.toLong() / SAMPLES.toLong()
             if (millis > forecastFrom) curve.forecastAt(millis) else curve.levelAt(millis)
         }
-        val highest = (samples.maxOrNull() ?: 0.0).coerceAtLeast(1.0) * 1.1
+        val shown = fittedLevelRange(samples)
 
         // The lines of the level axis, and how their numbers are written.
-        val levelStep = niceAxisStep(highest / 3.0)
+        val levelStep = niceAxisStep(shown.span / 3.0)
         val levelDigits = if (levelStep < 1.0) curve.decimals.coerceAtLeast(1) else 0
-        val levelLines = ArrayList<Double>()
-        var levelLine = 0.0
-        while (levelLine <= highest) {
-            levelLines.add(levelLine)
-            levelLine += levelStep
-        }
+        val levelLines = shown.lines(levelStep)
 
         val text = Paint(Paint.ANTI_ALIAS_FLAG)
         text.color = axisColor
@@ -212,7 +207,8 @@ class HrtGlanceWidget : GlanceAppWidget() {
         val plotHeight = (plotBottom - plotTop).coerceAtLeast(1f)
         fun xOf(millis: Long): Float =
             plotLeft + plotWidth * (millis - from).toFloat() / (to - from).toFloat()
-        fun yOf(level: Double): Float = plotBottom - (level / highest).toFloat() * plotHeight
+        fun yOf(level: Double): Float =
+            plotBottom - ((level - shown.lowest) / shown.span).toFloat() * plotHeight
 
         val grid = Paint(Paint.ANTI_ALIAS_FLAG)
         grid.style = Paint.Style.STROKE

@@ -369,5 +369,7 @@
   "chartFutureIntake": "(آئندہ خوراک)",
   "bloodTestSimulated": "تخمینی",
   "bloodTestMissingIntakes": "کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں",
-  "bloodTestNotExact": "کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں"
+  "bloodTestNotExact": "کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں",
+  "simulateFutureIntake": "آئندہ خوراک کی نقل کریں",
+  "simulateRecurringIntakes": "بار بار نقل کریں"
 }

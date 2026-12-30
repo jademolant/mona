@@ -715,6 +715,10 @@ class TranslationsGl extends Translations
   @override
   String get bloodTestNotExact => 'Non calibra: o nivel non é exacto';
   @override
+  String get simulateFutureIntake => 'Simular a toma futura';
+  @override
+  String get simulateRecurringIntakes => 'Simular de forma recorrente';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
         count,
@@ -1238,6 +1242,8 @@ extension on TranslationsGl {
       'bloodTestSimulated' => 'Simulado',
       'bloodTestMissingIntakes' => 'Non calibra: faltan tomas anteriores',
       'bloodTestNotExact' => 'Non calibra: o nivel non é exacto',
+      'simulateFutureIntake' => 'Simular a toma futura',
+      'simulateRecurringIntakes' => 'Simular de forma recorrente',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('gl'))(
             count,

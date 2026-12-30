@@ -366,5 +366,7 @@
   "chartFutureIntake": "(væntanleg inntaka)",
   "bloodTestSimulated": "Hermt",
   "bloodTestMissingIntakes": "Ekki notað við kvörðun: fyrri inntökur vantar",
-  "bloodTestNotExact": "Ekki notað við kvörðun: gildið er ekki nákvæmt"
+  "bloodTestNotExact": "Ekki notað við kvörðun: gildið er ekki nákvæmt",
+  "simulateFutureIntake": "Herma eftir væntanlegri inntöku",
+  "simulateRecurringIntakes": "Herma endurtekið"
 }

@@ -729,6 +729,10 @@ class TranslationsSv extends Translations
   String get bloodTestNotExact =>
       'Används inte för kalibrering: värdet är inte exakt';
   @override
+  String get simulateFutureIntake => 'Simulera kommande intag';
+  @override
+  String get simulateRecurringIntakes => 'Simulera återkommande';
+  @override
   String administrationRouteUnitMl({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
         count,
@@ -1267,6 +1271,8 @@ extension on TranslationsSv {
         'Används inte för kalibrering: tidigare intag saknas',
       'bloodTestNotExact' =>
         'Används inte för kalibrering: värdet är inte exakt',
+      'simulateFutureIntake' => 'Simulera kommande intag',
+      'simulateRecurringIntakes' => 'Simulera återkommande',
       'administrationRouteUnitMl' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(
             count,

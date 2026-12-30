@@ -740,6 +740,10 @@ class TranslationsUr extends Translations
   String get bloodTestNotExact =>
       'کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں';
   @override
+  String get simulateFutureIntake => 'آئندہ خوراک کی نقل کریں';
+  @override
+  String get simulateRecurringIntakes => 'بار بار نقل کریں';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
         count,
@@ -1283,6 +1287,8 @@ extension on TranslationsUr {
       'bloodTestMissingIntakes' =>
         'کیلیبریشن میں استعمال نہیں ہوتا: پچھلی خوراکیں درج نہیں',
       'bloodTestNotExact' => 'کیلیبریشن میں استعمال نہیں ہوتا: سطح درست نہیں',
+      'simulateFutureIntake' => 'آئندہ خوراک کی نقل کریں',
+      'simulateRecurringIntakes' => 'بار بار نقل کریں',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
             count,

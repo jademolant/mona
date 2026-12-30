@@ -738,6 +738,10 @@ class TranslationsFa extends Translations
   String get bloodTestNotExact =>
       'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست';
   @override
+  String get simulateFutureIntake => 'شبیه‌سازی نوبت آینده';
+  @override
+  String get simulateRecurringIntakes => 'شبیه‌سازی تکرارشونده';
+  @override
   String administrationRouteUnitImplant({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(
         count,
@@ -1282,6 +1286,8 @@ extension on TranslationsFa {
         'برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند',
       'bloodTestNotExact' =>
         'برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست',
+      'simulateFutureIntake' => 'شبیه‌سازی نوبت آینده',
+      'simulateRecurringIntakes' => 'شبیه‌سازی تکرارشونده',
       'administrationRouteUnitImplant' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(
             count,

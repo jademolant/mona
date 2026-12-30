@@ -740,6 +740,10 @@ class TranslationsNl extends Translations
   String get bloodTestNotExact =>
       'Niet gebruikt voor kalibratie: de waarde is niet exact';
   @override
+  String get simulateFutureIntake => 'Toekomstige inname simuleren';
+  @override
+  String get simulateRecurringIntakes => 'Terugkerend simuleren';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
@@ -1284,6 +1288,8 @@ extension on TranslationsNl {
         'Niet gebruikt voor kalibratie: eerdere innames ontbreken',
       'bloodTestNotExact' =>
         'Niet gebruikt voor kalibratie: de waarde is niet exact',
+      'simulateFutureIntake' => 'Toekomstige inname simuleren',
+      'simulateRecurringIntakes' => 'Terugkerend simuleren',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
             count,

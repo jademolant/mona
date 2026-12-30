@@ -390,5 +390,7 @@
   "chartFutureIntake": "(przyszła dawka)",
   "bloodTestSimulated": "Symulowany",
   "bloodTestMissingIntakes": "Nieużywane do kalibracji: brakuje wcześniejszych dawek",
-  "bloodTestNotExact": "Nieużywane do kalibracji: poziom nie jest dokładny"
+  "bloodTestNotExact": "Nieużywane do kalibracji: poziom nie jest dokładny",
+  "simulateFutureIntake": "Symuluj przyszłą dawkę",
+  "simulateRecurringIntakes": "Symuluj cyklicznie"
 }

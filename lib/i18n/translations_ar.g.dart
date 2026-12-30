@@ -728,6 +728,10 @@ class TranslationsAr extends Translations
   @override
   String get bloodTestNotExact => 'لا يُستخدم للمعايرة: المستوى غير دقيق';
   @override
+  String get simulateFutureIntake => 'محاكاة الجرعة القادمة';
+  @override
+  String get simulateRecurringIntakes => 'محاكاة متكررة';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
         count,
@@ -1362,6 +1366,8 @@ extension on TranslationsAr {
       'bloodTestMissingIntakes' =>
         'لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة',
       'bloodTestNotExact' => 'لا يُستخدم للمعايرة: المستوى غير دقيق',
+      'simulateFutureIntake' => 'محاكاة الجرعة القادمة',
+      'simulateRecurringIntakes' => 'محاكاة متكررة',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(
             count,

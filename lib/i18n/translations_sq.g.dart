@@ -732,6 +732,10 @@ class TranslationsSq extends Translations
   String get bloodTestNotExact =>
       'Nuk përdoret për kalibrim: niveli nuk është i saktë';
   @override
+  String get simulateFutureIntake => 'Simulo marrjen e ardhshme';
+  @override
+  String get simulateRecurringIntakes => 'Simulo në mënyrë të përsëritur';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
         count,
@@ -1273,6 +1277,8 @@ extension on TranslationsSq {
         'Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme',
       'bloodTestNotExact' =>
         'Nuk përdoret për kalibrim: niveli nuk është i saktë',
+      'simulateFutureIntake' => 'Simulo marrjen e ardhshme',
+      'simulateRecurringIntakes' => 'Simulo në mënyrë të përsëritur',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sq'))(
             count,

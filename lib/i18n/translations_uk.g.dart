@@ -724,6 +724,10 @@ class TranslationsUk extends Translations
   String get bloodTestNotExact =>
       'Не враховується в калібруванні: значення неточне';
   @override
+  String get simulateFutureIntake => 'Моделювати майбутній прийом';
+  @override
+  String get simulateRecurringIntakes => 'Моделювати регулярно';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
         count,
@@ -1308,6 +1312,8 @@ extension on TranslationsUk {
       'bloodTestMissingIntakes' =>
         'Не враховується в калібруванні: немає попередніх прийомів',
       'bloodTestNotExact' => 'Не враховується в калібруванні: значення неточне',
+      'simulateFutureIntake' => 'Моделювати майбутній прийом',
+      'simulateRecurringIntakes' => 'Моделювати регулярно',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(
             count,

@@ -13,7 +13,6 @@ import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/forecast_style.dart';
 import 'package:mona/ui/views/levels/forecast_window.dart';
-import 'package:mona/ui/views/levels/level_entry_spots.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_viewport.dart';
 import 'package:mona/util/decimal_separator.dart';
 
@@ -64,8 +63,8 @@ class BabyMainChartGraph extends StatelessWidget {
     final forecast = forecastShare(next?.x, minX, maxX);
     // fl_chart takes a colour or a gradient, not both.
     final hasForecast = forecast != null;
-    final peak = spots.peakY;
-    final levelStep = niceAxisStep(peak / 3);
+    final shown = fittedLevelRange(spots.map((spot) => spot.y));
+    final levelStep = niceAxisStep((shown.max - shown.min) / 3);
     final gridLine = FlLine(
       color: theme.colorScheme.outlineVariant,
       strokeWidth: 0.6,
@@ -76,8 +75,8 @@ class BabyMainChartGraph extends StatelessWidget {
       LineChartData(
         minX: minX,
         maxX: maxX,
-        minY: 0,
-        maxY: math.max(peak * 1.15, levelStep),
+        minY: shown.min,
+        maxY: shown.max,
         clipData: const FlClipData.all(),
         gridData: FlGridData(
           show: true,
@@ -87,7 +86,7 @@ class BabyMainChartGraph extends StatelessWidget {
           getDrawingVerticalLine: (value) => gridLine,
         ),
         borderData: FlBorderData(show: false),
-        titlesData: _titlesData(context, levelStep),
+        titlesData: _titlesData(context, levelStep, shown.min),
         lineTouchData: LineTouchData(enabled: false),
         extraLinesData: _nowLine(theme),
         lineBarsData: [
@@ -140,9 +139,13 @@ class BabyMainChartGraph extends StatelessWidget {
     );
   }
 
-  /// The levels on the left, every [levelStep], and a date every few days
-  /// at the bottom.
-  FlTitlesData _titlesData(BuildContext context, double levelStep) {
+  /// The levels on the left, every [levelStep] from [lowest] on, and a date
+  /// every few days at the bottom.
+  FlTitlesData _titlesData(
+    BuildContext context,
+    double levelStep,
+    double lowest,
+  ) {
     final theme = Theme.of(context);
     final style = TextStyle(
       fontSize: 10,
@@ -159,6 +162,8 @@ class BabyMainChartGraph extends StatelessWidget {
           showTitles: true,
           reservedSize: 36,
           interval: levelStep,
+          // Zero is one of the lines; any other lowest level falls between.
+          minIncluded: lowest == 0,
           maxIncluded: false,
           getTitlesWidget: (value, meta) {
             final level = separator.write(value.toStringAsFixed(digits));

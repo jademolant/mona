@@ -742,6 +742,10 @@ class TranslationsDe extends Translations
   String get bloodTestNotExact =>
       'Nicht zur Kalibrierung genutzt: Der Wert ist nicht exakt';
   @override
+  String get simulateFutureIntake => 'Künftige Einnahme simulieren';
+  @override
+  String get simulateRecurringIntakes => 'Wiederkehrend simulieren';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1288,6 +1292,8 @@ extension on TranslationsDe {
         'Nicht zur Kalibrierung genutzt: frühere Einnahmen fehlen',
       'bloodTestNotExact' =>
         'Nicht zur Kalibrierung genutzt: Der Wert ist nicht exakt',
+      'simulateFutureIntake' => 'Künftige Einnahme simulieren',
+      'simulateRecurringIntakes' => 'Wiederkehrend simulieren',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,

@@ -369,5 +369,7 @@
   "chartFutureIntake": "(نوبت آینده)",
   "bloodTestSimulated": "شبیه‌سازی‌شده",
   "bloodTestMissingIntakes": "برای کالیبراسیون استفاده نمی‌شود: نوبت‌های قبلی ثبت نشده‌اند",
-  "bloodTestNotExact": "برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست"
+  "bloodTestNotExact": "برای کالیبراسیون استفاده نمی‌شود: مقدار دقیق نیست",
+  "simulateFutureIntake": "شبیه‌سازی نوبت آینده",
+  "simulateRecurringIntakes": "شبیه‌سازی تکرارشونده"
 }

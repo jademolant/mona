@@ -726,6 +726,10 @@ class TranslationsPt extends Translations
   String get bloodTestNotExact =>
       'Não usado para calibrar: o nível não é exato';
   @override
+  String get simulateFutureIntake => 'Simular toma futura';
+  @override
+  String get simulateRecurringIntakes => 'Simular de forma recorrente';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
         count,
@@ -1290,6 +1294,8 @@ extension on TranslationsPt {
       'bloodTestMissingIntakes' =>
         'Não usado para calibrar: faltam tomas anteriores',
       'bloodTestNotExact' => 'Não usado para calibrar: o nível não é exato',
+      'simulateFutureIntake' => 'Simular toma futura',
+      'simulateRecurringIntakes' => 'Simular de forma recorrente',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(
             count,

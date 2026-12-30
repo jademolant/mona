@@ -390,5 +390,7 @@
   "chartFutureIntake": "(майбутній прийом)",
   "bloodTestSimulated": "Розрахунковий",
   "bloodTestMissingIntakes": "Не враховується в калібруванні: немає попередніх прийомів",
-  "bloodTestNotExact": "Не враховується в калібруванні: значення неточне"
+  "bloodTestNotExact": "Не враховується в калібруванні: значення неточне",
+  "simulateFutureIntake": "Моделювати майбутній прийом",
+  "simulateRecurringIntakes": "Моделювати регулярно"
 }

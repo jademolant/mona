@@ -730,6 +730,10 @@ class TranslationsPl extends Translations
   String get bloodTestNotExact =>
       'Nieużywane do kalibracji: poziom nie jest dokładny';
   @override
+  String get simulateFutureIntake => 'Symuluj przyszłą dawkę';
+  @override
+  String get simulateRecurringIntakes => 'Symuluj cyklicznie';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(
         count,
@@ -1322,6 +1326,8 @@ extension on TranslationsPl {
         'Nieużywane do kalibracji: brakuje wcześniejszych dawek',
       'bloodTestNotExact' =>
         'Nieużywane do kalibracji: poziom nie jest dokładny',
+      'simulateFutureIntake' => 'Symuluj przyszłą dawkę',
+      'simulateRecurringIntakes' => 'Symuluj cyklicznie',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(
             count,

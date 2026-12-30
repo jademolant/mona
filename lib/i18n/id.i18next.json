@@ -328,5 +328,7 @@
   "chartFutureIntake": "(asupan mendatang)",
   "bloodTestSimulated": "Simulasi",
   "bloodTestMissingIntakes": "Tidak dipakai untuk kalibrasi: asupan sebelumnya belum dicatat",
-  "bloodTestNotExact": "Tidak dipakai untuk kalibrasi: kadarnya tidak pasti"
+  "bloodTestNotExact": "Tidak dipakai untuk kalibrasi: kadarnya tidak pasti",
+  "simulateFutureIntake": "Simulasikan asupan mendatang",
+  "simulateRecurringIntakes": "Simulasikan secara berulang"
 }

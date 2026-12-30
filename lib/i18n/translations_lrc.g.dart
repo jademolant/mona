@@ -728,6 +728,10 @@ class TranslationsLrc extends Translations
   @override
   String get bloodTestNotExact => 'سی کالیبراسیون و کار نمیره: مقدار دقیق نی';
   @override
+  String get simulateFutureIntake => 'شبیه‌سازی نوبت آینده';
+  @override
+  String get simulateRecurringIntakes => 'شبیه‌سازی تکراری';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('lrc'))(
         count,
@@ -1265,6 +1269,8 @@ extension on TranslationsLrc {
       'bloodTestMissingIntakes' =>
         'سی کالیبراسیون و کار نمیره: نوبتیا دماتر ثبت نبینه',
       'bloodTestNotExact' => 'سی کالیبراسیون و کار نمیره: مقدار دقیق نی',
+      'simulateFutureIntake' => 'شبیه‌سازی نوبت آینده',
+      'simulateRecurringIntakes' => 'شبیه‌سازی تکراری',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('lrc'))(
             count,

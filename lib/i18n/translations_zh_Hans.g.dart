@@ -700,6 +700,10 @@ class TranslationsZhHans extends Translations
   @override
   String get bloodTestNotExact => '未用于校准：数值不精确';
   @override
+  String get simulateFutureIntake => '模拟未来用药';
+  @override
+  String get simulateRecurringIntakes => '循环模拟';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
         count,
@@ -1189,6 +1193,8 @@ extension on TranslationsZhHans {
       'bloodTestSimulated' => '模拟值',
       'bloodTestMissingIntakes' => '未用于校准：缺少之前的用药记录',
       'bloodTestNotExact' => '未用于校准：数值不精确',
+      'simulateFutureIntake' => '模拟未来用药',
+      'simulateRecurringIntakes' => '循环模拟',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(
             count,

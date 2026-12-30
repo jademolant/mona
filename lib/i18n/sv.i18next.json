@@ -365,5 +365,7 @@
   "chartFutureIntake": "(kommande intag)",
   "bloodTestSimulated": "Simulerad",
   "bloodTestMissingIntakes": "Används inte för kalibrering: tidigare intag saknas",
-  "bloodTestNotExact": "Används inte för kalibrering: värdet är inte exakt"
+  "bloodTestNotExact": "Används inte för kalibrering: värdet är inte exakt",
+  "simulateFutureIntake": "Simulera kommande intag",
+  "simulateRecurringIntakes": "Simulera återkommande"
 }

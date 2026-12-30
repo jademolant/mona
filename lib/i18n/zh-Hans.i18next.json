@@ -341,5 +341,7 @@
   "chartFutureIntake": "(未来用药)",
   "bloodTestSimulated": "模拟值",
   "bloodTestMissingIntakes": "未用于校准：缺少之前的用药记录",
-  "bloodTestNotExact": "未用于校准：数值不精确"
+  "bloodTestNotExact": "未用于校准：数值不精确",
+  "simulateFutureIntake": "模拟未来用药",
+  "simulateRecurringIntakes": "循环模拟"
 }

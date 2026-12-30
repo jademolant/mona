@@ -352,5 +352,7 @@
   "chartFutureIntake": "(қабули оянда)",
   "bloodTestSimulated": "Ҳисобшуда",
   "bloodTestMissingIntakes": "Барои калибровка истифода намешавад: қабулҳои пешина сабт нашудаанд",
-  "bloodTestNotExact": "Барои калибровка истифода намешавад: сатҳ дақиқ нест"
+  "bloodTestNotExact": "Барои калибровка истифода намешавад: сатҳ дақиқ нест",
+  "simulateFutureIntake": "Моделсозии қабули оянда",
+  "simulateRecurringIntakes": "Моделсозии такроршаванда"
 }

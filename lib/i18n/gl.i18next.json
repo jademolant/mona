@@ -358,5 +358,7 @@
   "chartFutureIntake": "(toma futura)",
   "bloodTestSimulated": "Simulado",
   "bloodTestMissingIntakes": "Non calibra: faltan tomas anteriores",
-  "bloodTestNotExact": "Non calibra: o nivel non é exacto"
+  "bloodTestNotExact": "Non calibra: o nivel non é exacto",
+  "simulateFutureIntake": "Simular a toma futura",
+  "simulateRecurringIntakes": "Simular de forma recorrente"
 }

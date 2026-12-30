@@ -10,9 +10,11 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
+import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -40,6 +42,40 @@ class SchedulesPage extends StatelessWidget {
       );
     }
 
+    final list = M3EReorderableSegmentedList(
+      margin: EdgeInsets.zero,
+      padding: EdgeInsets.zero,
+      listPadding: pagePadding +
+          EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+      keyBuilder: (index) => ValueKey(schedules[index].id),
+      onReorder: (oldIndex, newIndex) =>
+          medicationScheduleProvider.reorder(oldIndex, newIndex),
+      children: [
+        for (final schedule in schedules)
+          TappableListTile(
+            title: schedule.name,
+            subtitle: schedule.localizedSummaryWithFrequency,
+            leading: CircleAvatar(
+              child: Icon(
+                schedule.administrationRoute.icon,
+              ),
+            ),
+            trailing: Switch(
+              value: medicationScheduleProvider.isEnabled(schedule),
+              onChanged: (isEnabled) => setEnabled(schedule, isEnabled),
+            ),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) =>
+                      EditScheduleMainInfoPage(schedule: schedule),
+                ),
+              );
+            },
+          ),
+      ],
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Text(t.schedules),
@@ -50,37 +86,13 @@ class SchedulesPage extends StatelessWidget {
                 child: Text(t.addScheduleToGetStarted),
               ),
             )
-          : M3EReorderableSegmentedList(
-              margin: EdgeInsets.zero,
-              padding: EdgeInsets.zero,
-              listPadding: pagePadding +
-                  EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
-              keyBuilder: (index) => ValueKey(schedules[index].id),
-              onReorder: (oldIndex, newIndex) =>
-                  medicationScheduleProvider.reorder(oldIndex, newIndex),
+          : Column(
               children: [
-                for (final schedule in schedules)
-                  TappableListTile(
-                    title: schedule.name,
-                    subtitle: schedule.localizedSummaryWithFrequency,
-                    leading: CircleAvatar(
-                      child: Icon(
-                        schedule.administrationRoute.icon,
-                      ),
-                    ),
-                    trailing: Switch(
-                      value: medicationScheduleProvider.isEnabled(schedule),
-                      onChanged: (isEnabled) => setEnabled(schedule, isEnabled),
-                    ),
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (context) =>
-                              EditScheduleMainInfoPage(schedule: schedule),
-                        ),
-                      );
-                    },
-                  ),
+                Padding(
+                  padding: pagePadding + EdgeInsets.only(bottom: borderPadding),
+                  child: const _SimulationSwitches(),
+                ),
+                Expanded(child: list),
               ],
             ),
       floatingActionButton: FloatingActionButton(
@@ -94,6 +106,35 @@ class SchedulesPage extends StatelessWidget {
         tooltip: t.addSchedule,
         child: Icon(Symbols.add_rounded),
       ),
+    );
+  }
+}
+
+/// Whether the levels are simulated with the intakes the schedules ask for.
+class _SimulationSwitches extends StatelessWidget {
+  const _SimulationSwitches();
+
+  @override
+  Widget build(BuildContext context) {
+    final preferences = context.watch<PreferencesService>();
+    final isSimulated = preferences.futureIntakeSimulated;
+
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      children: [
+        SwitchTile(
+          title: t.simulateFutureIntake,
+          value: isSimulated,
+          onChanged: preferences.setFutureIntakeSimulated,
+        ),
+        SwitchTile(
+          title: t.simulateRecurringIntakes,
+          value: preferences.recurringIntakesSimulated,
+          tintEnabled: isSimulated,
+          onChanged:
+              isSimulated ? preferences.setRecurringIntakesSimulated : null,
+        ),
+      ],
     );
   }
 }

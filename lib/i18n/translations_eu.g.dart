@@ -703,6 +703,10 @@ class TranslationsEu extends Translations
   String get bloodTestNotExact =>
       'Ez da kalibratzeko erabiltzen: maila ez da zehatza';
   @override
+  String get simulateFutureIntake => 'Simulatu etorkizuneko hartzea';
+  @override
+  String get simulateRecurringIntakes => 'Simulatu modu errepikarian';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('eu'))(
         count,
@@ -1222,6 +1226,8 @@ extension on TranslationsEu {
         'Ez da kalibratzeko erabiltzen: aurreko hartzeak falta dira',
       'bloodTestNotExact' =>
         'Ez da kalibratzeko erabiltzen: maila ez da zehatza',
+      'simulateFutureIntake' => 'Simulatu etorkizuneko hartzea',
+      'simulateRecurringIntakes' => 'Simulatu modu errepikarian',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('eu'))(
             count,

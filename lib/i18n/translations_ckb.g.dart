@@ -704,6 +704,10 @@ class TranslationsCkb extends Translations
   @override
   String get bloodTestNotExact => 'بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە';
   @override
+  String get simulateFutureIntake => 'هاوشێوەکردنی ژەمی داهاتوو';
+  @override
+  String get simulateRecurringIntakes => 'هاوشێوەکردنی دووبارەبوو';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ckb'))(
         count,
@@ -1222,6 +1226,8 @@ extension on TranslationsCkb {
       'bloodTestMissingIntakes' =>
         'بۆ ڕێکخستن بەکارناهێنرێت: ژەمەکانی پێشوو تۆمار نەکراون',
       'bloodTestNotExact' => 'بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە',
+      'simulateFutureIntake' => 'هاوشێوەکردنی ژەمی داهاتوو',
+      'simulateRecurringIntakes' => 'هاوشێوەکردنی دووبارەبوو',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ckb'))(
             count,

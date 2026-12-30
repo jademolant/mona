@@ -346,5 +346,7 @@
   "chartFutureIntake": "(การใช้ยาครั้งถัดไป)",
   "bloodTestSimulated": "ค่าจำลอง",
   "bloodTestMissingIntakes": "ไม่ใช้ปรับเทียบ: ไม่มีบันทึกการใช้ยาก่อนหน้า",
-  "bloodTestNotExact": "ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน"
+  "bloodTestNotExact": "ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน",
+  "simulateFutureIntake": "จำลองการใช้ยาครั้งถัดไป",
+  "simulateRecurringIntakes": "จำลองแบบต่อเนื่อง"
 }

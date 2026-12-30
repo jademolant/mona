@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
+import 'package:mona/ui/views/levels/main_graph_page/chart_viewport.dart';
 
 /// Where now usually sits along a chart of the levels around now, as a share
 /// of its width: most of the chart is what the levels have been.
@@ -55,6 +56,21 @@ double nowShare(
 
   final share = room - (shownUntilX - nowX) / spanX;
   return share.clamp(leastNowShare, usualNowShare);
+}
+
+/// The vertical range in which a small chart shows [levels]: they fill its
+/// height, with a little air around them. Levels that hardly change are not
+/// blown up: the range is at least a fifth of the highest.
+YRange fittedLevelRange(Iterable<double> levels) {
+  final highest = levels.fold(0.0, math.max);
+  if (highest <= 0) return (min: 0.0, max: 1.0);
+
+  final lowest = levels.fold(highest, math.min);
+  final span = math.max(highest - lowest, highest / 5);
+  return (
+    min: math.max(lowest - span * 0.1, 0.0),
+    max: highest + span * 0.15,
+  );
 }
 
 /// A step between the lines of an axis that is easy to read: the closest of

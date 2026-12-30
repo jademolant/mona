@@ -728,6 +728,10 @@ class TranslationsHi extends Translations
   String get bloodTestNotExact =>
       'कैलिब्रेशन में उपयोग नहीं: स्तर सटीक नहीं है';
   @override
+  String get simulateFutureIntake => 'आगामी खुराक का अनुकरण करें';
+  @override
+  String get simulateRecurringIntakes => 'बार-बार अनुकरण करें';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(
         count,
@@ -1264,6 +1268,8 @@ extension on TranslationsHi {
       'bloodTestMissingIntakes' =>
         'कैलिब्रेशन में उपयोग नहीं: पिछली खुराकें दर्ज नहीं हैं',
       'bloodTestNotExact' => 'कैलिब्रेशन में उपयोग नहीं: स्तर सटीक नहीं है',
+      'simulateFutureIntake' => 'आगामी खुराक का अनुकरण करें',
+      'simulateRecurringIntakes' => 'बार-बार अनुकरण करें',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(
             count,

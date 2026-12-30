@@ -330,5 +330,7 @@
   "chartFutureIntake": "(liều sắp tới)",
   "bloodTestSimulated": "Mô phỏng",
   "bloodTestMissingIntakes": "Không dùng để hiệu chuẩn: thiếu các liều trước đó",
-  "bloodTestNotExact": "Không dùng để hiệu chuẩn: nồng độ không chính xác"
+  "bloodTestNotExact": "Không dùng để hiệu chuẩn: nồng độ không chính xác",
+  "simulateFutureIntake": "Mô phỏng liều sắp tới",
+  "simulateRecurringIntakes": "Mô phỏng lặp lại"
 }

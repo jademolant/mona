@@ -1048,6 +1048,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get bloodTestNotExact =>
       'Not used to calibrate: the level is not exact';
 
+  /// en: 'Simulate future intake'
+  String get simulateFutureIntake => 'Simulate future intake';
+
+  /// en: 'Simulate recurring intakes'
+  String get simulateRecurringIntakes => 'Simulate recurring intakes';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1610,6 +1616,8 @@ extension on Translations {
       'bloodTestMissingIntakes' =>
         'Not used to calibrate: earlier intakes are missing',
       'bloodTestNotExact' => 'Not used to calibrate: the level is not exact',
+      'simulateFutureIntake' => 'Simulate future intake',
+      'simulateRecurringIntakes' => 'Simulate recurring intakes',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

@@ -726,6 +726,10 @@ class TranslationsHe extends Translations
   @override
   String get bloodTestNotExact => 'לא משמש לכיול: הרמה אינה מדויקת';
   @override
+  String get simulateFutureIntake => 'הדמיית הנטילה העתידית';
+  @override
+  String get simulateRecurringIntakes => 'הדמיה חוזרת';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
         count,
@@ -1280,6 +1284,8 @@ extension on TranslationsHe {
       'bloodTestSimulated' => 'מדומה',
       'bloodTestMissingIntakes' => 'לא משמש לכיול: חסרות נטילות קודמות',
       'bloodTestNotExact' => 'לא משמש לכיול: הרמה אינה מדויקת',
+      'simulateFutureIntake' => 'הדמיית הנטילה העתידית',
+      'simulateRecurringIntakes' => 'הדמיה חוזרת',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(
             count,

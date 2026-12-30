@@ -737,6 +737,10 @@ class TranslationsGa extends Translations
   String get bloodTestNotExact =>
       'Ní úsáidtear le calabrú: níl an leibhéal beacht';
   @override
+  String get simulateFutureIntake => 'Insamhail an dáileog le teacht';
+  @override
+  String get simulateRecurringIntakes => 'Insamhail go hathfhillteach';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
@@ -1356,6 +1360,8 @@ extension on TranslationsGa {
       'bloodTestMissingIntakes' =>
         'Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh',
       'bloodTestNotExact' => 'Ní úsáidtear le calabrú: níl an leibhéal beacht',
+      'simulateFutureIntake' => 'Insamhail an dáileog le teacht',
+      'simulateRecurringIntakes' => 'Insamhail go hathfhillteach',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,

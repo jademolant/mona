@@ -699,6 +699,10 @@ class TranslationsPs extends Translations
   String get bloodTestNotExact =>
       'د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده';
   @override
+  String get simulateFutureIntake => 'راتلونکی دوز سمول کړئ';
+  @override
+  String get simulateRecurringIntakes => 'په تکراري ډول سمول کړئ';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ps'))(
         count,
@@ -1216,6 +1220,8 @@ extension on TranslationsPs {
       'bloodTestMissingIntakes' =>
         'د کالیبریشن لپاره نه کارېږي: مخکیني دوزونه ثبت شوي نه دي',
       'bloodTestNotExact' => 'د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده',
+      'simulateFutureIntake' => 'راتلونکی دوز سمول کړئ',
+      'simulateRecurringIntakes' => 'په تکراري ډول سمول کړئ',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ps'))(
             count,

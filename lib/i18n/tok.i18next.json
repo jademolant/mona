@@ -306,5 +306,7 @@
   "chartFutureIntake": "(pali pi tenpo kama)",
   "bloodTestSimulated": "nanpa pi ilo nanpa",
   "bloodTestMissingIntakes": "ilo li kepeken ala ni: pali pi tenpo pini li lon ala",
-  "bloodTestNotExact": "ilo li kepeken ala ni: nanpa li pona ala"
+  "bloodTestNotExact": "ilo li kepeken ala ni: nanpa li pona ala",
+  "simulateFutureIntake": "o sitelen e pali pi tenpo kama",
+  "simulateRecurringIntakes": "o sitelen sin e pali mute"
 }

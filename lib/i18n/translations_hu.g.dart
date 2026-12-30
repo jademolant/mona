@@ -731,6 +731,10 @@ class TranslationsHu extends Translations
   String get bloodTestNotExact =>
       'Nem használt a kalibráláshoz: az érték nem pontos';
   @override
+  String get simulateFutureIntake => 'Jövőbeli bevétel szimulálása';
+  @override
+  String get simulateRecurringIntakes => 'Ismétlődő szimuláció';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
         count,
@@ -1271,6 +1275,8 @@ extension on TranslationsHu {
         'Nem használt a kalibráláshoz: hiányoznak a korábbi bevételek',
       'bloodTestNotExact' =>
         'Nem használt a kalibráláshoz: az érték nem pontos',
+      'simulateFutureIntake' => 'Jövőbeli bevétel szimulálása',
+      'simulateRecurringIntakes' => 'Ismétlődő szimuláció',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(
             count,

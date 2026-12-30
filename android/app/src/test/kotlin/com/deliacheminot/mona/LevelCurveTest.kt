@@ -49,4 +49,26 @@ class LevelCurveTest {
 
         assertSame(alone, alone.asOf(40L))
     }
+
+    @Test
+    fun range_fitsTheLevels() {
+        assertEquals(LevelRange(90.0, 210.0), fittedLevelRange(listOf(100.0, 200.0, 150.0)))
+    }
+
+    @Test
+    fun range_neverGoesBelowZero() {
+        assertEquals(LevelRange(0.0, 110.0), fittedLevelRange(listOf(0.0, 100.0)))
+        assertEquals(LevelRange(0.0, 1.0), fittedLevelRange(listOf(0.0, 0.0)))
+    }
+
+    @Test
+    fun range_doesNotBlowUpFlatLevels() {
+        assertEquals(LevelRange(98.0, 102.0), fittedLevelRange(listOf(100.0, 100.0)))
+    }
+
+    @Test
+    fun lines_areTheMultiplesWithinTheRange() {
+        assertEquals(listOf(100.0, 150.0, 200.0), LevelRange(90.0, 210.0).lines(50.0))
+        assertEquals(listOf(0.0, 50.0), LevelRange(0.0, 60.0).lines(50.0))
+    }
 }

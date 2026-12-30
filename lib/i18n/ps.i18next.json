@@ -352,5 +352,7 @@
   "chartFutureIntake": "(راتلونکی دوز)",
   "bloodTestSimulated": "شبیه‌سازي شوی",
   "bloodTestMissingIntakes": "د کالیبریشن لپاره نه کارېږي: مخکیني دوزونه ثبت شوي نه دي",
-  "bloodTestNotExact": "د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده"
+  "bloodTestNotExact": "د کالیبریشن لپاره نه کارېږي: کچه دقیقه نه ده",
+  "simulateFutureIntake": "راتلونکی دوز سمول کړئ",
+  "simulateRecurringIntakes": "په تکراري ډول سمول کړئ"
 }

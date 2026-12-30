@@ -354,5 +354,7 @@
   "chartFutureIntake": "(ژەمی داهاتوو)",
   "bloodTestSimulated": "هاوشێوەکراو",
   "bloodTestMissingIntakes": "بۆ ڕێکخستن بەکارناهێنرێت: ژەمەکانی پێشوو تۆمار نەکراون",
-  "bloodTestNotExact": "بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە"
+  "bloodTestNotExact": "بۆ ڕێکخستن بەکارناهێنرێت: ئاستەکە ورد نییە",
+  "simulateFutureIntake": "هاوشێوەکردنی ژەمی داهاتوو",
+  "simulateRecurringIntakes": "هاوشێوەکردنی دووبارەبوو"
 }

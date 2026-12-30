@@ -391,5 +391,7 @@
   "chartFutureIntake": "(budúca dávka)",
   "bloodTestSimulated": "Simulované",
   "bloodTestMissingIntakes": "Nepoužíva sa na kalibráciu: chýbajú predchádzajúce dávky",
-  "bloodTestNotExact": "Nepoužíva sa na kalibráciu: hodnota nie je presná"
+  "bloodTestNotExact": "Nepoužíva sa na kalibráciu: hodnota nie je presná",
+  "simulateFutureIntake": "Simulovať budúcu dávku",
+  "simulateRecurringIntakes": "Simulovať opakovane"
 }

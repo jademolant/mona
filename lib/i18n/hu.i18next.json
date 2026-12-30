@@ -367,5 +367,7 @@
   "chartFutureIntake": "(jövőbeli bevétel)",
   "bloodTestSimulated": "Szimulált",
   "bloodTestMissingIntakes": "Nem használt a kalibráláshoz: hiányoznak a korábbi bevételek",
-  "bloodTestNotExact": "Nem használt a kalibráláshoz: az érték nem pontos"
+  "bloodTestNotExact": "Nem használt a kalibráláshoz: az érték nem pontos",
+  "simulateFutureIntake": "Jövőbeli bevétel szimulálása",
+  "simulateRecurringIntakes": "Ismétlődő szimuláció"
 }

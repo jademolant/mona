@@ -55,7 +55,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "ckb": [
       "nav_intakes",
@@ -411,7 +413,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "de": [
       "LevelsCalibration",
@@ -453,7 +457,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "en-GB": [
       "calculatorTickValue",
@@ -472,7 +478,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "es": [
       "asNeeded",
@@ -540,7 +548,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "et": [
       "nav_intakes",
@@ -859,7 +869,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "eu": [
       "nav_intakes",
@@ -1215,7 +1227,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "fa": [
       "LevelsCalibration",
@@ -1257,7 +1271,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "fr": [
       "calculatorTickValue",
@@ -1276,7 +1292,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "ga": [
       "calculatorTickValue",
@@ -1295,7 +1313,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "gl": [
       "asNeeded",
@@ -1479,7 +1499,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "he": [
       "LevelsCalibration",
@@ -1521,7 +1543,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "hi": [
       "getInvolved",
@@ -1577,7 +1601,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "hu": [
       "LevelsCalibration",
@@ -1622,7 +1648,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "id": [
       "nav_intakes",
@@ -1954,7 +1982,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "is": [
       "LevelsCalibration",
@@ -2001,7 +2031,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "it": [
       "scheduleFrequencyAsNeeded",
@@ -2346,7 +2378,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "kmr": [
       "nav_intakes",
@@ -2702,7 +2736,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "ko": [
       "notificationMedicationReminderBodyWeekday",
@@ -2757,7 +2793,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "lrc": [
       "LevelsCalibration",
@@ -2799,7 +2837,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "nl": [
       "LevelsCalibration",
@@ -2846,7 +2886,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "pl": [
       "asNeeded",
@@ -2933,7 +2975,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "prs": [
       "nav_intakes",
@@ -3289,7 +3333,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "ps": [
       "nav_intakes",
@@ -3645,7 +3691,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "pt-BR": [
       "LevelsCalibration",
@@ -3691,7 +3739,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "pt": [
       "asNeeded",
@@ -3778,7 +3828,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "ru": [
       "getInvolved",
@@ -3829,7 +3881,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "sk": [
       "translateAppDescription",
@@ -3900,7 +3954,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "sq": [
       "getInvolved",
@@ -3956,7 +4012,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "sv": [
       "asNeeded",
@@ -4041,7 +4099,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "tg": [
       "nav_intakes",
@@ -4397,7 +4457,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "th": [
       "LevelsCalibration",
@@ -4439,7 +4501,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "tok": [
       "scheduleFrequencyIntervalDescription",
@@ -4633,7 +4697,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "tr": [
       "calculatorTickValue",
@@ -4652,7 +4718,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "uk": [
       "asNeeded",
@@ -4739,7 +4807,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "ur": [
       "hrtStartDate",
@@ -4760,7 +4830,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "vi": [
       "nav_intakes",
@@ -5092,7 +5164,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ],
     "zh-Hans": [
       "getInvolved",
@@ -5148,7 +5222,9 @@
       "chartFutureIntake",
       "bloodTestSimulated",
       "bloodTestMissingIntakes",
-      "bloodTestNotExact"
+      "bloodTestNotExact",
+      "simulateFutureIntake",
+      "simulateRecurringIntakes"
     ]
   }
 }

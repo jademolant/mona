@@ -469,5 +469,7 @@
   "chartFutureIntake": "(جرعة قادمة)",
   "bloodTestSimulated": "المُحاكى",
   "bloodTestMissingIntakes": "لا يُستخدم للمعايرة: الجرعات السابقة غير مسجلة",
-  "bloodTestNotExact": "لا يُستخدم للمعايرة: المستوى غير دقيق"
+  "bloodTestNotExact": "لا يُستخدم للمعايرة: المستوى غير دقيق",
+  "simulateFutureIntake": "محاكاة الجرعة القادمة",
+  "simulateRecurringIntakes": "محاكاة متكررة"
 }

@@ -352,5 +352,7 @@
   "chartFutureIntake": "(wergirtina pêşerojê)",
   "bloodTestSimulated": "Simulekirî",
   "bloodTestMissingIntakes": "Ji bo kalîbrasyonê nayê bikaranîn: wergirtinên berê kêm in",
-  "bloodTestNotExact": "Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e"
+  "bloodTestNotExact": "Ji bo kalîbrasyonê nayê bikaranîn: ast ne rast e",
+  "simulateFutureIntake": "Wergirtina pêşerojê simule bike",
+  "simulateRecurringIntakes": "Bi dubarekirî simule bike"
 }

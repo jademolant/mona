@@ -167,7 +167,9 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       unitName: unit.localizedName,
       nowLabel: t.chartNowConcentration(value: '{}'),
       separator: preferences.decimalSeparator,
-      nextInjection: nextScheduledInjection(slots),
+      nextInjection: preferences.futureIntakeSimulated
+          ? nextScheduledInjection(slots)
+          : null,
     );
   }
 

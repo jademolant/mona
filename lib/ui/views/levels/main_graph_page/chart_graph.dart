@@ -144,12 +144,17 @@ class _MainGraphState extends State<MainGraph> {
       medicationIntakeProvider,
       scheduleProvider,
     ).intakeSlots();
-    final nextInjection = nextScheduledInjection(slots);
-    final nextMoment = nextInjection?.takenDateTime;
+    final toCome = <MedicationIntake>[];
+    if (preferencesProvider.futureIntakeSimulated) {
+      final goesOn = preferencesProvider.recurringIntakesSimulated;
+      final until = goesOn ? endDate : null;
+      toCome.addAll(injectionsToCome(slots, until: until));
+    }
+    final nextMoment = toCome.firstOrNull?.takenDateTime;
     final nextX = nextMoment == null ? null : chartX(nextMoment);
     _selection = followNextInjection(_selection, from: _nextX, to: nextX);
     _nextX = nextX;
-    final simulated = withNextInjection(intakes, nextInjection);
+    final simulated = [...intakes, ...toCome];
     final List<FlSpot> spots = GraphCalculator().generateLevelsSpots(
       simulated,
       unit,
@@ -223,10 +228,12 @@ class _MainGraphState extends State<MainGraph> {
 
     final forecast = forecastShare(nextX, tMin, tMax);
     final intakeDots = showing(ChartSeries.intakes);
+    final markersToCome = intakeMarkers.where((m) => isStillToCome(m.intake));
+    final spotsToCome = markersToCome.map((marker) => marker.spot).toSet();
     final lineBarsData = [
       _buildLineBarData(spots, theme, showing(ChartSeries.levels), forecast),
       _buildBloodTestData(bloodSpots, theme, showing(ChartSeries.bloodTests)),
-      _buildIntakeData(intakeSpots, theme, intakeDots, nextX),
+      _buildIntakeData(intakeSpots, theme, intakeDots, spotsToCome),
     ];
     // The band lies between two more bars, after those of [ChartSeries].
     final betweenBarsData = <BetweenBarsData>[];
@@ -241,13 +248,10 @@ class _MainGraphState extends State<MainGraph> {
       );
       betweenBarsData.add(betweenBars);
     }
-    // The next injection is one of the intakes, with a dot inside its ring
-    // that is drawn last.
-    final nextMarker = intakeMarkers.where((m) => isStillToCome(m.intake));
-    final nextSpot = nextMarker.firstOrNull?.spot;
-    if (nextSpot != null) {
-      final toCome = theme.colorScheme.tertiary;
-      lineBarsData.add(futureIntakeDotBar(nextSpot, toCome));
+    // The injections to come are among the intakes, each with a dot inside
+    // its ring that is drawn last.
+    for (final spot in spotsToCome) {
+      lineBarsData.add(futureIntakeDotBar(spot, theme.colorScheme.tertiary));
     }
 
     final tooltipIndicators = <ShowingTooltipIndicators>[];
@@ -624,13 +628,13 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  /// The dots of the intakes. The one at [nextX] is still to come: it has a
-  /// ring in the colour of the forecast.
+  /// The dots of the intakes. Those of [spotsToCome] have a ring in the colour
+  /// of the forecast.
   LineChartBarData _buildIntakeData(
     List<FlSpot> intakeSpots,
     ThemeData theme,
     List<int> showingIndicators,
-    double? nextX,
+    Set<FlSpot> spotsToCome,
   ) {
     final taken = FlDotCirclePainter(
       radius: _ChartConstants.intakeDotRadius,
@@ -649,7 +653,7 @@ class _MainGraphState extends State<MainGraph> {
       dotData: FlDotData(
         show: true,
         getDotPainter: (spot, percent, bar, index) {
-          return spot.x == nextX ? toCome : taken;
+          return spotsToCome.contains(spot) ? toCome : taken;
         },
       ),
     );

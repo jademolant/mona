@@ -161,6 +161,37 @@ fun niceAxisStep(roughStep: Double): Double {
     return nice * magnitude
 }
 
+/** The levels between the bottom and the top of a chart. */
+data class LevelRange(val lowest: Double, val highest: Double) {
+    val span: Double get() = highest - lowest
+
+    /** The multiples of [step] that fall within the range. */
+    fun lines(step: Double): List<Double> {
+        if (step <= 0.0) return emptyList()
+
+        val first = Math.ceil(lowest / step).toInt()
+        val last = Math.floor(highest / step).toInt()
+        return (first..last).map { index -> index * step }
+    }
+}
+
+/**
+ * The range in which the chart shows [levels]: they fill its height, with a
+ * little air around them. Levels that hardly change are not blown up: the
+ * range is at least a fifth of the highest.
+ */
+fun fittedLevelRange(levels: List<Double>): LevelRange {
+    val highest = levels.maxOrNull() ?: 0.0
+    if (highest <= 0.0) return LevelRange(0.0, 1.0)
+
+    val lowest = levels.minOrNull() ?: 0.0
+    val span = (highest - lowest).coerceAtLeast(highest / 5.0)
+    return LevelRange(
+        lowest = (lowest - span * 0.1).coerceAtLeast(0.0),
+        highest = highest + span * 0.1,
+    )
+}
+
 private const val USUAL_NOW_SHARE = 0.8
 private const val LEAST_NOW_SHARE = 0.25
 private const val RIGHT_MARGIN_SHARE = 0.03

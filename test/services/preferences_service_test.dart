@@ -446,6 +446,28 @@ void main() {
       });
     });
 
+    group('futureIntakeSimulated', () {
+      test('defaults to the next intake alone', () async {
+        final service = await PreferencesService.init();
+
+        expect(service.futureIntakeSimulated, isTrue);
+        expect(service.recurringIntakesSimulated, isFalse);
+      });
+
+      test('remembers each switch and notifies listeners', () async {
+        final service = await PreferencesService.init();
+        var notifications = 0;
+        service.addListener(() => notifications++);
+
+        await service.setRecurringIntakesSimulated(true);
+        await service.setFutureIntakeSimulated(false);
+
+        expect(service.futureIntakeSimulated, isFalse);
+        expect(service.recurringIntakesSimulated, isTrue);
+        expect(notifications, 2);
+      });
+    });
+
     group('vialConcentration', () {
       test('is the usual one for a schedule that never had one', () async {
         // Arrange

@@ -366,5 +366,7 @@
   "chartFutureIntake": "(marrje e ardhshme)",
   "bloodTestSimulated": "I simuluar",
   "bloodTestMissingIntakes": "Nuk përdoret për kalibrim: mungojnë marrjet e mëparshme",
-  "bloodTestNotExact": "Nuk përdoret për kalibrim: niveli nuk është i saktë"
+  "bloodTestNotExact": "Nuk përdoret për kalibrim: niveli nuk është i saktë",
+  "simulateFutureIntake": "Simulo marrjen e ardhshme",
+  "simulateRecurringIntakes": "Simulo në mënyrë të përsëritur"
 }

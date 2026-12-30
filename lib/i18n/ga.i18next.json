@@ -444,5 +444,7 @@
   "chartFutureIntake": "(dáileog le teacht)",
   "bloodTestSimulated": "Insamhlaithe",
   "bloodTestMissingIntakes": "Ní úsáidtear le calabrú: tá dáileoga roimhe seo ar iarraidh",
-  "bloodTestNotExact": "Ní úsáidtear le calabrú: níl an leibhéal beacht"
+  "bloodTestNotExact": "Ní úsáidtear le calabrú: níl an leibhéal beacht",
+  "simulateFutureIntake": "Insamhail an dáileog le teacht",
+  "simulateRecurringIntakes": "Insamhail go hathfhillteach"
 }

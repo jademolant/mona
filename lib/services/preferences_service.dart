@@ -35,6 +35,8 @@ class PreferencesService extends ChangeNotifier {
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
   static const _uncertaintyBandKey = 'uncertainty_band_enabled';
+  static const _futureIntakeKey = 'future_intake_simulated';
+  static const _recurringIntakesKey = 'recurring_intakes_simulated';
   static const _calculatorPrefix = 'calculator_';
   static const _vialConcentrationPrefix = 'vial_concentration_';
   static const _syringeTickPrefix = 'syringe_tick_';
@@ -55,6 +57,8 @@ class PreferencesService extends ChangeNotifier {
   static const int defaultLogicalDayStartMinutes = 240;
   static const bool defaultSlimeModeEnabled = false;
   static const bool defaultUncertaintyBand = true;
+  static const bool defaultFutureIntakeSimulated = true;
+  static const bool defaultRecurringIntakesSimulated = false;
   static const String defaultVialConcentration = '40';
   static const String defaultSyringeTick = '0.01';
   static const DecimalSeparator defaultDecimalSeparator =
@@ -369,6 +373,25 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setUncertaintyBandEnabled(bool isEnabled) async {
     await _prefs.setBool(_uncertaintyBandKey, isEnabled);
+    notifyListeners();
+  }
+
+  /// Whether the levels count in the next injection the schedules ask for.
+  bool get futureIntakeSimulated =>
+      _prefs.getBool(_futureIntakeKey) ?? defaultFutureIntakeSimulated;
+
+  Future<void> setFutureIntakeSimulated(bool isEnabled) async {
+    await _prefs.setBool(_futureIntakeKey, isEnabled);
+    notifyListeners();
+  }
+
+  /// Whether the levels chart goes on with the injections after the next one.
+  /// It is kept, but does nothing, while [futureIntakeSimulated] is off.
+  bool get recurringIntakesSimulated =>
+      _prefs.getBool(_recurringIntakesKey) ?? defaultRecurringIntakesSimulated;
+
+  Future<void> setRecurringIntakesSimulated(bool isEnabled) async {
+    await _prefs.setBool(_recurringIntakesKey, isEnabled);
     notifyListeners();
   }
 

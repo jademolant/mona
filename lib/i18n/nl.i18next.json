@@ -369,5 +369,7 @@
   "chartFutureIntake": "(toekomstige inname)",
   "bloodTestSimulated": "Gesimuleerd",
   "bloodTestMissingIntakes": "Niet gebruikt voor kalibratie: eerdere innames ontbreken",
-  "bloodTestNotExact": "Niet gebruikt voor kalibratie: de waarde is niet exact"
+  "bloodTestNotExact": "Niet gebruikt voor kalibratie: de waarde is niet exact",
+  "simulateFutureIntake": "Toekomstige inname simuleren",
+  "simulateRecurringIntakes": "Terugkerend simuleren"
 }

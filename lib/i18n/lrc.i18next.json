@@ -369,5 +369,7 @@
   "chartFutureIntake": "(نوبت آینده)",
   "bloodTestSimulated": "شبیه‌سازی بیه",
   "bloodTestMissingIntakes": "سی کالیبراسیون و کار نمیره: نوبتیا دماتر ثبت نبینه",
-  "bloodTestNotExact": "سی کالیبراسیون و کار نمیره: مقدار دقیق نی"
+  "bloodTestNotExact": "سی کالیبراسیون و کار نمیره: مقدار دقیق نی",
+  "simulateFutureIntake": "شبیه‌سازی نوبت آینده",
+  "simulateRecurringIntakes": "شبیه‌سازی تکراری"
 }

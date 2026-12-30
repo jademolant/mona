@@ -31,6 +31,26 @@ void main() {
     });
   });
 
+  group('fittedLevelRange', () {
+    test('fits the levels, with a little air around them', () {
+      final range = fittedLevelRange([100, 200, 150]);
+
+      expect(range.min, closeTo(90, 1e-9));
+      expect(range.max, closeTo(215, 1e-9));
+    });
+
+    test('never goes below zero', () {
+      expect(fittedLevelRange([0, 100]).min, 0);
+      expect(fittedLevelRange([]), (min: 0.0, max: 1.0));
+    });
+
+    test('does not blow up levels that hardly change', () {
+      final range = fittedLevelRange([100, 100]);
+
+      expect(range.max - range.min, greaterThan(20));
+    });
+  });
+
   group('nowShare', () {
     test('is the usual one with nothing to show ahead', () {
       expect(nowShare(100, 14), usualNowShare);

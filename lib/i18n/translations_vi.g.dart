@@ -699,6 +699,10 @@ class TranslationsVi extends Translations
   String get bloodTestNotExact =>
       'Không dùng để hiệu chuẩn: nồng độ không chính xác';
   @override
+  String get simulateFutureIntake => 'Mô phỏng liều sắp tới';
+  @override
+  String get simulateRecurringIntakes => 'Mô phỏng lặp lại';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
         count,
@@ -1191,6 +1195,8 @@ extension on TranslationsVi {
         'Không dùng để hiệu chuẩn: thiếu các liều trước đó',
       'bloodTestNotExact' =>
         'Không dùng để hiệu chuẩn: nồng độ không chính xác',
+      'simulateFutureIntake' => 'Mô phỏng liều sắp tới',
+      'simulateRecurringIntakes' => 'Mô phỏng lặp lại',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
             count,

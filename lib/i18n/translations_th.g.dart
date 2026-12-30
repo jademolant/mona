@@ -724,6 +724,10 @@ class TranslationsTh extends Translations
   @override
   String get bloodTestNotExact => 'ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน';
   @override
+  String get simulateFutureIntake => 'จำลองการใช้ยาครั้งถัดไป';
+  @override
+  String get simulateRecurringIntakes => 'จำลองแบบต่อเนื่อง';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
         count,
@@ -1232,6 +1236,8 @@ extension on TranslationsTh {
       'bloodTestMissingIntakes' =>
         'ไม่ใช้ปรับเทียบ: ไม่มีบันทึกการใช้ยาก่อนหน้า',
       'bloodTestNotExact' => 'ไม่ใช้ปรับเทียบ: ระดับไม่ใช่ค่าที่แน่นอน',
+      'simulateFutureIntake' => 'จำลองการใช้ยาครั้งถัดไป',
+      'simulateRecurringIntakes' => 'จำลองแบบต่อเนื่อง',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
             count,
