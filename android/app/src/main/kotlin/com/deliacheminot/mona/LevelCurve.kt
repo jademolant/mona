@@ -185,10 +185,12 @@ fun fittedLevelRange(levels: List<Double>): LevelRange {
     if (highest <= 0.0) return LevelRange(0.0, 1.0)
 
     val lowest = levels.minOrNull() ?: 0.0
-    val span = (highest - lowest).coerceAtLeast(highest / 5.0)
+    val spread = highest - lowest
+    val span = spread.coerceAtLeast(highest / 5.0)
+    val slack = (span - spread) / 2
     return LevelRange(
-        lowest = (lowest - span * 0.1).coerceAtLeast(0.0),
-        highest = highest + span * 0.1,
+        lowest = (lowest - slack - span * 0.1).coerceAtLeast(0.0),
+        highest = highest + slack + span * 0.1,
     )
 }
 

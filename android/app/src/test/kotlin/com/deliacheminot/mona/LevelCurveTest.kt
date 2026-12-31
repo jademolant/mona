@@ -63,7 +63,7 @@ class LevelCurveTest {
 
     @Test
     fun range_doesNotBlowUpFlatLevels() {
-        assertEquals(LevelRange(98.0, 102.0), fittedLevelRange(listOf(100.0, 100.0)))
+        assertEquals(LevelRange(88.0, 112.0), fittedLevelRange(listOf(100.0, 100.0)))
     }
 
     @Test

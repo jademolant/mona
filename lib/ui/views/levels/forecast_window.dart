@@ -66,10 +66,12 @@ YRange fittedLevelRange(Iterable<double> levels) {
   if (highest <= 0) return (min: 0.0, max: 1.0);
 
   final lowest = levels.fold(highest, math.min);
-  final span = math.max(highest - lowest, highest / 5);
+  final spread = highest - lowest;
+  final span = math.max(spread, highest / 5);
+  final slack = (span - spread) / 2;
   return (
-    min: math.max(lowest - span * 0.1, 0.0),
-    max: highest + span * 0.15,
+    min: math.max(lowest - slack - span * 0.1, 0.0),
+    max: highest + slack + span * 0.15,
   );
 }
 
